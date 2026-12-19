@@ -1165,9 +1165,7 @@ header .flex {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background:
-      linear-gradient(128deg, #ffaf5412, transparent 34%),
-      radial-gradient(ellipse at 71% 59%, #ffbb7322, transparent 55%);
+    background: linear-gradient(128deg, #ffaf5412, transparent 34%);
   }
   .studio-world svg {
     height: 100%;
@@ -1189,8 +1187,15 @@ header .flex {
     position: absolute;
     left: 0;
     top: 0;
-    filter: drop-shadow(-7px 12px 6px #68300c27);
     perspective: 480px;
+  }
+  #plane::before {
+    content: '';
+    position: absolute;
+    width: clamp(60px, 6.8vw, 112px);
+    aspect-ratio: 2;
+    background: radial-gradient(ellipse, #68300c26, transparent 70%);
+    transform: translate(-58%, -20%) rotate(var(--yaw, -22deg));
   }
   .fold {
     width: clamp(60px, 6.8vw, 112px);
@@ -1227,9 +1232,9 @@ header .flex {
     top: 90.5%;
     width: clamp(215px, 21vw, 380px);
     aspect-ratio: 1.5;
-    transform: perspective(680px) rotateX(38deg) rotateZ(-13deg);
+    /* The notebook is stationary. Paint the cover and pen as a single layer. */
+    transform: scaleY(0.79) rotate(-13deg);
     transform-origin: top center;
-    transform-style: preserve-3d;
     background: #ecceb0;
     border-radius: 12px;
     box-shadow:
@@ -1245,7 +1250,7 @@ header .flex {
     gap: 6%;
     background: linear-gradient(125deg, #412823, #693d31);
     border-radius: 9px;
-    transform: translateZ(9px);
+    transform: translateY(-7px);
     box-shadow: inset 0 2px 2px #ffdb9640;
   }
   .cover:before {
@@ -1279,7 +1284,7 @@ header .flex {
     height: 120%;
     width: 6%;
     background: linear-gradient(90deg, #c14d18, #ffa959 45%, #df642b 70%, #a03a0b);
-    transform: translateZ(9px) rotateZ(16deg);
+    transform: translateY(-7px) rotate(16deg);
     border-radius: 5px;
     box-shadow: 4px 6px 9px #2d1a102e;
   }

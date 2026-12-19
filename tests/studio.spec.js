@@ -1,4 +1,22 @@
 import { test, expect } from '@playwright/test';
+test('the paper plane follows the flight path after navigation and resizing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const distance = (fraction) =>
+    page.evaluate((t) => {
+      const path = document.querySelector('#flight');
+      const point = path
+        .getPointAtLength(t * path.getTotalLength())
+        .matrixTransform(path.getScreenCTM());
+      const plane = document.querySelector('#plane').getBoundingClientRect();
+      return Math.hypot(point.x - plane.x, point.y - plane.y);
+    }, fraction);
+  await expect.poll(() => distance(0.91)).toBeLessThan(2);
+  await page.locator('nav [data-go="1"]').click();
+  await expect.poll(() => distance(0.22)).toBeLessThan(2);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect.poll(() => distance(0.22)).toBeLessThan(2);
+});
 test('Full desk can be switched off, survives reload and stays compact on mobile', async ({
   page,
 }) => {

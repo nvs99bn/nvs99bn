@@ -347,8 +347,11 @@ function show(i, sub = false, first = false) {
       copy.offsetWidth +
       'px;pointer-events:none';
   }
-  copy.innerHTML = layout(i);
-  if (token > 1) copy.scrollTop = 0;
+  // The first home view is already in the HTML.
+  if (token > 1 || i !== 0) {
+    copy.innerHTML = layout(i);
+    copy.scrollTop = 0;
+  }
 
   sceneStep = i === 2 && year < 3 ? year : 0;
   if (i === 2 && year === 3) updateScene(12);

@@ -1,7 +1,8 @@
 (() => {
   const frame = document.querySelector('#frame'),
     toggle = document.querySelector('#world-toggle');
-  const flight = document.querySelector('#flight'),
+  // Sample a detached path so reading the curve never flushes page layout.
+  const flight = document.querySelector('#flight').cloneNode(false),
     plane = document.querySelector('#plane');
   const length = flight.getTotalLength();
   let position = 0,
@@ -22,8 +23,7 @@
       ((next.y - point.y) * innerHeight) / 900,
       ((next.x - point.x) * innerWidth) / 1440,
     );
-    plane.style.left = point.x / 14.4 + '%';
-    plane.style.top = point.y / 9 + '%';
+    plane.style.transform = `translate(${point.x / 14.4}vw, ${point.y / 9}vh)`;
     plane.style.setProperty('--yaw', yaw + 'rad');
     plane.style.setProperty('--roll', 25 + bank + 'deg');
   }

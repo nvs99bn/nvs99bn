@@ -56,6 +56,8 @@ def build():
                 raise ValueError(f'Invalid canonical URL in {name}')
             content = markup.encode()
         data[name] = content
+    # Provide a plain-text sitemap from the same verified set of canonical URLs.
+    data['sitemap.txt'] = ''.join(url + '\n' for url in sorted(sitemap)).encode('utf-8')
     output = ROOT / 'dist' / 'portfolio.zip'
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output,'w',compression=ZIP_DEFLATED) as bundle:
