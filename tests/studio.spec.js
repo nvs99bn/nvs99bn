@@ -1,4 +1,21 @@
 import { test, expect } from '@playwright/test';
+test('featured links expose the notes and keep interactive navigation', async ({ page }) => {
+  await page.goto('/');
+  const sync = page.locator('.featured [data-project]');
+  await expect(sync).toHaveAttribute('href', 'platform-sync.html');
+  await expect(page.locator('.featured [data-team]')).toHaveAttribute(
+    'href',
+    'ticket-workflow.html',
+  );
+  const plane = page.locator('#plane');
+  await expect(plane).toHaveCSS('perspective', 'none');
+  await sync.click();
+  await expect(page).toHaveURL(/\/#platform-sync$/);
+  await expect(plane).toHaveCSS('perspective', 'none');
+  await page.locator('#logo').click();
+  await page.locator('.featured [data-team]').click();
+  await expect(page).toHaveURL(/\/#team$/);
+});
 test('the paper plane follows the flight path after navigation and resizing', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

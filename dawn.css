@@ -1187,6 +1187,8 @@ header .flex {
     position: absolute;
     left: 0;
     top: 0;
+  }
+  #plane.flying {
     perspective: 480px;
   }
   #plane::before {
@@ -1200,6 +1202,10 @@ header .flex {
   .fold {
     width: clamp(60px, 6.8vw, 112px);
     aspect-ratio: 1.24;
+    /* Project the resting 25-degree bank without keeping a 3D layer alive. */
+    transform: translate(-50%, -50%) rotate(var(--yaw, -22deg)) scaleY(0.9063);
+  }
+  .flying .fold {
     transform-style: preserve-3d;
     transform: translate(-50%, -50%) rotateZ(var(--yaw, -22deg)) rotateX(var(--roll, 28deg));
   }
@@ -1211,6 +1217,9 @@ header .flex {
   .fold i:first-child {
     background: linear-gradient(125deg, #ffb458, #f0682d);
     clip-path: polygon(0 4%, 100% 50%, 20% 45%);
+    transform: scaleY(1.087);
+  }
+  .flying .fold i:first-child {
     transform: rotateX(-15deg);
   }
   .fold i:nth-child(2) {
@@ -1224,6 +1233,9 @@ header .flex {
   .fold i:last-child {
     background: linear-gradient(25deg, #e94f19, #ff9451);
     clip-path: polygon(24% 56%, 100% 50%, 8% 95%);
+    transform: scaleY(0.724);
+  }
+  .flying .fold i:last-child {
     transform: rotateX(24deg);
   }
   .journal {

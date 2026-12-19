@@ -33,14 +33,17 @@
     section = i;
     cancelAnimationFrame(animation);
     if (immediate || window.still || !plane.offsetParent || start === dest) {
+      plane.classList.remove('flying');
       draw(dest);
       return;
     }
+    plane.classList.add('flying');
     const begin = performance.now();
     function travel(now) {
       const p = Math.min(1, Math.max(0, (now - begin) / 1050));
       draw(start + (dest - start) * p * p * (3 - 2 * p), Math.sin(p * Math.PI * 2) * 25);
       if (p < 1) animation = requestAnimationFrame(travel);
+      else plane.classList.remove('flying');
     }
     animation = requestAnimationFrame(travel);
   };

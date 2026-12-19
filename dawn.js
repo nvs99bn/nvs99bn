@@ -650,9 +650,18 @@ async function ask(q) {
     } catch {}
 }
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('button, .featured a[data-team], .featured a[data-project]');
   if (!b) return;
   const d = b.dataset;
+  if (b.tagName === 'A') {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    e.preventDefault();
+    if (d.team != null) {
+      location.hash = 'team';
+      return;
+    }
+  }
   if (d.go != null) show(+d.go);
   if (d.project != null) {
     project = +d.project;
