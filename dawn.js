@@ -331,25 +331,30 @@ function show(i, sub = false, first = false) {
   document
     .querySelectorAll('nav button')
     .forEach((b, j) => b.setAttribute('aria-current', i === j));
-  const previous = copy.cloneNode(true);
-  previous.removeAttribute('id');
-  previous.removeAttribute('aria-live');
-  previous.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
-  previous.inert = true;
-  previous.setAttribute('aria-hidden', 'true');
-  const y = copy.offsetTop,
-    w = copy.offsetWidth;
+  // Only measure and duplicate the outgoing section when it will animate.
+  const previous = !first && !window.still ? copy.cloneNode(true) : null;
+  if (previous) {
+    previous.removeAttribute('id');
+    previous.removeAttribute('aria-live');
+    previous.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+    previous.inert = true;
+    previous.setAttribute('aria-hidden', 'true');
+    previous.className = 'depart';
+    previous.style.cssText =
+      'position:absolute;left:0;top:' +
+      copy.offsetTop +
+      'px;width:' +
+      copy.offsetWidth +
+      'px;pointer-events:none';
+  }
   copy.innerHTML = layout(i);
-  copy.scrollTop = 0;
+  if (token > 1) copy.scrollTop = 0;
 
   sceneStep = i === 2 && year < 3 ? year : 0;
   if (i === 2 && year === 3) updateScene(12);
   else updateScene();
-  if (!window.still && !first) {
+  if (previous) {
     document.querySelectorAll('.depart').forEach((x) => x.remove());
-    previous.className = 'depart';
-    previous.style.cssText =
-      'position:absolute;left:0;top:' + y + 'px;width:' + w + 'px;pointer-events:none';
     $('main').append(previous);
     previous.animate(
       [
