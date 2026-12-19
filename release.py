@@ -1,0 +1,68 @@
+"""Create a static portfolio archive from an explicit set of public files."""
+import json
+import re
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parent
+BASE = 'https://nvs99bn.github.io/nvs99bn/'
+PAGES = set('index checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
+FILES = {
+    '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
+    'dawn.css', 'type.css', 'notes.css', 'icons.css',
+    'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
+    'assets/dawn/portfolio-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
+    'assets/dawn/light-mark.svg', 'assets/dawn/dark-mark.svg',
+    'examples/checkout.py', 'examples/test_checkout.py', 'examples/sync_example.py', 'examples/test_sync.py',
+    *[f'{name}.html' for name in PAGES],
+    *[f'assets/dawn/{theme}-{kind}.svg' for theme in ['light','dark','color'] for kind in ['wordmark','favicon']],
+    *[f'assets/fonts/{font}-LICENSE.txt' for font in ['manrope','be-vietnam-pro']],
+    *[f'assets/fonts/{font}-{subset}-{weight}-normal.woff2'
+      for font, weight in [('manrope','wght'),('be-vietnam-pro','400'),('be-vietnam-pro','600')]
+      for subset in ['latin','vietnamese']],
+}
+
+
+class Links(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in ('src','href') and value:
+                url = urlsplit(value)
+                if not url.scheme and url.path and url.path not in FILES:
+                    raise ValueError(f'Unexpected local link: {value}')
+
+
+def build():
+    sitemap = {item.text for item in ET.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc')}
+    if sitemap != {BASE + ('' if page == 'index' else page+'.html') for page in PAGES}:
+        raise ValueError('Sitemap differs from the public portfolio pages')
+    data = {}
+    for name in sorted(FILES):
+        path = ROOT / name
+        if path.resolve() != path:
+            raise ValueError(f'Unexpected symlink: {name}')
+        content = path.read_bytes()
+        if name.endswith('.html'):
+            markup = content.decode().replace('<script data-legacy src="legacy.js"></script>', '')
+            if 'data-legacy' in markup or 'local-inbox' in markup:
+                raise ValueError(f'Preview markup in {name}')
+            Links().feed(markup)
+            schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',markup,re.S)[1])
+            canonical = BASE + ('' if name == 'index.html' else name)
+            if schema.get('mainEntity',schema)['url'] != canonical or f'rel="canonical" href="{canonical}"' not in markup:
+                raise ValueError(f'Invalid canonical URL in {name}')
+            content = markup.encode()
+        data[name] = content
+    output = ROOT / 'dist' / 'portfolio.zip'
+    output.parent.mkdir(exist_ok=True)
+    with ZipFile(output,'w',compression=ZIP_DEFLATED) as bundle:
+        for name,content in data.items():
+            bundle.writestr(name,content)
+    print(f'{len(data)} public files in {output}')
+
+
+if __name__ == '__main__':
+    build()

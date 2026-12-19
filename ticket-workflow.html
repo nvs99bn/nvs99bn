@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How I designed an AI-assisted ticket workflow | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I designed a shared workflow for AI coding agents to handle tickets across repositories. People approve the specification and make the final acceptance decision."
+    />
+    <meta property="og:title" content="How I designed an AI-assisted ticket workflow" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/ticket-workflow.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/ticket-workflow.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I designed a shared workflow for AI coding agents to handle tickets across repositories. People approve the specification and make the final acceptance decision."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "How I designed an AI-assisted ticket workflow",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/ticket-workflow.html",
+        "description": "I designed a shared workflow for AI coding agents to handle tickets across repositories. People approve the specification and make the final acceptance decision."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING LEADERSHIP</small>
+        <h1>How I designed an AI-assisted ticket workflow</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · SEP 2026</small>
+        <p>
+          I lead the development team at OneXAPIs. I designed a shared ticket workflow for web, API
+          and mobile development. When several developers use coding agents in different
+          repositories, reviewers still need to know what was agreed, which change they are
+          reviewing and how it was tested.
+        </p>
+        <p>
+          <a href="index.html#team"
+            >Explore the 3D ticket example <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </p>
+        <ol class="flow" aria-label="Ticket workflow">
+          <li>Approve scope</li>
+          <li>Implement</li>
+          <li>Verify</li>
+          <li>Accept</li>
+        </ol>
+        <h2>What the agent does</h2>
+        <p>
+          The agent reads a ticket, drafts the expected behavior and lists acceptance criteria. Once
+          a person approves the specification, the agent can implement the change, open a pull
+          request, monitor CI and run the relevant tests. It posts the results on the ticket for
+          review.
+        </p>
+        <h2>How I made the checks repeatable</h2>
+        <p>
+          I built reusable instructions and scripts for ticket intake, test cases and verification.
+          Each repository can specify its own build and test commands. The workflow links test
+          evidence to a specific commit so a reviewer can tell which version was checked.
+        </p>
+        <p>
+          I added an independent verification step and defined two decisions for people. A person
+          approves the scope before coding begins and reviews the change and test evidence for final
+          acceptance.
+        </p>
+        <h2>From pull request to release</h2>
+        <p>
+          I automated release checks and release notes across web, API and mobile repositories, with
+          a separate path for urgent fixes. I worked on checks that tie a pull request to its ticket
+          and on bringing release changes back into development branches.
+        </p>
+        <div class="architecture">
+          <small>SYSTEM DESIGN · ILLUSTRATIVE FLOW</small>
+          <h2>What should block a checkout change?</h2>
+          <p>Open each step to follow the decision.</p>
+          <details open>
+            <summary><span>01</span>Specification</summary>
+            <p>
+              A cashier retries after losing a response. A person approves the rule that a retry
+              must return the original receipt.
+            </p>
+          </details>
+          <details>
+            <summary><span>02</span>Implementation</summary>
+            <p>
+              The Flutter client keeps the pending request ID. The Python API recognizes the retry.
+              A test must also cover a changed amount under the same ID.
+            </p>
+          </details>
+          <details>
+            <summary><span>03</span>Verification</summary>
+            <p>
+              Suppose a new commit changes the retry logic after the tests pass. The reviewer needs
+              evidence for that revision before accepting the ticket.
+            </p>
+          </details>
+        </div>
+        <section>
+          <h2>Try the checkout example</h2>
+          <p>
+            The Python example uses fictional data. Run it locally to check that four concurrent
+            attempts produce a single receipt.
+          </p>
+          <a href="checkout-retries.html#leadership"
+            >Read the design review and run the example
+            <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#team"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Team leadership</a
+        ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+      </nav>
+    </main>
+  </body>
+</html>

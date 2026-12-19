@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Core ERP features and platform integrations | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I helped build core ERP features for permissions, product variants and inventory. I synced supported data across platforms, including products, images, prices, customers, orders and stock."
+    />
+    <meta property="og:title" content="Core ERP features and platform integrations" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/platform-sync.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/platform-sync.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I helped build core ERP features for permissions, product variants and inventory. I synced supported data across platforms, including products, images, prices, customers, orders and stock."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Core ERP features and platform integrations",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/platform-sync.html",
+        "description": "I helped build core ERP features for permissions, product variants and inventory. I synced supported data across platforms, including products, images, prices, customers, orders and stock."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 02</small>
+        <h1>Core ERP features and platform integrations</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · JAN 2024</small>
+        <p>
+          In 2024 I helped build the ERP foundation, including customer groups, access permissions,
+          product variants and inventory updates. I also worked on order and product
+          synchronization.
+        </p>
+        <p>
+          In 2024 I worked on spreadsheet imports for products, cash book entries, receipts,
+          payments and returns. I later added webhooks for the Nhanh.vn and MISA AMIS connection.
+        </p>
+        <h2>What can each connection synchronize?</h2>
+        <p>
+          I mapped the records and fields supported by each pair of platforms. These included
+          products, images, prices, customers, suppliers, orders and stock. For Nhanh.vn and MISA
+          AMIS I mapped orders, warehouses and units of measure.
+        </p>
+        <h2>Tracing a wrong price</h2>
+        <p>
+          When an operator sees a different price in the destination system, they need to know where
+          it changed. I built a React view that compares the original record, the mapped request and
+          the partner response. I also worked on webhook setup, execution history and restoring
+          earlier mapping versions.
+        </p>
+        <div class="architecture">
+          <small>SYSTEM DESIGN · ILLUSTRATIVE FLOW</small>
+          <h2>Where did the price change?</h2>
+          <p>Open each step to follow the decision.</p>
+          <details open>
+            <summary><span>01</span>Source</summary>
+            <p>
+              The shop sends a price of 120 and an image URL. The original payload establishes what
+              the customer entered.
+            </p>
+          </details>
+          <details>
+            <summary><span>02</span>Mapping</summary>
+            <p>
+              The destination supports the price but has no image field. Compare the mapped price
+              with 120 before investigating the partner API.
+            </p>
+          </details>
+          <details>
+            <summary><span>03</span>Partner API</summary>
+            <p>
+              If the request still says 120, check the response for validation errors or a different
+              stored value. A successful HTTP response alone cannot explain the discrepancy.
+            </p>
+          </details>
+        </div>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            A shop sends SKU 07, a price and an image. A sample ERP accepts only SKU and price. The
+            mapper renames both fields and reports the omitted image. A second destination with
+            image support receives all three fields.
+          </p>
+          <p>
+            The example uses fictional field names. A missing required identifier rejects the
+            record. An unsupported optional field is reported separately.
+          </p>
+          <a href="index.html#demo-platform-sync"
+            >Compare API fields <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+          · <a href="examples/sync_example.py">Python example</a> ·
+          <a href="examples/test_sync.py">Tests</a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#platform-sync"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="vietnamese-search.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

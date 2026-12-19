@@ -1,0 +1,86 @@
+.glyph,
+#source::after,
+#lab-product::after,
+#target::after {
+  display: inline-block;
+  flex: none;
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -0.18em;
+  background-color: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+  pointer-events: none;
+}
+.glyph-sun {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'/></svg>");
+}
+.glyph-moon {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9ZM17 3v5m-2.5-2.5h5'/></svg>");
+}
+.glyph-dusk {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M2 15h20M6 19h12M6.5 15a5.5 5.5 0 0 1 11 0M12 3v2.5M4.5 6.5l1.8 1.8m11.4 0 1.8-1.8'/></svg>");
+}
+.glyph-cube {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5'/></svg>");
+}
+.glyph-menu {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6.5h17M3.5 12h17M3.5 17.5H16'/></svg>");
+}
+.glyph-close {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 5.5l13 13m0-13-13 13'/></svg>");
+}
+.glyph-mail {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3ZM3 6l7.6 6a2.2 2.2 0 0 0 2.8 0L21 6'/></svg>");
+}
+.glyph-search {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15.5 15.5 21 21'/></svg>");
+}
+.glyph-next {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5'/></svg>");
+}
+.glyph-back {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M20.5 12h-17M10 5.5 3.5 12l6.5 6.5'/></svg>");
+}
+.glyph-open,
+#source::after,
+#lab-product::after {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 18.5 18.5 5.5M7.5 5.5h11v11'/></svg>");
+}
+.glyph-replay {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4v6h6M3 10a9 9 0 1 1 1.4 7'/></svg>");
+}
+.glyph-pause {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'><path d='M6 5h4v14H6zM14 5h4v14h-4z'/></svg>");
+}
+.glyph-play {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'><path d='M6.5 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8L8 20.1a1 1 0 0 1-1.5-.9Z'/></svg>");
+}
+.glyph-sync,
+#target::after {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h17l-4-4M21 16H4l4 4'/></svg>");
+}
+.glyph-doc {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2.5h8L20 9v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2ZM13 3v6h6M8 13h8m-8 4h5'/></svg>");
+}
+.glyph-flow {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4h6v6H3zM15 14h6v6h-6zM6 10v5a2 2 0 0 0 2 2h7M9 7h7a2 2 0 0 1 2 2v1'/></svg>");
+}
+.glyph-chat {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M8 18.5 3 21l1.2-4.5A8 8 0 0 1 2.5 12C2.5 7.2 6.6 3.5 12 3.5s9.5 3.7 9.5 8.5-4.1 8-9.5 8a11 11 0 0 1-4-1.5ZM8 10h8m-8 4h5'/></svg>");
+}
+
+#source::after,
+#lab-product::after,
+#target::after {
+  content: '';
+  margin-left: 0.25em;
+}
+@media (forced-colors: active) {
+  .glyph,
+  #source::after,
+  #lab-product::after,
+  #target::after {
+    forced-color-adjust: none;
+  }
+}

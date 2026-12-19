@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flutter and employee apps across iOS, Android and web | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I worked on employee and retail apps, from mobile attendance and HR approvals to internal chat, QR checkout, reports and payment retries on iOS and Android."
+    />
+    <meta property="og:title" content="Flutter and employee apps across iOS, Android and web" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/checkout-retries.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/checkout-retries.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I worked on employee and retail apps, from mobile attendance and HR approvals to internal chat, QR checkout, reports and payment retries on iOS and Android."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Flutter and employee apps across iOS, Android and web",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/checkout-retries.html",
+        "description": "I worked on employee and retail apps, from mobile attendance and HR approvals to internal chat, QR checkout, reports and payment retries on iOS and Android."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 06</small>
+        <h1>Flutter and employee apps across iOS, Android and web</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · AUG 2026</small>
+        <p>
+          My mobile work included employee sign-in, team rosters and attendance check-in with GPS
+          and photos in August 2026. By October I was working on the Flutter employee app, including
+          payslip details, dispute history and HR notifications.
+        </p>
+        <h2>What carries across the apps?</h2>
+        <p>
+          I worked on shared Flutter components for manager apps, including sign-in and report
+          screens. Retail, employee and food service apps still need different workflows.
+        </p>
+        <h2>Food service apps</h2>
+        <p>
+          I contributed to POS promotion handling, brand styling for kitchen and manager screens,
+          and iOS build configuration for Stall Terminal. The app examples below focus on the
+          workflows I implemented.
+        </p>
+        <h2>Who uses each app?</h2>
+        <p>
+          I worked on shared Flutter components and on individual workflows for store owners,
+          managers, cashiers and employees. The portfolio shows illustrative screens with fictional
+          data.
+        </p>
+        <h2 id="employee-app">OneXEOS · HR and internal chat</h2>
+        <p>
+          OneXEOS is a multi-purpose employee app. Staff can check attendance, submit requests and
+          follow approvals, then discuss a shift change with their team in the same app. It also
+          supports sales, quotations, warehouse picking and tasks.
+        </p>
+        <p>
+          I worked on approval controls and editing restrictions for pending requests. In
+          <a href="internal-chat.html">internal chat</a>, I built pinned messages, unread summaries
+          and file previews. A colleague can catch up on a conversation, inspect a shift report and
+          open the linked task without leaving OneXEOS.
+        </p>
+        <p>
+          <a href="index.html#demo-employee-app"
+            >Explore a shift handover <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+          ·
+          <a href="https://apps.apple.com/vn/app/onexeos/id6826167643"
+            >View OneXEOS on the App Store <i class="glyph glyph-open" aria-hidden="true"></i
+          ></a>
+        </p>
+        <h2 id="retail-pos">Retail POS · Checkout</h2>
+        <p>
+          I added serial and lot selection, sales by weight and pricing by box or unit. When a
+          cashier loses a payment response, the Flutter app keeps the pending request ID. I added
+          idempotency support to the Python API so it can identify the retry.
+        </p>
+        <h2 id="retail-manager">Retail Manager · iOS, Android and web</h2>
+        <p>
+          I set up the app shell, store branding and system dark mode. I added an overview, profit
+          and loss reporting, a report directory and read-only views of shifts and staff.
+        </p>
+        <h2 id="shop-lite">Shop Lite · iOS and Android</h2>
+        <p>
+          I worked on app setup, cash and QR payments, transfers awaiting confirmation, refunds,
+          receipt sharing and CSV sales exports.
+        </p>
+        <section id="leadership">
+          <small>TEAM LEAD · DESIGN REVIEW</small>
+          <h2>Should the cashier press Pay again?</h2>
+          <p>
+            The server can save the checkout just before the connection drops. A timeout tells the
+            cashier nothing about whether the sale went through. Starting a new request at that
+            point risks a second receipt.
+          </p>
+          <p>
+            I worked on both sides of this boundary. The Flutter client keeps the pending attempt
+            and the Python API recognizes its key. Disabling the Pay button alone would only help
+            while that screen stays open.
+          </p>
+          <ol class="flow" aria-label="Lost response and recovery">
+            <li>Save attempt</li>
+            <li>Commit sale</li>
+            <li>Lose reply</li>
+            <li>Retry same key</li>
+          </ol>
+          <h2>How I would split the work</h2>
+          <p>
+            I lead the development team at OneXAPIs. This is a sample review plan based on the
+            checkout problem.
+          </p>
+          <ul>
+            <li>
+              <strong>Mobile.</strong> Keep the attempt across reconnects. Show a pending state
+              until the API confirms the outcome.
+            </li>
+            <li>
+              <strong>Backend.</strong> Return the original receipt on a matching retry. Reject a
+              changed sale or amount under the same key.
+            </li>
+            <li>
+              <strong>Review.</strong> Ask the developer to walk through a lost response, then
+              demonstrate what happens when two retries arrive together.
+            </li>
+          </ul>
+          <h2>What would convince me to ship?</h2>
+          <p>
+            In the standalone Python example, four concurrent requests for one attempt must return
+            the same receipt. A new sale must still work. The example uses a temporary SQLite
+            database and fictional data. A live payment provider would also need its own retry and
+            reconciliation checks.
+          </p>
+          <p>
+            <a href="examples/checkout.py" download>Download Python demo</a> ·
+            <a href="examples/test_checkout.py" download>Download tests</a>
+          </p>
+          <p>
+            Save both files together. From that folder, run <code>python checkout.py</code> and
+            <code>python -m unittest test_checkout</code>.
+          </p>
+        </section>
+        <h2>Build and release work</h2>
+        <p>
+          I worked on iOS staging builds and TestFlight notifications, Android build variants for
+          Retail POS, and web and Android development builds for Shop Lite and Retail Manager.
+        </p>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            The example starts with payment 42 recorded and the response missing. Retry twice to see
+            the request count increase while the payment count stays at one. Start a new sale to get
+            a different receipt.
+          </p>
+          <p>
+            The in-memory example covers request identity. Concurrent requests and how long results
+            are stored need separate checks in a deployed service.
+          </p>
+          <a href="index.html#demo-retail-pos"
+            >Retry a checkout <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#checkout-retries"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="mcp-permissions.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

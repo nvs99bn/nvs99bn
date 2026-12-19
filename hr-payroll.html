@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HR from attendance to payroll | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I built leave dashboards, shift rosters and attendance checks. My payroll work covers allowances, salary advances, payslip exports and approvals for earnings."
+    />
+    <meta property="og:title" content="HR from attendance to payroll" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/hr-payroll.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/hr-payroll.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built leave dashboards, shift rosters and attendance checks. My payroll work covers allowances, salary advances, payslip exports and approvals for earnings."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "HR from attendance to payroll",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/hr-payroll.html",
+        "description": "I built leave dashboards, shift rosters and attendance checks. My payroll work covers allowances, salary advances, payslip exports and approvals for earnings."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 05</small>
+        <h1>HR from attendance to payroll</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · APR 2026</small>
+        <p>
+          I built shift rosters with Excel imports and worked on leave dashboards, employee filters
+          and access permissions. I integrated attendance devices from multiple vendors, synced
+          shift assignments and flagged missing clock entries.
+        </p>
+        <h2>When overtime arrives after confirmation</h2>
+        <p>
+          I flagged overtime added after a shift was confirmed, routed earnings for approval and
+          showed payroll staff which approval process was active. Reviewers could see the extra
+          hours before accepting the change.
+        </p>
+        <h2>Checking the payslip</h2>
+        <p>
+          I showed which salary formula was used, added allowances to payslip exports and worked on
+          bulk imports of salary advances and reports comparing advances with departmental budgets.
+        </p>
+        <h2>Why separate worked and approved hours?</h2>
+        <ol class="flow" aria-label="Example workflow">
+          <li>8 h confirmed</li>
+          <li>2 h added</li>
+          <li>Review</li>
+          <li>Payroll</li>
+        </ol>
+        <p>
+          A roster records the plan. A clock entry tells us when someone worked. Approval determines
+          what payroll can use. In this example, replacing the confirmed eight hours with ten would
+          hide the change from the reviewer. Keeping both totals visible makes the two extra hours
+          easy to check.
+        </p>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            Start with a confirmed eight-hour shift. Add two hours. The example shows ten worked
+            hours and eight approved hours until you approve the change.
+          </p>
+          <p>
+            This example isolates one approval decision. Actual pay also depends on the company’s
+            shift, holiday and rounding settings.
+          </p>
+          <a href="index.html#demo-hr-payroll"
+            >Review overtime <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#hr-payroll"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="checkout-retries.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

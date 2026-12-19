@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OneXEOS internal chat for shift handovers | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I built internal chat across web and mobile, from department channels, search and notifications to pinned messages, unread summaries, away replies and in-chat file previews."
+    />
+    <meta property="og:title" content="OneXEOS internal chat for shift handovers" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/internal-chat.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/internal-chat.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built internal chat across web and mobile, from department channels, search and notifications to pinned messages, unread summaries, away replies and in-chat file previews."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "OneXEOS internal chat for shift handovers",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/internal-chat.html",
+        "description": "I built internal chat across web and mobile, from department channels, search and notifications to pinned messages, unread summaries, away replies and in-chat file previews."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 08</small>
+        <h1>OneXEOS internal chat for shift handovers</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · NOV 2026</small>
+        <p>
+          I worked on the API and interfaces for internal chat in the
+          <a href="checkout-retries.html#employee-app">OneXEOS employee app</a>. I connected
+          channels to HR departments and worked on read status, presence, notifications, file search
+          and drafts that retain attachments.
+        </p>
+        <h2>Picking up a shift</h2>
+        <p>
+          A supervisor returning to work can check a pinned announcement, read a summary of unread
+          messages, preview a report and open the linked task in the same conversation.
+        </p>
+        <ol class="flow" aria-label="Example handover">
+          <li>Catch up</li>
+          <li>Preview report</li>
+          <li>Open task</li>
+        </ol>
+        <h2>My contribution</h2>
+        <p>
+          I implemented the pinned message bar, unread summaries and automatic away replies. A
+          sender sees when a colleague will be back and receives one automatic reply during that
+          absence.
+        </p>
+        <p>
+          I built previews for Markdown, JSON and tables with progress, cancellation and file size
+          limits. The app can also display Office documents converted to PDF on the server.
+        </p>
+        <h2>Keeping long conversations usable</h2>
+        <p>
+          I reduced MongoDB round trips, aligned indexes with paginated chat queries and deferred
+          loading original images and videos in the timeline. This keeps large attachments out of
+          the initial list request.
+        </p>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            Send the shift report twice as Minh, then once as Lan. Each sender receives one reply
+            during the absence. At 14:00, the automatic replies stop.
+          </p>
+          <p>
+            The example uses a fixed local clock and sample file. Teams working across locations
+            also need a consistent time zone for away settings.
+          </p>
+          <a href="index.html#demo-internal-chat"
+            >Test away replies <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#internal-chat"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="eventbridge-billing.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

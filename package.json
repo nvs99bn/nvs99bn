@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/game.js --bundle --minify --format=iife --target=es2020 --outfile=game.js",
+    "build": "esbuild src/game.js --bundle --minify --format=iife --target=es2020 --outfile=game.js && esbuild src/sculpture.js --bundle --minify --format=iife --target=es2020 --outfile=sculpture.js",
     "test": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI chatbot and Vietnamese document search | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I connected an AI chatbot to CRM records and built Vietnamese document search. I later added answer quality checks, handoff to staff and AI usage reports."
+    />
+    <meta property="og:title" content="AI chatbot and Vietnamese document search" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/vietnamese-search.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/vietnamese-search.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I connected an AI chatbot to CRM records and built Vietnamese document search. I later added answer quality checks, handoff to staff and AI usage reports."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "AI chatbot and Vietnamese document search",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/vietnamese-search.html",
+        "description": "I connected an AI chatbot to CRM records and built Vietnamese document search. I later added answer quality checks, handoff to staff and AI usage reports."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 03</small>
+        <h1>AI chatbot and Vietnamese document search</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · MAY 2025</small>
+        <p>
+          In 2025 I worked on an AI chatbot that answers questions using uploaded documents. I built
+          upload APIs, worked on text splitting and embeddings, and added processing for
+          spreadsheets, presentations and CSV files.
+        </p>
+        <p>
+          I worked on LangGraph conversation flows, integrated Langfuse for prompt management and
+          connected chatbot conversations to sales channels and CRM records.
+        </p>
+        <h2>Improving answers after release</h2>
+        <p>
+          In 2026 I added quality checks, configurable handoff to staff and reporting on AI usage.
+          This gave the team a way to follow up when a conversation needed a person.
+        </p>
+        <p>
+          I combined keyword and vector search with reciprocal rank fusion. This combines positions
+          in ranked lists even when the two search methods score documents differently. I also built
+          a queue where the team can review low-rated answers alongside the documents the chatbot
+          retrieved.
+        </p>
+        <p>
+          As the service evolved, I helped move retrieval jobs from SQS to NATS JetStream and file
+          access from S3 to MinIO.
+        </p>
+        <h2>Finding an overtime form</h2>
+        <p>
+          In this English example, an employee types “apply for overtime”. A report and a request
+          form both match. The example below shows how the chatbot can pick the more useful
+          document.
+        </p>
+        <div class="architecture">
+          <small>SYSTEM DESIGN · ILLUSTRATIVE FLOW</small>
+          <h2>How the chatbot finds an answer</h2>
+          <p>Open each step to follow the decision.</p>
+          <details open>
+            <summary><span>01</span>Index</summary>
+            <p>
+              Split uploaded documents into passages and compute embeddings. Store enough
+              information to find the original document when reviewing an answer.
+            </p>
+          </details>
+          <details>
+            <summary><span>02</span>Retrieve</summary>
+            <p>
+              Search for normalized Vietnamese words and semantically similar passages. Combine
+              their ranks to choose context for the chatbot.
+            </p>
+          </details>
+          <details>
+            <summary><span>03</span>Review</summary>
+            <p>
+              When someone rates an answer poorly, inspect the retrieved passages. If the correct
+              form was missing, investigate retrieval. If it was present, review how the response
+              used it.
+            </p>
+          </details>
+        </div>
+        <section>
+          <h2>Why the form wins</h2>
+          <p>
+            “Overtime report” and “Overtime request” both share one word with the query. In this
+            example the report comes first on a tie.
+          </p>
+          <p>
+            The demo represents overtime, requests and reports with three hand-coded vector
+            dimensions. By cosine similarity, the form comes first, an overtime policy second and
+            the report third. These vectors illustrate the ranking process without loading an
+            embedding model.
+          </p>
+          <p>
+            Each ranked list contributes 1 / (60 + rank). A missing item contributes zero. The form
+            earns 1/62 + 1/61 and beats the report at 1/61 + 1/63.
+          </p>
+          <p>
+            Try “overtime report” to find the report or “request extra hours” to compare different
+            wording.
+          </p>
+          <a href="index.html#demo-vietnamese-search"
+            >Compare rankings <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#vietnamese-search"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="manufacturing.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

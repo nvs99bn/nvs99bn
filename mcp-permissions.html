@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MCP connectors and ERP access | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I built MCP tools for HR, orders, inventory, accounting and integrations. I carried user permissions into each session, logged tool calls and linked revocation to ERP access."
+    />
+    <meta property="og:title" content="MCP connectors and ERP access" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/mcp-permissions.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/mcp-permissions.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built MCP tools for HR, orders, inventory, accounting and integrations. I carried user permissions into each session, logged tool calls and linked revocation to ERP access."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "MCP connectors and ERP access",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/mcp-permissions.html",
+        "description": "I built MCP tools for HR, orders, inventory, accounting and integrations. I carried user permissions into each session, logged tool calls and linked revocation to ERP access."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 07</small>
+        <h1>MCP connectors and ERP access</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · OCT 2026</small>
+        <p>
+          I built Model Context Protocol (MCP) connectors for HR and platform integrations and
+          worked on a read-only accounting connector. Other tools let an assistant look up
+          customers, orders, sales and stock.
+        </p>
+        <h2>Keeping the assistant within the user’s permissions</h2>
+        <p>
+          I carried the selected access scope into the assistant session, logged tool calls and
+          linked revocation to the underlying ERP session. I tested that a read-only session could
+          inspect a record while requests to change it were blocked.
+        </p>
+        <h2>Automation inside the ERP</h2>
+        <p>
+          I also worked on workflow conditions, schedules in local time and delegated approvals.
+          These features let users decide when an action should run and who can approve it.
+        </p>
+        <h2>Where does the permission check belong?</h2>
+        <ol class="flow" aria-label="Example workflow">
+          <li>ERP session</li>
+          <li>Selected scope</li>
+          <li>Tool call</li>
+          <li>ERP record</li>
+        </ol>
+        <p>
+          A user may want an assistant to look up a record without letting it change the title. The
+          session carries that choice across calls. Checking the requested operation against the
+          scope before writing keeps the original title intact, even if the assistant requests an
+          edit.
+        </p>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            Read a record, then try to rename it in a read-only session. The example returns 403 and
+            leaves the revision count unchanged. Grant edit access and repeat the action to see a
+            new revision.
+          </p>
+          <p>
+            The example runs entirely in the browser. In the system I worked on, the permission
+            check also had to hold when a tool was invoked outside the consent screen.
+          </p>
+          <a href="index.html#demo-mcp-permissions"
+            >Check permissions <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#mcp-permissions"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="internal-chat.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>

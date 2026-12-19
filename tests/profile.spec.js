@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('3D voyage discovers islands, persists progress and resets', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/#adventure');
+  await page.goto('/voyage.html#adventure');
   await expect(page.locator('#ocean')).toHaveAttribute('data-ready', 'true');
   await page.locator('#adventure').screenshot({ path: 'preview-game.png' });
   for (let i = 0; i < 3; i++) {
@@ -33,7 +33,7 @@ test('navigation preserves elapsed time with a slow animation loop', async ({ pa
     window.requestAnimationFrame = (callback) =>
       nativeFrame(() => setTimeout(() => callback(performance.now()), 125));
   });
-  await page.goto('/#adventure');
+  await page.goto('/voyage.html#adventure');
   await expect(page.locator('#ocean')).toHaveAttribute('data-ready', 'true');
   await page.locator('[data-island="2"]').click();
   await expect(page.locator('[data-island="2"]')).toHaveClass(/discovered/, { timeout: 15000 });
@@ -41,7 +41,7 @@ test('navigation preserves elapsed time with a slow animation loop', async ({ pa
 });
 
 test('timer, browser notes, export and safe searchable destinations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/voyage.html');
   await page.locator('[data-minutes="5"]').click();
   await expect(page.locator('#timer')).toHaveText('05:00');
   await page.locator('#toggle').click();
@@ -78,7 +78,7 @@ test('timer, browser notes, export and safe searchable destinations', async ({ p
 test('mobile layout, touch destination and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/#adventure');
+  await page.goto('/voyage.html#adventure');
   await expect(page.locator('#ocean')).toHaveAttribute('data-ready', 'true');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: 'preview-mobile.png', fullPage: true });
@@ -93,7 +93,7 @@ test('WebGL unavailable still exposes islands and tools', async ({ page }) => {
       return String(type).includes('webgl') ? null : original.call(this, type, ...args);
     };
   });
-  await page.goto('/#adventure');
+  await page.goto('/voyage.html#adventure');
   await expect(page.locator('#game-status')).toContainText('3D is unavailable');
   await page.locator('[data-island="2"]').click();
   await expect(page.locator('#discovery-link')).toHaveAttribute('href', 'case-study.html');
@@ -102,7 +102,7 @@ test('WebGL unavailable still exposes islands and tools', async ({ page }) => {
 test('case study is reachable without the game and reads on mobile', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/voyage.html');
   await page.getByRole('link', { name: 'Read the case study' }).click();
   await expect(page).toHaveURL(/case-study\.html$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('A profile you can');

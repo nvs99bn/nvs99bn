@@ -1,36 +1,38 @@
-# The Sunny
+# VSean portfolio
 
-A static One Piece fan-themed profile and companion site. The README links to the 3D voyage on GitHub Pages. Public copy describes the owner’s applied AI engineering direction and general Python, TypeScript, interface, integration and testing work. Private repository names, code, business details and review evidence are not included.
+The static portfolio uses local fonts, assets and a bundled Three.js renderer. The home page displays a frame rendered from the workstation scene until the visitor interacts with it. Project links load the renderer immediately. Update the renderer in `src/sculpture.js` and the adjacent scene modules.
 
-## Develop
+## Local checks
 
-Requires Node.js and Python 3.
+Use Node.js 24 and Python 3.11 or newer. From the repository root run the following commands.
 
 ```sh
 npm ci
 npm run build
-python -m http.server 8765 --bind 127.0.0.1
-```
-
-Open http://127.0.0.1:8765. Edit `src/game.js` for the Three.js world, then rebuild `game.js`. The committed bundle runs without a CDN. GitHub Pages publishes from `main`, repository root.
-
-The public project story is available in [CASE_STUDY.md](CASE_STUDY.md) and `case-study.html`. Keep claims consistent with shipped functionality and actual checks. The case study credits AI assistance and makes no model-training or traffic claims.
-
-## Verify
-
-```sh
+npm run format:check
+python -B -m unittest discover -s examples
+python -B -m unittest discover -s tests
 npx playwright install chromium
 npm test
+python -B release.py
 ```
 
-Alternatively set `CHROME_PATH` to an installed Chromium executable. Tests cover island discoveries, saved progress, mobile layout, unavailable WebGL, timer controls, notes export, and bookmark validation.
+Set `CHROME_PATH` to use an installed Chromium browser. The tests cover the portfolio and the archived local pages. The archive stays in the working tree for old links and regression tests.
 
-Run `npm run format` before committing. GitHub Actions checks formatting, rebuilds the game to detect a stale bundle, and runs the browser journeys on pushes and pull requests. Dependabot opens dependency update PRs monthly; updates are not merged automatically.
+## Publication
 
-## Storage and behavior
+`release.py` checks page metadata and local HTML links, then writes `dist/portfolio.zip`. The archive includes the public pages, CV, assets, licenses and illustrative Python examples. Only those files belong in the published site. Keep previews, inbox data, test logs and the old personal project out of the deployment.
 
-- Notes, timezone, added links and game discoveries stay in the visitor’s browser local storage. They are not sent to a server or shared with other visitors. Clearing browser data removes them. Notes can be exported as text.
-- The timer uses a wall-clock deadline while the page remains open. Reloading resets it. Leaving the tab does not guarantee a background notification.
-- Tools are available without completing the game. Reduced-motion settings disable decorative scene movement. Buttons remain usable when WebGL is unavailable.
-- The README has no visitor counter. Image counters cannot identify GitHub viewers or exclude the profile owner, so they cannot meet the requirement to count only other accounts.
-- The artwork is One Piece fan art. The 3D scene is built from code. Three.js is distributed under its MIT license, included in `THIRD_PARTY_LICENSES.txt`.
+The intended URL is https://nvs99bn.github.io/nvs99bn/. Update canonical and social metadata, structured data, sitemap, CV, README, release script and llms.txt together if it changes.
+
+The repository currently serves the root of main. Before merging a public release, switch the Pages source to GitHub Actions to avoid publishing the entire source tree. After the workflow is on main, run Quality checks manually from main with **publish** selected. The default run produces the static archive without deploying it. To roll back, restore the last approved revision on main and run the same checks and publish action.
+
+After deployment verify the home page, the CV and the ticket workflow, then open a mobile project directly and verify the example dialog. Verify the old game URL is absent. The profile README is a separate GitHub surface and uses assets/dawn from the repository.
+
+## Ask and contact
+
+Run `python preview.py` and open [Ask VSean on your machine](http://127.0.0.1:8891/#ask). The preview listens on loopback only. The separate local save action saves a UTF-8 text file in `../OneX-profile-private/Ask-Inbox/`. Set `--inbox` to use another directory outside the site. Run `python -B -m unittest discover -s tests` to check delivery with temporary data.
+
+Ask searches the bundled project notes in the browser. The optional on-device language model can rephrase a match. A static deployment or a file preview offers copy and LinkedIn instead of a server inbox. No message is automatically sent to LinkedIn.
+
+The Email Sơn dialog opens a draft in Gmail or the visitor’s default mail app only when they select that option. The visitor sends the email. The local preview also provides a separate save action that never forwards mail.

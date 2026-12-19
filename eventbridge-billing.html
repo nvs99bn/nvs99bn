@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AWS infrastructure, queues and scheduling | Văn Sơn</title>
+    <meta
+      name="description"
+      content="I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+    />
+    <meta property="og:title" content="AWS infrastructure, queues and scheduling" />
+    <meta
+      property="og:image"
+      content="https://nvs99bn.github.io/nvs99bn/assets/dawn/portfolio-card.png"
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/eventbridge-billing.html" />
+    <meta property="og:url" content="https://nvs99bn.github.io/nvs99bn/eventbridge-billing.html" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer and Team Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "AWS infrastructure, queues and scheduling",
+        "author": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead and Full-stack Developer",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" },
+          "url": "https://nvs99bn.github.io/nvs99bn/",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        },
+        "url": "https://nvs99bn.github.io/nvs99bn/eventbridge-billing.html",
+        "description": "I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+      }
+    </script>
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" alt="VSean home" /></a
+      ><a href="VSean-CV.pdf">CV (PDF) <i class="glyph glyph-open" aria-hidden="true"></i></a>
+    </header>
+    <main>
+      <article>
+        <small>ENGINEERING NOTES &nbsp; / &nbsp; 01</small>
+        <h1>AWS infrastructure, queues and scheduling</h1>
+        <p>
+          By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
+        </p>
+        <small>FIRST DOCUMENTED WORK · MAY 2023</small>
+        <p>
+          I moved sign-in from Amplify to an auth API in 2023. In 2024 I worked on S3 files for
+          purchase orders and Lambda configuration. I later handled Cognito sign-in errors and
+          worked on permissions for serverless services.
+        </p>
+        <h2>From uploads to searchable files</h2>
+        <p>
+          I implemented multipart uploads, including completion and cancellation, and worked on
+          temporary upload credentials with AWS STS. I built a path to rebuild DynamoDB metadata
+          from S3 objects. I also worked on secondary indexes and capacity settings.
+        </p>
+        <h2>When a worker fails</h2>
+        <p>
+          I connected DynamoDB stream events to SQS, configured batch processing and set up
+          dead-letter queues for indexing and retrieval. This separated failed messages for
+          inspection. For the RAG service, I later moved SQS polling to NATS JetStream and S3 file
+          reads to MinIO.
+        </p>
+        <h2>Scheduling work when it becomes due</h2>
+        <p>
+          I used EventBridge for publishing schedules, then replaced daily contract billing scans
+          with per-record schedules for billing and reminders. I later worked on migrating that
+          scheduling logic to an application service. The sample below isolates the behavior that
+          should survive a change of scheduler.
+        </p>
+        <div class="architecture">
+          <small>SYSTEM DESIGN · ILLUSTRATIVE FLOW</small>
+          <h2>What happens when an indexing job fails?</h2>
+          <p>Open each step to follow the decision.</p>
+          <details open>
+            <summary><span>01</span>DynamoDB Streams</summary>
+            <p>
+              A change to file metadata produces a stream event. The event identifies the record
+              that needs indexing.
+            </p>
+          </details>
+          <details>
+            <summary><span>02</span>SQS</summary>
+            <p>
+              The queue holds pending work so the indexing worker can process a batch separately
+              from the original update.
+            </p>
+          </details>
+          <details>
+            <summary><span>03</span>Worker</summary>
+            <p>
+              If a message repeatedly fails, a dead-letter queue keeps it available for inspection.
+              Before replaying it, check whether a newer version of the file has replaced the
+              original.
+            </p>
+          </details>
+        </div>
+        <section>
+          <h2>Example with sample data</h2>
+          <p>
+            Create a sample invoice due on Friday, then move its due date to Monday. Check whether a
+            Friday reminder still fires. Repeat after marking the invoice paid.
+          </p>
+          <p>
+            This is a proposed acceptance test. Due date changes and cancellations need explicit
+            handling when scheduling work in advance.
+          </p>
+          <a href="index.html#demo-eventbridge-billing"
+            >Reschedule a reminder <i class="glyph glyph-next" aria-hidden="true"></i
+          ></a>
+        </section>
+      </article>
+      <nav>
+        <a href="index.html#eventbridge-billing"
+          ><i class="glyph glyph-back" aria-hidden="true"></i> Portfolio</a
+        ><a href="platform-sync.html"
+          >Next note <i class="glyph glyph-next" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </main>
+  </body>
+</html>
