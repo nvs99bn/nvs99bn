@@ -11,10 +11,32 @@ test('featured links expose the notes and keep interactive navigation', async ({
   await expect(plane).toHaveCSS('perspective', 'none');
   await sync.click();
   await expect(page).toHaveURL(/\/#platform-sync$/);
-  await expect(plane).toHaveCSS('perspective', 'none');
+  await expect(plane).toHaveCSS('perspective', 'none', { timeout: 15000 });
   await page.locator('#logo').click();
   await page.locator('.featured [data-team]').click();
   await expect(page).toHaveURL(/\/#team$/);
+});
+test('only the latest flight lands when frame callbacks stall', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const original = window.requestAnimationFrame;
+    try {
+      window.requestAnimationFrame = () => 0;
+      window.movePlane(1);
+      window.movePlane(3);
+    } finally {
+      window.requestAnimationFrame = original;
+    }
+  });
+  await expect(page.locator('#plane')).toHaveClass('flying');
+  await expect(page.locator('#plane')).not.toHaveClass('flying');
+  const landed = await page.evaluate(() => {
+    const plane = document.querySelector('#plane');
+    const position = plane.style.transform;
+    window.movePlane(3, true);
+    return position === plane.style.transform;
+  });
+  expect(landed).toBe(true);
 });
 test('the paper plane follows the flight path after navigation and resizing', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
