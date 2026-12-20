@@ -702,11 +702,13 @@ let wheel;
 function enterSection(section, dir = 1, preview = false) {
   if (section === 1) project = timeline.at(dir > 0 ? 0 : -1)[0];
   if (section === 2) year = dir > 0 ? 0 : jobs.length - 1;
-  show(section, false, false, preview && dir < 0 ? -1 : 0);
+  const fromEnd = dir < 0 && (preview || section === 2);
+  show(section, false, false, fromEnd ? -1 : 0);
 }
 function navigateGesture(dir, preview) {
-  // Experience years are already the steps of the timeline scene.
-  if (preview && activeDemo !== 5 && activeDemo !== 6) {
+  // Team changes the main narrative on each step, even outside the 3D preview.
+  const team = current === 2 && year === 3;
+  if (team || (preview && activeDemo !== 5 && activeDemo !== 6)) {
     const next = sceneStep + dir;
     if (next >= 0 && next < demos[activeDemo].length) {
       setStep(next);

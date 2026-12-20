@@ -30,11 +30,16 @@ test('Wheel follows steps and project chronology in both directions and ignores 
   await expect(page).toHaveURL(/#internal-chat$/);
   await wheel('#copy', 80);
   await expect(page).toHaveURL(/#experience$/);
-  for (const year of [0, 1, 2, 3]) {
+  for (const year of [0, 1, 2]) {
     await expect(page.locator('#copy [data-year][aria-pressed=true]')).toHaveAttribute(
       'data-year',
       String(year),
     );
+    await wheel('#copy', 80);
+  }
+  for (const step of [1, 2, 3]) {
+    await expect(page).toHaveURL(/#team$/);
+    await expect(meter).toHaveAttribute('aria-valuenow', String(step));
     await wheel('#copy', 80);
   }
   await expect(page).toHaveURL(/#ask$/);
@@ -44,7 +49,12 @@ test('Wheel follows steps and project chronology in both directions and ignores 
   await expect(page).toHaveURL(/#contact$/);
   await wheel('#copy', -80);
   await expect(page).toHaveURL(/#ask$/);
-  for (const year of [3, 2, 1, 0]) {
+  for (const step of [3, 2, 1]) {
+    await wheel('#copy', -80);
+    await expect(page).toHaveURL(/#team$/);
+    await expect(meter).toHaveAttribute('aria-valuenow', String(step));
+  }
+  for (const year of [2, 1, 0]) {
     await wheel('#copy', -80);
     await expect(page.locator('#copy [data-year][aria-pressed=true]')).toHaveAttribute(
       'data-year',
