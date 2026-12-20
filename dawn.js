@@ -589,7 +589,15 @@ async function ask(q) {
         : /store\s*front|web\s*builder/i.test(q)
           ? data.length - 1
           : scores.indexOf(best);
-  if (/\b(aws|amazon web services|cloud|s3|sqs|lambda|eventbridge)\b/.test(query)) {
+  if (
+    /\b(ung dung di dong|ung dung nhan vien|app nhan vien|ung dung nao|ios|android)\b/.test(query)
+  ) {
+    index = 0;
+    best = 1;
+  } else if (/\b(bang luong|tien luong|cham cong|nhan su)\b/.test(query)) {
+    index = 6;
+    best = 1;
+  } else if (/\b(aws|amazon web services|cloud|s3|sqs|lambda|eventbridge)\b/.test(query)) {
     index = 3;
     best = 1;
   }
@@ -632,6 +640,7 @@ async function ask(q) {
     updateScene(7);
   }
   if (best && (index === data.length - 1 || index === 0)) return;
+  if (document.documentElement.lang === 'vi') return;
   if (best && window.LanguageModel && !session) {
     modelPromise ??= loadLocalModel();
     session = await modelPromise;
@@ -646,7 +655,8 @@ async function ask(q) {
           ' Question: ' +
           q,
       );
-      if (token === id && a.length < 235) $('#answer').textContent = a;
+      if (token === id && a.length < 235 && document.documentElement.lang === 'en')
+        $('#answer').textContent = a;
     } catch {}
 }
 document.addEventListener('click', (e) => {
@@ -689,13 +699,41 @@ addEventListener('keydown', (e) => {
   let keys = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
   if (keys[e.key]) {
     e.preventDefault();
-    if (!e.repeat) show(current + keys[e.key]);
+    if (!e.repeat) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') navigateGesture(keys[e.key], current === 1);
+      else show(current + keys[e.key]);
+    }
   }
   if (e.key === 'Home') show(0);
   if (e.key === 'End') show(4);
 });
 // Keep a single gesture on its original surface, even if the scene changes underneath it.
 let wheel;
+function navigateGesture(dir, preview) {
+  if (preview && activeDemo !== 5) {
+    const next = sceneStep + dir;
+    if (next >= 0 && next < demos[activeDemo].length) {
+      setStep(next);
+      return;
+    }
+  }
+  // Traverse the visible chronology, not the internal scene IDs.
+  const entering = current + dir === 1;
+  if (current === 1 || entering) {
+    const index = entering
+      ? dir > 0
+        ? 0
+        : timeline.length - 1
+      : timeline.findIndex(([id]) => id === project) + dir;
+    if (timeline[index]) {
+      project = timeline[index][0];
+      show(1, !entering);
+      if (preview && dir < 0) setStep(demos[activeDemo].length - 1);
+      return;
+    }
+  }
+  show(current + dir);
+}
 function scrollable(target, delta) {
   return (
     copy.contains(target) &&
@@ -741,14 +779,7 @@ addEventListener(
     wheel.amount += Math.abs(delta);
     if (wheel.amount < 44) return;
     wheel.done = true;
-    if (wheel.visual && activeDemo !== 5) {
-      const next = sceneStep + dir;
-      if (next >= 0 && next < demos[activeDemo].length) {
-        setStep(next);
-        return;
-      }
-    }
-    show(current + dir);
+    navigateGesture(dir, wheel.visual);
   },
   { passive: false },
 );
@@ -760,14 +791,16 @@ addEventListener(
     if (
       e.touches.length !== 1 ||
       document.querySelector('dialog[open], nav.open') ||
-      e.target.closest('input,textarea,select') ||
-      (copy.contains(e.target) && copy.scrollHeight > copy.clientHeight + 1)
+      e.target.closest('input,textarea,select')
     )
       return;
     touch = {
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
       canvas: !!e.target.closest('canvas'),
+      visual: !!e.target.closest('#visual'),
+      canUp: scrollable(e.target, -1),
+      canDown: scrollable(e.target, 1),
     };
   },
   { passive: true },
@@ -779,13 +812,15 @@ addEventListener(
   'touchend',
   (e) => {
     if (!touch) return;
-    const { x, y, canvas } = touch;
+    const { x, y, canvas, visual, canUp, canDown } = touch;
     touch = null;
     const dx = x - e.changedTouches[0].clientX,
       dy = y - e.changedTouches[0].clientY;
     if (canvas && Math.abs(dy) < Math.abs(dx) * 1.35) return;
-    const distance = Math.abs(dy) > Math.abs(dx) ? dy : dx;
-    if (Math.abs(distance) > 55) show(current + Math.sign(distance));
+    const vertical = Math.abs(dy) > Math.abs(dx);
+    if (vertical && (dy > 0 ? canDown : canUp)) return;
+    const distance = vertical ? dy : dx;
+    if (Math.abs(distance) > 55) navigateGesture(Math.sign(distance), visual && vertical);
   },
   { passive: true },
 );

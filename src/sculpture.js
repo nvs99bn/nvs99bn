@@ -333,7 +333,7 @@ async function studio() {
     function text(ctx, str, x, y, n, color = white, bold = 600) {
       ctx.fillStyle = color;
       ctx.font = bold + ' ' + n + 'px "Manrope Variable","Segoe UI",sans-serif';
-      ctx.fillText(str, x, y, Math.max(1, 990 - x));
+      ctx.fillText(window.localize(str), x, y, Math.max(1, 990 - x));
     }
     function landscape() {
       const sky = c.createLinearGradient(0, 0, 0, 610);
@@ -425,7 +425,7 @@ async function studio() {
       grad.addColorStop(0, '#181923');
       grad.addColorStop(1, '#45282f');
       rect(c, 0, 0, 1024, 610, 0, grad);
-      text(c, 'VSEAN   /   ' + a[0].toUpperCase(), 52, 78, 38);
+      text(c, 'VSEAN   /   ' + window.localize(a[0]).toUpperCase(), 52, 78, 38);
       text(c, '0' + (step + 1) + ' / 03', 807, 77, 36, coral);
       rect(c, 53, 119, 918, 360, 26, '#fff4df');
       text(c, a[2 + step], 96, 251, 84, '#ad381d', 650);
@@ -463,6 +463,10 @@ async function studio() {
     useCatalog = initial.useCatalog;
   }
   paint();
+  addEventListener('portfolio-language', () => {
+    paint();
+    dirty = true;
+  });
   document.fonts.ready.then(() => {
     paint();
     dirty = true;

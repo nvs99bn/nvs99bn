@@ -1,12 +1,28 @@
 // Keep the portfolio readable while the renderer and GPU initialize.
 (() => {
+  const host = document.querySelector('#visual');
+  const canvas = host.querySelector('canvas');
+  const poster = new Image();
+  poster.onload = () => {
+    host.classList.remove('poster-failed');
+    host.classList.add('poster-loaded');
+  };
+  poster.onerror = () => host.classList.add('poster-failed');
+  poster.src = 'assets/dawn/desk.webp';
+  setTimeout(() => {
+    if (!poster.complete) host.classList.add('poster-failed');
+  }, 15000);
   let pending = false;
   function start() {
     if (pending) return;
     pending = true;
     const script = document.createElement('script');
     script.src = 'sculpture.js';
+    setTimeout(() => {
+      if (!host.classList.contains('ready')) host.classList.add('loading-timeout');
+    }, 15000);
     script.onerror = () => {
+      canvas.hidden = true;
       document.querySelector('#pause').hidden = true;
     };
     document.body.append(script);
@@ -17,7 +33,6 @@
   }
   // The home page starts with a frame rendered from the same scene. Load the
   // interactive renderer on first engagement, or immediately on any project.
-  const canvas = document.querySelector('#visual canvas');
   window.addEventListener('stage', start, { once: true });
   canvas.addEventListener('pointermove', start, { once: true });
   canvas.addEventListener('pointerdown', start, { once: true });

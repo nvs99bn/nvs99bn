@@ -193,7 +193,7 @@ export function workflow(id, { box, disc, group, shadow }) {
       ctx.fillStyle = s === 2 ? '#ff9563' : '#fff0d8';
       ctx.font = '700 68px "Be Vietnam Pro", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(title, 512, 81, 980);
+      ctx.fillText(window.localize(title), 512, 81, 980);
       map.needsUpdate = true;
       return title;
     },

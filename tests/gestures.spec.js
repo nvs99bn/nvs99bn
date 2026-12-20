@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
-test('Wheel stays on the preview for a step, moves between sections at edges and ignores momentum', async ({
+test('Wheel follows steps and project chronology in both directions and ignores momentum', async ({
   page,
 }) => {
   await page.goto('/#checkout-retries');
@@ -18,15 +18,39 @@ test('Wheel stays on the preview for a step, moves between sections at edges and
   await wheel('#route', -80);
   await expect(meter).toHaveAttribute('aria-valuenow', '1');
   await wheel('canvas', -80);
-  await expect(page).toHaveURL(/#home$/);
+  await expect(page).toHaveURL(/#hr-payroll$/);
+  await expect(meter).toHaveAttribute('aria-valuenow', '3');
   await wheel('#copy', 80);
   await expect(page).toHaveURL(/#checkout-retries$/);
   await page.goto('/#shop-lite');
   await expect(meter).toHaveAttribute('aria-valuenow', '4');
   await wheel('canvas', 80);
+  await expect(page).toHaveURL(/#mcp-permissions$/);
+  await wheel('#copy', 80);
+  await expect(page).toHaveURL(/#internal-chat$/);
+  await wheel('#copy', 80);
   await expect(page).toHaveURL(/#experience$/);
   await wheel('#copy', 80);
   await expect(page).toHaveURL(/#ask$/);
+});
+test('AWS flows into Sync after the final preview, then reverses to the last AWS step', async ({
+  page,
+}) => {
+  await page.goto('/#eventbridge-billing');
+  const gesture = async (deltaY) => {
+    await page.waitForTimeout(260);
+    await page.locator('#visual').dispatchEvent('wheel', { deltaY });
+  };
+  for (let step = 2; step <= 3; step++) {
+    await gesture(90);
+    await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', String(step));
+    await expect(page).toHaveURL(/#eventbridge-billing$/);
+  }
+  await gesture(90);
+  await expect(page).toHaveURL(/#platform-sync$/);
+  await gesture(-90);
+  await expect(page).toHaveURL(/#eventbridge-billing$/);
+  await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', '3');
 });
 test('Mobile previews open a matching decision and never submit real data', async ({ page }) => {
   await page.goto('/#retail-manager');

@@ -14,8 +14,14 @@ export function productModel(
     c.font = 'bold ' + Math.floor(sheet.height * 0.86) + 'px "Segoe UI", sans-serif';
     c.textAlign = 'center';
     c.fillStyle = color;
-    c.fillText(value, 256, sheet.height * 0.79, 498);
     const map = new T.CanvasTexture(sheet);
+    function paintCaption() {
+      c.clearRect(0, 0, sheet.width, sheet.height);
+      c.fillText(window.localize(value), 256, sheet.height * 0.79, 498);
+      map.needsUpdate = true;
+    }
+    paintCaption();
+    window.addEventListener('portfolio-language', paintCaption);
     map.colorSpace = T.SRGBColorSpace;
     const label = new T.Mesh(
       new T.PlaneGeometry(w, h),

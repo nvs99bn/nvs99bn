@@ -140,3 +140,20 @@ p {
     font-size: 21px;
   }
 }
+header {
+  gap: 12px;
+}
+header a:first-child {
+  margin-right: auto;
+}
+@media (max-width: 420px) {
+  header {
+    gap: 8px;
+  }
+  header img {
+    width: 85px;
+  }
+  header a {
+    font-size: 14px;
+  }
+}

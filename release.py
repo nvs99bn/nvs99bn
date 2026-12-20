@@ -12,7 +12,7 @@ BASE = 'https://nvs99bn.github.io/nvs99bn/'
 PAGES = set('index checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FILES = {
     '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
-    'dawn.css', 'type.css', 'notes.css', 'icons.css',
+    'dawn.css', 'type.css', 'notes.css', 'icons.css', 'language.js', 'vi.js',
     'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
     'assets/dawn/portfolio-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
     'assets/dawn/light-mark.svg', 'assets/dawn/dark-mark.svg',

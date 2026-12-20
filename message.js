@@ -17,19 +17,24 @@
       return;
     }
     if (webmail) {
-      const params = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject, body });
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: recipient,
+        su: window.localize(subject),
+        body,
+      });
       window.open('https://mail.google.com/mail/?' + params, '_blank', 'noopener,noreferrer');
     } else {
       location.href =
         'mailto:' +
         recipient +
         '?subject=' +
-        encodeURIComponent(subject) +
+        encodeURIComponent(window.localize(subject)) +
         '&body=' +
         encodeURIComponent(body);
     }
-    status.textContent =
-      'Send the draft in your email app. If it did not open, copy the message and email address above.';
+    status.textContent = 'If the draft didn’t open, copy your message and the email address above.';
   };
   dialog.querySelector('[data-gmail]').onclick = () => draft(true);
   dialog.querySelector('[data-mailto]').onclick = () => draft(false);
@@ -43,10 +48,21 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-message]')) return;
     const typed = document.querySelector('#copy input')?.value.trim();
-    if (typed !== undefined) question.value = typed;
+    if (typed && typed !== question.dataset.prefill) {
+      question.value = typed;
+      question.setCustomValidity('');
+      question.dataset.prefill = typed;
+    }
     status.textContent = '';
     dialog.showModal();
+    if (matchMedia('(pointer: fine)').matches) question.focus();
   });
+  question.oninput = () => {
+    status.textContent = '';
+    question.setCustomValidity(
+      question.value.trim() ? '' : window.localize('Please enter a message.'),
+    );
+  };
   form.onsubmit = async (e) => {
     e.preventDefault();
     const text = question.value.trim();

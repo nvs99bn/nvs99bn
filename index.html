@@ -156,6 +156,14 @@
         <nav aria-label="Sections"></nav>
         <div class="flex">
           <button
+            id="language"
+            lang="vi"
+            title="Chuyển sang tiếng Việt"
+            aria-label="Chuyển sang tiếng Việt"
+          >
+            VI
+          </button>
+          <button
             id="world-toggle"
             aria-label="Full desk scene"
             aria-pressed="true"
@@ -261,6 +269,29 @@
           </div></noscript
         >
         <div title="Scroll to change steps. Drag to rotate." id="visual" data-demo="5">
+          <div class="studio-loading" role="status">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <mask id="signature">
+                  <path
+                    pathLength="1"
+                    d="M2 45 Q28 16 29 41 L28 87 Q60 17 85 12 C105 10 78 48 45 51"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="19"
+                    stroke-linecap="round"
+                  />
+                </mask>
+              </defs>
+              <path
+                mask="url(#signature)"
+                fill="currentColor"
+                d="M3 39C11 28 26 19 33 27C40 35 34 59 35 69C46 45 71 0 91 7C108 14 81 50 51 57L56 48C77 38 89 18 85 18C78 16 55 53 39 88C36 96 25 95 22 87C17 76 27 35 21 37L8 45Z M45 58L54 43L66 44Q59 53 45 58Z"
+              />
+              <path class="signature-accent" fill="#e56532" d="M46 78L84 56L88 65L44 87Z" />
+            </svg>
+            Loading VSean Studio
+          </div>
           <canvas
             aria-label="VSean studio with a laptop and phone showing project workflows."
           ></canvas>
@@ -288,10 +319,18 @@
             <i class="glyph glyph-close" aria-hidden="true"></i>
           </button>
         </div>
-        <p>Choose Gmail or your email app. Review your draft and press Send there.</p>
+        <p class="recipient">
+          <i class="glyph glyph-mail" aria-hidden="true"></i><span>nvs99bn@gmail.com</span>
+        </p>
         <form>
           <label
-            >Your message<textarea name="question" rows="4" maxlength="1200" required></textarea>
+            >Your message<textarea
+              name="question"
+              rows="5"
+              maxlength="1200"
+              placeholder="What would you like to discuss?"
+              required
+            ></textarea>
           </label>
           <label
             >Reply email for local inbox (optional)<input
@@ -300,6 +339,7 @@
               maxlength="180"
               autocomplete="email"
           /></label>
+          <p class="draft-hint">Choose where to review and send your draft.</p>
           <div class="actions">
             <button type="button" class="pill solid" data-gmail>
               Open Gmail <i class="glyph glyph-open" aria-hidden="true"></i>
@@ -308,14 +348,13 @@
               Open email app <i class="glyph glyph-open" aria-hidden="true"></i>
             </button>
           </div>
-          <p class="recipient">To <span>nvs99bn@gmail.com</span></p>
-          <div class="actions">
-            <button class="pill" type="submit">Save to local inbox</button
+          <div class="message-tools">
+            <button type="submit">Save to local inbox</button
             ><a
               href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
               target="_blank"
               rel="noopener noreferrer"
-              >Open LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i
+              >LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i
             ></a>
           </div>
           <div role="status"></div>
@@ -349,6 +388,7 @@
     <script src="dawn.js"></script>
     <script src="message.js"></script>
     <script src="lab.js"></script>
+    <script src="language.js"></script>
     <script src="studio-loader.js"></script>
   </body>
 </html>

@@ -101,13 +101,20 @@
           const exact = values.match === 'Exact phrase',
             hybrid = values.match === 'Hybrid';
           const q = clean(values.query, exact)
+            .replace(/\bdon xin tang ca\b/g, 'overtime request')
+            .replace(/\bdang ky lam them\b/g, 'request extra hours')
             .replace(/\b(xin|de nghi)\b/g, 'apply for')
             .replace(/\bdang ky tang ca\b/g, 'overtime request')
             .replace(/\bbao cao tang ca\b/g, 'overtime report')
             .replace(/\b(tang ca|lam them gio)\b/g, 'overtime');
           const terms = [...new Set(q.split(' ').filter(Boolean))];
           const keyword = rank((title) => {
-            if (exact) return Number(Boolean(q) && clean(title, true).includes(q));
+            if (exact)
+              return Number(
+                Boolean(q) &&
+                  (clean(title, true).includes(q) ||
+                    clean(window.localize(title), true).includes(clean(values.query, true))),
+              );
             const tokens = clean(title, exact).split(' ');
             return terms.filter((t) => tokens.includes(t)).length;
           });
@@ -459,6 +466,7 @@
     select('#intro').textContent = example.description;
     select('#lab-note').href = document.querySelector('#copy .stack a').getAttribute('href');
     form.innerHTML = example.controls;
+    if (form.elements.query) form.elements.query.value = window.localize(form.elements.query.value);
     if (+index === 1 && useCatalog) form.elements.dest.value = 'Catalog';
     function render(action) {
       const result = run(action, Object.fromEntries(new FormData(form)));

@@ -45,7 +45,7 @@ function makeScreen(side) {
     function label(v, x, y, n, c = ink, b = 600) {
       ctx.fillStyle = c;
       ctx.font = b + ' ' + n + 'px "Be Vietnam Pro", "Segoe UI", sans-serif';
-      ctx.fillText(v, x, y, 558);
+      ctx.fillText(window.localize(v), x, y, 558);
     }
     rect(0, 0, 640, 1320, 0, paper);
     label('9:41', 52, 71, 29);

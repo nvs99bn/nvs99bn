@@ -591,7 +591,7 @@ body {
   background: #ffb470;
   color: #251819;
 }
-#frame[data-theme='dark'] form {
+#frame[data-theme='dark'] #copy form {
   background: #35251d;
 }
 #frame[data-theme='dark'] input::placeholder {
@@ -1583,6 +1583,7 @@ p {
   border-radius: 24px;
   padding: clamp(16px, 4vw, 30px);
   width: min(94vw, 510px);
+  overscroll-behavior: contain;
   max-height: 95dvh;
 }
 #message::backdrop {
@@ -1590,7 +1591,7 @@ p {
   backdrop-filter: blur(6px);
 }
 #message h2 {
-  font-size: 30px;
+  font-size: clamp(22px, 5vw, 29px);
   margin: 0;
 }
 #message .flex {
@@ -1601,11 +1602,14 @@ p {
 #message [role='status'] {
   font-size: 14px;
   line-height: 1.5;
-  margin: 10px 0;
+  margin: 0;
   display: block;
 }
 #message form {
-  display: block;
+  display: grid;
+  gap: 14px;
+  border-radius: 0;
+  max-width: none;
   border: 0;
   background: none;
   margin: 0;
@@ -1614,27 +1618,55 @@ p {
 #message textarea,
 #message input {
   display: block;
-  background: transparent;
+  background: color-mix(in srgb, var(--ink) 4%, var(--tone));
   resize: vertical;
-  padding: 10px;
-  border-radius: 9px;
-  border: 1px solid #918174;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
   width: 100%;
   color: inherit;
   font: inherit;
-  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 8px;
+  max-height: 34dvh;
 }
-#message .actions {
-  margin-top: 12px;
+#message textarea::placeholder {
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+#message label {
+  font-weight: 600;
+}
+#message .draft-hint {
+  font-size: 13px;
+  opacity: 0.83;
 }
 #message .pill {
   font-size: 14px;
-  min-height: 40px;
-  padding: 0 15px;
+  min-height: 44px;
+  flex: 1;
+  padding: 0 10px;
 }
-#message a {
-  text-decoration: underline;
+#message .message-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+#message .message-tools > * {
   font-size: 14px;
+  font-weight: 600;
+  line-height: 2;
+  text-decoration: none;
+}
+#message .message-tools > :hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#message [role='status']:empty {
+  display: none;
 }
 #frame:has(dialog[open]) #copy {
   pointer-events: none;
@@ -1730,26 +1762,39 @@ p {
   outline-offset: 1px;
 }
 #message .actions {
+  margin: 0;
   flex-wrap: wrap;
   gap: 10px;
 }
 #message .recipient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 22px;
   user-select: text;
   overflow-wrap: anywhere;
 }
-#message .recipient span {
-  font-weight: 600;
+#message .recipient .glyph {
+  color: var(--light);
+  width: 17px;
+  height: 17px;
 }
 #message textarea:focus-visible,
 #message input:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  border-color: transparent;
+  outline: 2px solid var(--light);
+  outline-offset: -1px;
 }
 @media (max-width: 480px) {
   #message .actions .pill {
     flex: 1 1 auto;
     padding: 0 9px;
     font-size: 13px;
+  }
+}
+@media (max-width: 374px) {
+  #message .actions .pill {
+    flex-basis: 100%;
   }
 }
 
@@ -1923,7 +1968,11 @@ p {
   }
 }
 
-#frame #visual[data-demo='5']:not(.ready)::after {
+#visual:not(:has(canvas[hidden]))::after {
+  content: none;
+}
+#frame #visual[data-demo='5'].poster-loaded:not(.ready)::after {
+  content: '';
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
@@ -1932,6 +1981,123 @@ p {
   border-radius: 0;
 }
 
+.studio-loading {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  pointer-events: none;
+}
+.studio-loading svg {
+  width: clamp(56px, 11vmin, 108px);
+  height: auto;
+}
+#visual.ready .studio-loading,
+#visual.loading-timeout .studio-loading,
+#visual:has(canvas[hidden]) .studio-loading,
+#visual[data-demo='5']:is(.poster-loaded, .poster-failed) .studio-loading {
+  display: none;
+}
+#visual.poster-failed[data-demo='5']:not(.ready)::after,
+#visual.loading-timeout:not(.ready)::after {
+  content: '';
+}
+@media (prefers-reduced-motion: no-preference) {
+  #logo img {
+    animation: wordmark-in 520ms cubic-bezier(0.25, 0.75, 0.25, 1);
+  }
+  .studio-loading {
+    animation: studio-in 160ms 140ms backwards;
+  }
+  #visual:not(.ready) #signature path {
+    stroke-dasharray: 1;
+    animation: sign-v 1.65s ease-in-out infinite;
+  }
+  .signature-accent {
+    transform-origin: 44px 87px;
+    animation: sign-accent 1.65s ease-in-out infinite;
+  }
+}
+@keyframes wordmark-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes studio-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sign-v {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  56%,
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes sign-accent {
+  0%,
+  48% {
+    transform: scale(0);
+  }
+  68%,
+  90% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .accent:empty::before {
   content: '.';
+}
+@media (max-width: 520px) {
+  #frame header .flex {
+    gap: 6px;
+  }
+  #frame header .round,
+  #frame header #language {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  #frame header .pill {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 380px) {
+  #frame header .pill .glyph {
+    display: none;
+  }
+  #frame header #logo img {
+    width: 21vw;
+  }
+}
+html:lang(vi) #copy h2 {
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+}
+html:lang(vi) #copy .desc {
+  line-height: 1.45;
+}
+html:lang(vi) #copy .role {
+  line-height: 1.35;
+}
+html:lang(vi) .project-tabs button {
+  letter-spacing: -0.02em;
 }
