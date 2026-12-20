@@ -1,5 +1,20 @@
 import { test, expect } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
+test('Portfolio progress follows every step from Home to Contact and back', async ({ page }) => {
+  await page.goto('/');
+  const progress = page.locator('#journey');
+  await expect(progress).toHaveAttribute('aria-valuemax', '38');
+  for (const direction of [1, -1]) {
+    for (let i = 0; i < 38; i++) {
+      await expect(progress).toHaveAttribute(
+        'aria-valuenow',
+        String(direction > 0 ? i + 1 : 38 - i),
+      );
+      await page.keyboard.press(direction > 0 ? 'PageDown' : 'PageUp');
+    }
+  }
+  await expect(page).toHaveURL(/#home$/);
+});
 test('Wheel follows steps and project chronology in both directions and ignores momentum', async ({
   page,
 }) => {
@@ -22,13 +37,20 @@ test('Wheel follows steps and project chronology in both directions and ignores 
   await expect(meter).toHaveAttribute('aria-valuenow', '3');
   await wheel('#copy', 80);
   await expect(page).toHaveURL(/#checkout-retries$/);
-  await page.goto('/#shop-lite');
+  for (const app of ['retail-pos', 'retail-manager', 'shop-lite']) {
+    await wheel('#copy', 80);
+    await expect(page).toHaveURL(new RegExp('#' + app + '$'));
+  }
   await expect(meter).toHaveAttribute('aria-valuenow', '4');
   await wheel('canvas', 80);
   await expect(page).toHaveURL(/#mcp-permissions$/);
-  await wheel('#copy', 80);
-  await expect(page).toHaveURL(/#internal-chat$/);
-  await wheel('#copy', 80);
+  for (const route of ['mcp-permissions', 'internal-chat']) {
+    for (const step of [1, 2, 3]) {
+      await expect(page).toHaveURL(new RegExp('#' + route + '$'));
+      await expect(meter).toHaveAttribute('aria-valuenow', String(step));
+      await wheel('#copy', 80);
+    }
+  }
   await expect(page).toHaveURL(/#experience$/);
   for (const year of [0, 1, 2]) {
     await expect(page.locator('#copy [data-year][aria-pressed=true]')).toHaveAttribute(
@@ -42,13 +64,20 @@ test('Wheel follows steps and project chronology in both directions and ignores 
     await expect(meter).toHaveAttribute('aria-valuenow', String(step));
     await wheel('#copy', 80);
   }
-  await expect(page).toHaveURL(/#ask$/);
-  await wheel('#copy', 80);
-  await expect(page).toHaveURL(/#contact$/);
-  await wheel('#copy', 80);
-  await expect(page).toHaveURL(/#contact$/);
-  await wheel('#copy', -80);
-  await expect(page).toHaveURL(/#ask$/);
+  for (const route of ['ask', 'contact']) {
+    for (const step of [1, 2, 3]) {
+      await expect(page).toHaveURL(new RegExp('#' + route + '$'));
+      await expect(meter).toHaveAttribute('aria-valuenow', String(step));
+      await wheel('#copy', 80);
+    }
+  }
+  for (const route of ['contact', 'ask']) {
+    for (const step of [3, 2, 1]) {
+      await expect(page).toHaveURL(new RegExp('#' + route + '$'));
+      await expect(meter).toHaveAttribute('aria-valuenow', String(step));
+      if (route !== 'ask' || step !== 1) await wheel('#copy', -80);
+    }
+  }
   for (const step of [3, 2, 1]) {
     await wheel('#copy', -80);
     await expect(page).toHaveURL(/#team$/);
@@ -70,7 +99,7 @@ test('AWS flows into Sync after the final preview, then reverses to the last AWS
   await page.goto('/#eventbridge-billing');
   const gesture = async (deltaY) => {
     await page.waitForTimeout(260);
-    await page.locator('#visual').dispatchEvent('wheel', { deltaY });
+    await page.locator('#copy').dispatchEvent('wheel', { deltaY });
   };
   for (let step = 2; step <= 3; step++) {
     await gesture(90);
@@ -82,6 +111,32 @@ test('AWS flows into Sync after the final preview, then reverses to the last AWS
   await gesture(-90);
   await expect(page).toHaveURL(/#eventbridge-billing$/);
   await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', '3');
+});
+test('Back and reload restore the current stage without changing shared links', async ({
+  page,
+}) => {
+  await page.goto('/#experience');
+  await page.locator('#copy [data-year="2"]').click();
+  await page.reload();
+  await expect(page.locator('#copy [data-year="2"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await expect(page.locator('#copy .desc')).toContainText('one receipt');
+  await page.locator('#copy a[href*="leadership"]').click();
+  await expect(page.locator('#leadership')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#copy .desc')).toContainText('one receipt');
+  await page.reload();
+  await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', '3');
+  await page.goto('/#experience');
+  await expect(page.locator('#copy [data-year="0"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/#team');
+  await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', '1');
+  await page.goto('/#platform-sync');
+  await page.locator('#target').click();
+  await page.reload();
+  await expect(page.locator('#trace')).toContainText('price and image');
 });
 test('Mobile previews open a matching decision and never submit real data', async ({ page }) => {
   await page.goto('/#retail-manager');

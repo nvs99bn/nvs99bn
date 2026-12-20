@@ -304,6 +304,20 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
   closeMenu();
   current = i;
   const demo = i === 1 ? projectScenes[project] : i === 2 && year === 3 ? 12 : i === 0 ? 5 : i + 4;
+  // Restore only this browser entry. Opening a shared link starts at its own first step.
+  const saved = first && history.state?.portfolio;
+  if (
+    saved &&
+    saved.hash === location.hash &&
+    saved.id === demo &&
+    Number.isInteger(saved.step) &&
+    saved.step >= 0 &&
+    saved.step < demos[demo].length
+  ) {
+    start = saved.step;
+    if (demo === 6) year = saved.step;
+    if (demo === 1) useCatalog = saved.useCatalog === true;
+  }
   sceneStep =
     demo === 6 ? year : start === -1 && demo !== 5 ? demos[demo].length - 1 : Math.max(0, start);
   window.movePlane(i, first);
@@ -315,7 +329,6 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
           ? mobileRoutes[sceneStep]
           : notes[project]
         : labels[i].toLowerCase();
-  if (!first && location.hash !== '#' + fragment) history.replaceState(null, '', '#' + fragment);
   token++;
   frame.style.setProperty('--tone', tones[i][0]);
   frame.style.setProperty('--ink', tones[i][1]);
@@ -344,7 +357,7 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
     copy.scrollTop = 0;
   }
 
-  updateScene(demo);
+  updateScene(demo, first ? location.hash : '#' + fragment);
   if (previous) {
     document.querySelectorAll('.depart').forEach((x) => x.remove());
     $('main').append(previous);
@@ -691,7 +704,7 @@ addEventListener('keydown', (e) => {
     if (!e.repeat) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
         enterSection(current + keys[e.key], keys[e.key]);
-      else navigateGesture(keys[e.key], e.key.startsWith('Arrow'));
+      else navigateGesture(keys[e.key]);
     }
   }
   if (e.key === 'Home') show(0);
@@ -699,16 +712,14 @@ addEventListener('keydown', (e) => {
 });
 // Keep a single gesture on its original surface, even if the scene changes underneath it.
 let wheel;
-function enterSection(section, dir = 1, preview = false) {
+function enterSection(section, dir = 1) {
   if (section === 1) project = timeline.at(dir > 0 ? 0 : -1)[0];
   if (section === 2) year = dir > 0 ? 0 : jobs.length - 1;
-  const fromEnd = dir < 0 && (preview || section === 2);
-  show(section, false, false, fromEnd ? -1 : 0);
+  show(section, false, false, dir < 0 ? -1 : 0);
 }
-function navigateGesture(dir, preview) {
-  // Team changes the main narrative on each step, even outside the 3D preview.
-  const team = current === 2 && year === 3;
-  if (team || (preview && activeDemo !== 5 && activeDemo !== 6)) {
+function navigateGesture(dir) {
+  // Home is a single stop. Experience years are already handled by the year tabs.
+  if (activeDemo !== 5 && activeDemo !== 6) {
     const next = sceneStep + dir;
     if (next >= 0 && next < demos[activeDemo].length) {
       setStep(next);
@@ -719,7 +730,7 @@ function navigateGesture(dir, preview) {
     const item = timeline[timeline.findIndex(([id]) => id === project) + dir];
     if (item) {
       project = item[0];
-      show(1, true, false, preview && dir < 0 ? -1 : 0, dir);
+      show(1, true, false, dir < 0 ? -1 : 0, dir);
       return;
     }
   }
@@ -728,7 +739,7 @@ function navigateGesture(dir, preview) {
     show(2, true, false, 0, dir);
     return;
   }
-  enterSection(current + dir, dir, preview);
+  enterSection(current + dir, dir);
 }
 function scrollable(target, delta) {
   return (
@@ -760,7 +771,6 @@ addEventListener(
         dir,
         amount: 0,
         done: false,
-        visual: !!e.target.closest('#visual'),
         native: scrollable(e.target, delta),
       };
     }
@@ -775,7 +785,7 @@ addEventListener(
     wheel.amount += Math.abs(delta);
     if (wheel.amount < 44) return;
     wheel.done = true;
-    navigateGesture(dir, wheel.visual);
+    navigateGesture(dir);
   },
   { passive: false },
 );
@@ -794,7 +804,6 @@ addEventListener(
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
       canvas: !!e.target.closest('canvas'),
-      visual: !!e.target.closest('#visual'),
       canUp: scrollable(e.target, -1),
       canDown: scrollable(e.target, 1),
     };
@@ -808,7 +817,7 @@ addEventListener(
   'touchend',
   (e) => {
     if (!touch) return;
-    const { x, y, canvas, visual, canUp, canDown } = touch;
+    const { x, y, canvas, canUp, canDown } = touch;
     touch = null;
     const dx = x - e.changedTouches[0].clientX,
       dy = y - e.changedTouches[0].clientY;
@@ -816,7 +825,7 @@ addEventListener(
     const vertical = Math.abs(dy) > Math.abs(dx);
     if (vertical && (dy > 0 ? canDown : canUp)) return;
     const distance = vertical ? dy : dx;
-    if (Math.abs(distance) > 55) navigateGesture(Math.sign(distance), visual && vertical);
+    if (Math.abs(distance) > 55) navigateGesture(Math.sign(distance));
   },
   { passive: true },
 );
@@ -842,6 +851,21 @@ demos.push(
   ['Away until 14:00', 'Send message · auto-reply', 'Preview shift report in chat'],
   ['Approve ticket scope', 'AI · implement and test', 'Human review · one receipt'],
 );
+// The header tracks the whole portfolio. The smaller meter tracks one scene.
+const routeOrder = [5, ...timeline.map(([id]) => projectScenes[id]), 6, 12, 7, 8].flatMap((id) =>
+  id === 5 ? [id] : demos[id].map(() => id),
+);
+const journey = $('#journey');
+journey.setAttribute('aria-valuemax', routeOrder.length);
+function updateJourney(id) {
+  // Project previews returned by a search still belong to Ask.
+  const route = current === 3 ? 7 : id;
+  const value = 1 + Math.min(routeOrder.indexOf(route) + sceneStep, routeOrder.lastIndexOf(route));
+  journey.setAttribute('aria-valuenow', value);
+  journey.classList.toggle('still', window.still);
+  journey.style.transform = 'scaleX(' + value / routeOrder.length + ')';
+  journey.hidden = false;
+}
 let useCatalog = false;
 $('#target').onclick = () => {
   useCatalog = !useCatalog;
@@ -888,7 +912,7 @@ function exampleId() {
   if (project === 3) return [10, 11, 3][sceneStep];
   return project;
 }
-function updateScene(id) {
+function updateScene(id, hash = location.hash) {
   if (current === 1) productLink($('#copy .product'), exampleId());
 
   activeDemo = id;
@@ -1001,6 +1025,12 @@ function updateScene(id) {
   [...meter.children].forEach((bar, i) => bar.classList.toggle('filled', i <= sceneStep));
   meter.classList.toggle('still', window.still);
   window.currentStage = { id, step: sceneStep, useCatalog };
+  updateJourney(id);
+  history.replaceState(
+    { ...history.state, portfolio: { hash, ...window.currentStage } },
+    '',
+    hash || location.href,
+  );
   dispatchEvent(new CustomEvent('stage', { detail: window.currentStage }));
 }
 $('#step').onclick = () => {
@@ -1009,19 +1039,17 @@ $('#step').onclick = () => {
     show(1);
     return;
   }
-  if (activeDemo === 6) return navigateGesture(1, true);
+  if (activeDemo === 6) return navigateGesture(1);
   setStep((sceneStep + 1) % demos[activeDemo].length);
 };
 function setStep(next) {
   const direction = next > sceneStep ? 1 : -1;
   sceneStep = next;
-  if (current === 1 && activeDemo === 0)
-    history.replaceState(
-      null,
-      '',
-      sceneStep === 0 ? '#checkout-retries' : '#' + mobileRoutes[sceneStep],
-    );
-  updateScene(activeDemo);
+  const hash =
+    current === 1 && activeDemo === 0
+      ? '#' + (sceneStep === 0 ? notes[0] : mobileRoutes[sceneStep])
+      : location.hash;
+  updateScene(activeDemo, hash);
   if (!window.still) {
     for (const node of [
       $('#trace'),

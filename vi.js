@@ -40,6 +40,7 @@ window.vietnamese = {
     'Bàn làm việc VSean với máy tính và điện thoại mô phỏng quy trình dự án.',
   'Switch sync destination': 'Đổi nơi nhận dữ liệu',
   'Preview progress': 'Tiến độ minh họa',
+  'Portfolio progress': 'Tiến độ xem hồ sơ',
   'Close message': 'Đóng thư',
   'What would you like to discuss?': 'Bạn muốn trao đổi về điều gì?',
   'Close example': 'Đóng ví dụ',

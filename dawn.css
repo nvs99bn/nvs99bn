@@ -79,7 +79,23 @@ footer {
   height: clamp(68px, 11vh, 110px);
 }
 header {
+  position: relative;
   border-bottom: 1px solid #15261720;
+}
+#journey {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  background: #b5431c;
+  border-radius: 2px;
+  transform-origin: left;
+}
+#frame[data-theme='dark'] #journey {
+  background: #ffb285;
+}
+#journey:not(.still) {
+  transition: transform 280ms ease-out;
 }
 #logo {
   font-weight: 700;
