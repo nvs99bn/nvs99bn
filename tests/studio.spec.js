@@ -2,11 +2,8 @@ import { test, expect } from '@playwright/test';
 test('featured links expose the notes and keep interactive navigation', async ({ page }) => {
   await page.goto('/');
   const sync = page.locator('.featured [data-project]');
-  await expect(sync).toHaveAttribute('href', 'platform-sync.html');
-  await expect(page.locator('.featured [data-team]')).toHaveAttribute(
-    'href',
-    'ticket-workflow.html',
-  );
+  await expect(sync).toHaveAttribute('href', 'platform-sync');
+  await expect(page.locator('.featured [data-team]')).toHaveAttribute('href', 'ticket-workflow');
   const plane = page.locator('#plane');
   await expect(plane).toHaveCSS('perspective', 'none');
   await sync.click();
@@ -75,9 +72,14 @@ test('project examples preserve state only inside each example', async ({ page }
   await expect(page.locator('canvas')).toHaveAttribute('aria-label', /Platform sync/);
   const result = page.locator('#lab output');
   const launch = async (i) => {
-    await page.locator('#copy [data-project="' + i + '"]').click();
-    if (i === 0) await page.locator('#step').click();
-    await page.locator('#copy [data-lab]').click();
+    const route = [
+      'retail-pos',
+      'platform-sync',
+      'vietnamese-search',
+      'aws-storage',
+      'mcp-permissions',
+    ][i];
+    await page.goto('/#demo-' + route);
     await expect(page.locator('#lab')).toBeVisible();
   };
   await launch(0);
@@ -120,7 +122,7 @@ test('project examples preserve state only inside each example', async ({ page }
   await expect(result).toContainText('No match');
   await page.keyboard.press('Escape');
   await page.locator('#step').click();
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-aws-queue');
   await page.locator('[value=replay]').click();
   await expect(result).toContainText('1 failed job');
   await page.locator('[name=source]').selectOption('Repaired');
@@ -128,7 +130,7 @@ test('project examples preserve state only inside each example', async ({ page }
   await expect(result).toContainText('3 / 3');
   await page.keyboard.press('Escape');
   await page.locator('#step').click();
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-eventbridge-billing');
   await page.locator('[name=day]').selectOption('Monday');
   await expect(result).toContainText('MondayScheduled');
   await page.locator('[name=state]').selectOption('Paid');
@@ -149,21 +151,21 @@ test('2026 ownership, manufacturing, payroll and internal chat', async ({ page }
   const lab = page.locator('#lab');
   const result = lab.locator('output');
   await expect(page.locator('#copy h2')).toContainText('finished units');
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-manufacturing');
   await lab.locator('[name=status]').selectOption('In repair');
   await expect(result).toContainText('P07');
   await lab.locator('[name=unit]').selectOption('F99');
   await expect(result).toContainText('No serial match');
   await page.keyboard.press('Escape');
   await page.locator('#copy [data-project="6"]').click();
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-hr-payroll');
   await lab.locator('[name=hours]').selectOption('2');
   await expect(result).toContainText('Approved hours8 h');
   await lab.locator('[value=approve]').click();
   await expect(result).toContainText('Approved hours10 h');
   await page.keyboard.press('Escape');
   await page.locator('#copy [data-project="7"]').click();
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-internal-chat');
   await lab.locator('[value=send]').click();
   await expect(lab).toContainText('Auto-reply to Minh');
   await lab.locator('[value=send]').click();
@@ -176,6 +178,10 @@ test('2026 ownership, manufacturing, payroll and internal chat', async ({ page }
   await expect(lab).toContainText('No automatic reply');
   await page.keyboard.press('Escape');
   await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#copy')).toContainText('ERP foundation');
+  await page.keyboard.press('PageDown');
+  await expect(page.locator('#copy')).toContainText('AI chatbot');
+  await page.keyboard.press('PageDown');
   await expect(page.locator('#copy')).toContainText('review code across all OneXAPIs projects');
   await page.keyboard.press('ArrowRight');
   for (const name of ['Storefront', 'webbuilder']) {

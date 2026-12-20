@@ -98,7 +98,7 @@ test('Recruiter questions use profile facts and provide relevant links', async (
     ['Bạn có tham gia phỏng vấn không?', 'candidate interviews'],
     ['Do you gather requirements?', 'directly from customers'],
     ['How many businesses use OneXEOS?', '1,500 businesses'],
-    ['How do AI agents handle tickets?', 'final acceptance', 'ticket-workflow.html'],
+    ['How do AI agents handle tickets?', 'final acceptance', 'ticket-workflow'],
     ['When did you start leading the team?', 'mid-2024'],
     ['What did you build in 2024?', 'ERP foundation'],
     ['What did you build in 2025?', 'AI chatbot'],
@@ -107,11 +107,11 @@ test('Recruiter questions use profile facts and provide relevant links', async (
     ['What is your email?', 'nvs99bn@gmail.com', 'mailto:nvs99bn@gmail.com'],
     ['Your GitHub?', 'github.com/nvs99bn', 'https://github.com/nvs99bn'],
     ['Apps on the App Store?', 'OneXEOS', 'https://apps.apple.com/vn/app/onexeos/id6826167643'],
-    ['OneXEOS employee app', 'HR and internal chat', 'checkout-retries.html#employee-app'],
-    ['Team chat', 'unread summaries', 'internal-chat.html'],
+    ['OneXEOS employee app', 'HR and internal chat', 'checkout-retries#employee-app'],
+    ['Team chat', 'unread summaries', 'internal-chat'],
     ['Which projects do you review?', 'across all OneXAPIs projects'],
     ['Web Builder and Flutter?', 'code review'],
-    ['MCP', 'tool calls', 'mcp-permissions.html'],
+    ['MCP', 'tool calls', 'mcp-permissions'],
     ['Do you know Rust?', 'don’t have that detail'],
   ]) {
     await page.locator('#copy input').fill(question);
@@ -184,6 +184,9 @@ test('Project navigation follows first contributions, keeping the demo separate'
   await expect(page.locator('#copy .desc')).toContainText('EventBridge');
   await page.goto('/#employee-app');
   await expect(page.locator('#copy .desc')).toContainText('HR and internal chat');
-  await page.locator('#copy [data-lab]').click();
+  await expect(page.locator('#copy .product')).toHaveAttribute('href', /apps.apple.com/);
+  await expect(page.locator('#copy [data-lab]')).toHaveCount(0);
+  await page.locator('#copy .stack a').first().click();
+  await page.locator('a[href$="#demo-employee-app"]').click();
   await expect(page.locator('#lab')).toContainText('Shift handover');
 });

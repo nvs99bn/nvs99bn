@@ -10,7 +10,7 @@ test('Vietnamese survives navigation and keeps the step, links and demo values',
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
   await expect(page.locator('#trace')).toHaveText('So sánh hai thứ hạng');
   await expect(page.locator('#scene-progress')).toHaveAttribute('aria-valuenow', '2');
-  await page.locator('#copy [data-lab]').click();
+  await page.goto('/#demo-vietnamese-search');
   await expect(page.locator('#controls input')).toHaveValue('xin tăng ca');
   await expect(page.locator('#lab output b').first()).toHaveText('Đơn xin tăng ca');
   await page.locator('#controls select').selectOption('Keywords only');

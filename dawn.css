@@ -1084,22 +1084,17 @@ header .flex {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-#copy [data-lab] {
-  font-weight: 650;
-  color: #a13418;
+#copy .product:not([hidden]) {
+  display: inline-block;
+  margin-inline-start: 12px;
   text-decoration: underline;
-  text-underline-offset: 3px;
-  min-height: 28px;
 }
-#frame[data-theme='dark'] [data-lab] {
-  color: #ffb285;
-}
-#copy .stack:has([data-lab]) {
+#copy .stack:has(.product) {
   opacity: 1;
   font-size: 14px;
 }
 @media (max-width: 850px), (max-height: 620px) {
-  #copy .stack:has([data-lab]) {
+  #copy .stack:has(.product) {
     font-size: 12px;
     margin-top: 5px;
   }
@@ -1108,7 +1103,7 @@ header .flex {
   }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-  #copy .stack:has([data-lab]) {
+  #copy .stack:has(.product) {
     display: block;
   }
   #copy .tabs {

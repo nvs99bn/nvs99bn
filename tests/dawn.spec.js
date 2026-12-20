@@ -12,7 +12,7 @@ test('Dawn sections, theme, guide and contact', async ({ page }) => {
   await page.locator('#copy [data-project="2"]').click();
   await expect(page.locator('#copy')).toContainText('Vietnamese');
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#copy')).toContainText('manufacturing and HR');
+  await expect(page.locator('#copy')).toContainText('ERP foundation');
   await page.locator('#copy [data-year="3"]').click();
   await expect(page.locator('#copy')).toContainText('May 2023');
   await page.keyboard.press('ArrowRight');

@@ -131,7 +131,7 @@ const timeline = [
 const projectDate = Object.fromEntries(timeline.map(([id, , date]) => [id, date]));
 let current = 0,
   project = timeline[0][0],
-  year = 2,
+  year = 0,
   answer = '',
   session,
   token = 0;
@@ -155,14 +155,14 @@ $('nav').innerHTML = labels
   .map((l, i) => '<button data-go="' + i + '">' + l + '</button>')
   .join('');
 const notes = [
-  'checkout-retries.html',
-  'platform-sync.html',
-  'vietnamese-search.html',
-  'eventbridge-billing.html',
-  'mcp-permissions.html',
-  'manufacturing.html',
-  'hr-payroll.html',
-  'internal-chat.html',
+  'checkout-retries',
+  'platform-sync',
+  'vietnamese-search',
+  'eventbridge-billing',
+  'mcp-permissions',
+  'manufacturing',
+  'hr-payroll',
+  'internal-chat',
 ];
 const work = [
   ['Flutter apps for<br><em>iOS & Android.</em>', 0],
@@ -193,7 +193,7 @@ const jobs = [
   [
     'Leading the<br><em>dev team.</em>',
     'I joined OneXAPIs in May 2023 and began leading the team in mid-2024. I assign work, mentor developers and participate in interviews.',
-    '<a style="text-decoration:underline" href="ticket-workflow.html">AI ticket workflow <i class="glyph glyph-open" aria-hidden="true"></i></a> · <a style="text-decoration:underline" href="checkout-retries.html#leadership">Checkout design review <i class="glyph glyph-open" aria-hidden="true"></i></a>',
+    '<a style="text-decoration:underline" href="ticket-workflow">AI ticket workflow <i class="glyph glyph-open" aria-hidden="true"></i></a> · <a style="text-decoration:underline" href="checkout-retries#leadership">Checkout design review <i class="glyph glyph-open" aria-hidden="true"></i></a>',
   ],
 ];
 function tabs(items, type, active) {
@@ -259,22 +259,9 @@ function layout(i) {
       project === 0 ? mobileApps[0][1] : data[project][3],
       '<span class="tools">' +
         data[project][4] +
-        ' · </span><button data-lab="' +
-        project +
-        '">' +
-        [
-          'Review a handover',
-          'Compare API fields',
-          'Compare rankings',
-          'Restore file access',
-          'Check permissions',
-          'Trace a repair',
-          'Review overtime',
-          'Test away replies',
-        ][project] +
-        '</button> · <a style="text-decoration:underline" href="' +
+        ' · </span><a style="text-decoration:underline" href="' +
         notes[project] +
-        '">Engineering note <i class="glyph glyph-open" aria-hidden="true"></i></a>',
+        '">Engineering note <i class="glyph glyph-open" aria-hidden="true"></i></a><a class="product" target="_blank" rel="noopener noreferrer" hidden></a>',
       '<div class="tabs project-tabs" role="group" aria-label="Projects in order of my first contribution">' +
         timeline
           .map(
@@ -304,7 +291,7 @@ function layout(i) {
       tabs(['Mobile apps', 'Payroll', 'Internal chat'], 'ask', -1) +
       '<div class="ask-actions"><button class="note" data-message><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button><button class="note" id="next" data-jump="4">Contact <i class="glyph glyph-next" aria-hidden="true"></i></button></div>'
     );
-  return '<div class="tag">Bắc Ninh · Vietnam · UTC+7</div><h2>Let’s work<br><em>together.</em></h2><p>Hanoi — on-site, hybrid or remote. Elsewhere in Vietnam, I prefer remote work but will consider exceptional offers. International roles must be fully remote.</p><div class="actions"><a class="pill solid" href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/" target="_blank" rel="noopener">LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i></a><a class="pill" href="https://github.com/nvs99bn">GitHub <i class="glyph glyph-open" aria-hidden="true"></i></a><button data-message class="note"><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button></div><p class="note"><a href="mailto:nvs99bn@gmail.com">nvs99bn@gmail.com</a> · <a href="VSean-CV.pdf">CV (PDF)</a> · <a href="checkout-retries.html">Case study</a></p>';
+  return '<div class="tag">Bắc Ninh · Vietnam · UTC+7</div><h2>Let’s work<br><em>together.</em></h2><p>Hanoi — on-site, hybrid or remote. Elsewhere in Vietnam, I prefer remote work but will consider exceptional offers. International roles must be fully remote.</p><div class="actions"><a class="pill solid" href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/" target="_blank" rel="noopener">LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i></a><a class="pill" href="https://github.com/nvs99bn">GitHub <i class="glyph glyph-open" aria-hidden="true"></i></a><button data-message class="note"><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button></div><p class="note"><a href="mailto:nvs99bn@gmail.com">nvs99bn@gmail.com</a> · <a href="VSean-CV.pdf">CV (PDF)</a> · <a href="checkout-retries">Case study</a></p>';
 }
 function closeMenu() {
   $('nav').classList.remove('open');
@@ -312,17 +299,21 @@ function closeMenu() {
 }
 $('#menu').onclick = () =>
   $('#menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
-function show(i, sub = false, first = false) {
+function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 : -1) {
+  if (i < 0 || i >= labels.length) return;
   closeMenu();
-  i = (i + 5) % 5;
-  let dir = i >= current ? 1 : -1;
   current = i;
+  const demo = i === 1 ? projectScenes[project] : i === 2 && year === 3 ? 12 : i === 0 ? 5 : i + 4;
+  sceneStep =
+    demo === 6 ? year : start === -1 && demo !== 5 ? demos[demo].length - 1 : Math.max(0, start);
   window.movePlane(i, first);
   const fragment =
     i === 2 && year === 3
       ? 'team'
       : i === 1
-        ? notes[project].replace('.html', '')
+        ? project === 0 && sceneStep
+          ? mobileRoutes[sceneStep]
+          : notes[project]
         : labels[i].toLowerCase();
   if (!first && location.hash !== '#' + fragment) history.replaceState(null, '', '#' + fragment);
   token++;
@@ -353,9 +344,7 @@ function show(i, sub = false, first = false) {
     copy.scrollTop = 0;
   }
 
-  sceneStep = i === 2 && year < 3 ? year : 0;
-  if (i === 2 && year === 3) updateScene(12);
-  else updateScene();
+  updateScene(demo);
   if (previous) {
     document.querySelectorAll('.depart').forEach((x) => x.remove());
     $('main').append(previous);
@@ -477,13 +466,13 @@ async function ask(q) {
     [
       /\b(releases?|ci cd|hotfix|phat hanh)\b/,
       'I automated release checks and release notes across web, API and mobile repositories, with a separate path for urgent fixes.',
-      'ticket-workflow.html',
+      'ticket-workflow',
       'Read about the release process',
     ],
     [
       /\b(tickets?|ai coding|coding agents?|ai workflow|developer workflow|quy trinh dev|tu dong hoa)\b/,
       'I designed a workflow where AI agents implement tickets and attach test results. People approve the specification and make the final acceptance decision.',
-      'ticket-workflow.html',
+      'ticket-workflow',
       'Read the ticket workflow',
     ],
     [
@@ -562,7 +551,7 @@ async function ask(q) {
     [
       /\b(leader|leads|lead|leading|leadership|mentor|mentoring|phan cong|lanh dao)\b/,
       data[9][3],
-      'checkout-retries.html#leadership',
+      'checkout-retries#leadership',
       'Checkout design review',
     ],
   ].find(([pattern]) => pattern.test(query));
@@ -672,7 +661,7 @@ document.addEventListener('click', (e) => {
       return;
     }
   }
-  if (d.go != null) show(+d.go);
+  if (d.go != null) enterSection(+d.go);
   if (d.project != null) {
     project = +d.project;
     show(1, current === 1);
@@ -700,8 +689,9 @@ addEventListener('keydown', (e) => {
   if (keys[e.key]) {
     e.preventDefault();
     if (!e.repeat) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') navigateGesture(keys[e.key], current === 1);
-      else show(current + keys[e.key]);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+        enterSection(current + keys[e.key], keys[e.key]);
+      else navigateGesture(keys[e.key], e.key.startsWith('Arrow'));
     }
   }
   if (e.key === 'Home') show(0);
@@ -709,30 +699,34 @@ addEventListener('keydown', (e) => {
 });
 // Keep a single gesture on its original surface, even if the scene changes underneath it.
 let wheel;
+function enterSection(section, dir = 1, preview = false) {
+  if (section === 1) project = timeline.at(dir > 0 ? 0 : -1)[0];
+  if (section === 2) year = dir > 0 ? 0 : jobs.length - 1;
+  show(section, false, false, preview && dir < 0 ? -1 : 0);
+}
 function navigateGesture(dir, preview) {
-  if (preview && activeDemo !== 5) {
+  // Experience years are already the steps of the timeline scene.
+  if (preview && activeDemo !== 5 && activeDemo !== 6) {
     const next = sceneStep + dir;
     if (next >= 0 && next < demos[activeDemo].length) {
       setStep(next);
       return;
     }
   }
-  // Traverse the visible chronology, not the internal scene IDs.
-  const entering = current + dir === 1;
-  if (current === 1 || entering) {
-    const index = entering
-      ? dir > 0
-        ? 0
-        : timeline.length - 1
-      : timeline.findIndex(([id]) => id === project) + dir;
-    if (timeline[index]) {
-      project = timeline[index][0];
-      show(1, !entering);
-      if (preview && dir < 0) setStep(demos[activeDemo].length - 1);
+  if (current === 1) {
+    const item = timeline[timeline.findIndex(([id]) => id === project) + dir];
+    if (item) {
+      project = item[0];
+      show(1, true, false, preview && dir < 0 ? -1 : 0, dir);
       return;
     }
   }
-  show(current + dir);
+  if (current === 2 && jobs[year + dir]) {
+    year += dir;
+    show(2, true, false, 0, dir);
+    return;
+  }
+  enterSection(current + dir, dir, preview);
 }
 function scrollable(target, delta) {
   return (
@@ -866,16 +860,37 @@ function hostMode(id) {
 }
 let sceneStep = 0,
   activeDemo = 5;
-function updateScene(
-  id = current === 1 ? projectScenes[project] : current === 0 ? 5 : current + 4,
-) {
+const appStore = 'https://apps.apple.com/vn/app/onexeos/id6826167643';
+const productPages = {
+  0: ['OneXEOS POS', 'diem-ban-pos'],
+  2: ['OneXEOS AI', 'nhan-vien-ao-ai'],
+  5: ['OneXEOS manufacturing', 'san-xuat'],
+  6: ['OneXEOS HR', 'nhan-su-tien-luong'],
+  7: ['OneXEOS on the App Store', appStore],
+  12: ['OneXEOS on the App Store', appStore],
+};
+
+function productLink(link, index) {
+  const page = productPages[index];
+  link.hidden = !page;
+  if (!page) {
+    link.removeAttribute('href');
+    link.textContent = '';
+    return;
+  }
+  link.href = page[1] === appStore ? appStore : 'https://onexeos.com/vi/he-sinh-thai/' + page[1];
+  link.textContent = page[0];
+}
+function exampleId() {
+  if (project === 0) return [12, 0, 8, 9][sceneStep];
+  if (project === 3) return [10, 11, 3][sceneStep];
+  return project;
+}
+function updateScene(id) {
+  if (current === 1) productLink($('#copy .product'), exampleId());
+
   activeDemo = id;
   if (id === 3 && current === 1) {
-    const button = $('#copy [data-lab]');
-    button.dataset.lab = [10, 11, 3][sceneStep];
-    button.textContent = ['Rebuild an index', 'Recover a failed job', 'Reschedule a reminder'][
-      sceneStep
-    ];
     $('#copy .tools').textContent =
       ['S3 · STS · DynamoDB', 'SQS · Lambda · NATS', 'EventBridge · Python'][sceneStep] + ' · ';
 
@@ -937,14 +952,6 @@ function updateScene(
     $('#copy .tag').textContent = 'Mobile · ' + projectDate[0] + ' / ' + mobileApps[sceneStep][0];
     const link = $('#copy .stack a');
     link.href = notes[0] + '#' + mobileRoutes[sceneStep];
-    const button = $('#copy [data-lab]');
-    button.dataset.lab = [12, 0, 8, 9][sceneStep];
-    button.textContent = [
-      'Review a handover',
-      'Retry a checkout',
-      'Compare margins',
-      'Verify a payment',
-    ][sceneStep];
   }
   if (id !== 1) useCatalog = false;
   hostMode(id);
@@ -952,18 +959,20 @@ function updateScene(
   if (id === 1 && useCatalog && sceneStep > 0)
     $('#trace').textContent =
       sceneStep === 1 ? 'Map SKU, price and image' : 'Catalog · all 3 fields saved';
-  const replay = id !== 0 && id !== 5 && sceneStep === 2;
+  const replay = id !== 0 && id !== 5 && id !== 6 && sceneStep === 2;
   const stepButton = $('#step');
   stepButton.textContent =
     id === 5
-      ? 'Run demo'
-      : id === 0
-        ? 'Next app'
-        : replay
-          ? 'Replay'
-          : id === 3
-            ? 'Next example'
-            : 'Next step';
+      ? 'View project'
+      : id === 6 && sceneStep === 2
+        ? 'Team'
+        : id === 0
+          ? 'Next app'
+          : replay
+            ? 'Replay'
+            : id === 3
+              ? 'Next example'
+              : 'Next step';
   stepButton.insertAdjacentHTML(
     'beforeend',
     replay
@@ -998,14 +1007,10 @@ $('#step').onclick = () => {
     show(1);
     return;
   }
+  if (activeDemo === 6) return navigateGesture(1, true);
   setStep((sceneStep + 1) % demos[activeDemo].length);
 };
 function setStep(next) {
-  if (current === 2 && activeDemo !== 12) {
-    year = next;
-    show(2, true);
-    return;
-  }
   const direction = next > sceneStep ? 1 : -1;
   sceneStep = next;
   if (current === 1 && activeDemo === 0)
@@ -1035,11 +1040,12 @@ function openSection() {
   const hash = location.hash.slice(1);
   if (hash.startsWith('demo-')) {
     const target = hash.slice(5);
-    if (mobileRoutes.includes(target) || notes.includes(target + '.html')) {
-      history.replaceState(null, '', '#' + target);
+    const awsStep = ['aws-storage', 'aws-queue', 'eventbridge-billing'].indexOf(target);
+    if (awsStep >= 0 || mobileRoutes.includes(target) || notes.includes(target)) {
+      history.replaceState(null, '', '#' + (awsStep >= 0 ? 'eventbridge-billing' : target));
       openSection();
-      if (target === 'eventbridge-billing') setStep(2);
-      const reveal = () => $('#copy [data-lab]')?.click();
+      if (awsStep > 0) setStep(awsStep);
+      const reveal = () => window.openExample(exampleId());
       if (document.readyState === 'loading')
         document.addEventListener('DOMContentLoaded', reveal, { once: true });
       else reveal();
@@ -1048,9 +1054,7 @@ function openSection() {
   }
   if (mobileRoutes.includes(hash)) {
     project = 0;
-    show(1, true, true);
-    sceneStep = mobileRoutes.indexOf(hash);
-    updateScene(0);
+    show(1, true, true, mobileRoutes.indexOf(hash));
     return;
   }
   if (hash === 'team') {
@@ -1058,8 +1062,9 @@ function openSection() {
     show(2, true, true);
     return;
   }
-  if (hash === 'experience' && year === 3) year = 2;
-  const index = notes.indexOf(hash + '.html');
+  if (hash === 'experience') year = 0;
+  if (hash === 'projects') project = timeline[0][0];
+  const index = notes.indexOf(hash);
   if (index >= 0) project = index;
   show(
     index >= 0

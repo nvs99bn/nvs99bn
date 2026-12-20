@@ -31,13 +31,13 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key in ('src','href') and value:
                 url = urlsplit(value)
-                if not url.scheme and url.path and url.path not in FILES:
+                if not url.scheme and url.path and url.path not in FILES and url.path not in PAGES | {'./'}:
                     raise ValueError(f'Unexpected local link: {value}')
 
 
-def build():
+def public_files():
     sitemap = {item.text for item in ET.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc')}
-    if sitemap != {BASE + ('' if page == 'index' else page+'.html') for page in PAGES}:
+    if sitemap != {BASE + ('' if page == 'index' else page) for page in PAGES}:
         raise ValueError('Sitemap differs from the public portfolio pages')
     data = {}
     for name in sorted(FILES):
@@ -51,13 +51,18 @@ def build():
                 raise ValueError(f'Preview markup in {name}')
             Links().feed(markup)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',markup,re.S)[1])
-            canonical = BASE + ('' if name == 'index.html' else name)
+            canonical = BASE + ('' if name == 'index.html' else name[:-5])
             if schema.get('mainEntity',schema)['url'] != canonical or f'rel="canonical" href="{canonical}"' not in markup:
                 raise ValueError(f'Invalid canonical URL in {name}')
             content = markup.encode()
         data[name] = content
     # Provide a plain-text sitemap from the same verified set of canonical URLs.
     data['sitemap.txt'] = ''.join(url + '\n' for url in sorted(sitemap)).encode('utf-8')
+    return data
+
+
+def build():
+    data = public_files()
     output = ROOT / 'dist' / 'portfolio.zip'
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output,'w',compression=ZIP_DEFLATED) as bundle:

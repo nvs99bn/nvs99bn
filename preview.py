@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from release import PAGES
 import argparse
 import gzip
 import json
@@ -30,6 +31,8 @@ class Portfolio(BaseHTTPRequestHandler):
         if not self.local():
             return self.send_error(403)
         name = urlsplit(self.path).path.lstrip("/") or "index.html"
+        if name in PAGES:
+            name += '.html'
         path = (ROOT / name).resolve()
         extra = path.is_relative_to(ROOT) and path.relative_to(ROOT).as_posix() in EXTRAS
         if (not path.is_relative_to(ROOT) or not path.is_file()

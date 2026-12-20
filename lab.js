@@ -442,24 +442,8 @@
       },
     },
   ];
-  const appStore = 'https://apps.apple.com/vn/app/onexeos/id6826167643';
-  const productPages = {
-    0: ['OneXEOS POS', 'diem-ban-pos'],
-    2: ['OneXEOS AI', 'nhan-vien-ao-ai'],
-    5: ['OneXEOS manufacturing', 'san-xuat'],
-    6: ['OneXEOS HR', 'nhan-su-tien-luong'],
-    7: ['OneXEOS on the App Store', appStore],
-    12: ['OneXEOS on the App Store', appStore],
-  };
   function open(index) {
-    const product = select('#lab-product'),
-      page = productPages[index];
-    product.hidden = !page;
-    if (page) {
-      product.href =
-        page[1] === appStore ? appStore : 'https://onexeos.com/vi/he-sinh-thai/' + page[1];
-      product.textContent = page[0];
-    } else product.removeAttribute('href');
+    productLink(select('#lab-product'), index);
     const example = examples[index],
       run = example.start();
     select('h2').textContent = example.title;
@@ -491,13 +475,7 @@
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-lab]');
-    if (trigger && !dialog.open) open(+trigger.dataset.lab);
-  });
+  window.openExample = open;
   select('#dismiss').onclick = () => dialog.close();
-  select('#restart').onclick = () => {
-    const id = document.querySelector('#copy [data-lab]').dataset.lab;
-    open(+id);
-  };
+  select('#restart').onclick = () => open(exampleId());
 })();

@@ -30,8 +30,29 @@ test('Wheel follows steps and project chronology in both directions and ignores 
   await expect(page).toHaveURL(/#internal-chat$/);
   await wheel('#copy', 80);
   await expect(page).toHaveURL(/#experience$/);
-  await wheel('#copy', 80);
+  for (const year of [0, 1, 2, 3]) {
+    await expect(page.locator('#copy [data-year][aria-pressed=true]')).toHaveAttribute(
+      'data-year',
+      String(year),
+    );
+    await wheel('#copy', 80);
+  }
   await expect(page).toHaveURL(/#ask$/);
+  await wheel('#copy', 80);
+  await expect(page).toHaveURL(/#contact$/);
+  await wheel('#copy', 80);
+  await expect(page).toHaveURL(/#contact$/);
+  await wheel('#copy', -80);
+  await expect(page).toHaveURL(/#ask$/);
+  for (const year of [3, 2, 1, 0]) {
+    await wheel('#copy', -80);
+    await expect(page.locator('#copy [data-year][aria-pressed=true]')).toHaveAttribute(
+      'data-year',
+      String(year),
+    );
+  }
+  await wheel('#copy', -80);
+  await expect(page).toHaveURL(/#internal-chat$/);
 });
 test('AWS flows into Sync after the final preview, then reverses to the last AWS step', async ({
   page,
@@ -54,15 +75,15 @@ test('AWS flows into Sync after the final preview, then reverses to the last AWS
 });
 test('Mobile previews open a matching decision and never submit real data', async ({ page }) => {
   await page.goto('/#retail-manager');
-  const open = page.locator('#copy [data-lab]');
+
   const result = page.locator('#lab output');
-  await open.click();
+  await page.goto('/#demo-retail-manager');
   await expect(result).toContainText('1,200,000');
   await page.locator('[name=basis]').selectOption('Before returns');
   await expect(result).toContainText('1,820,000');
   await page.keyboard.press('Escape');
   await page.locator('#step').click();
-  await open.click();
+  await page.goto('/#demo-shop-lite');
   await page.locator('[value=issue]').click();
   await expect(result).toContainText('Receipt blocked');
   await page.locator('[name=bank]').selectOption('Confirmed');
@@ -70,7 +91,7 @@ test('Mobile previews open a matching decision and never submit real data', asyn
   await expect(result).toContainText('Receipt #42 issued');
   await page.keyboard.press('Escape');
   await page.locator('#step').click();
-  await open.click();
+  await page.goto('/#demo-employee-app');
   await page.locator('[name=cover]').selectOption('An');
   await page.locator('[value=ask]').click();
   await page.locator('[value=submit]').click();
@@ -80,4 +101,45 @@ test('Mobile previews open a matching decision and never submit real data', asyn
   await page.locator('[value=submit]').click();
   await expect(result).toContainText('Pending approval');
   await expect(page.locator('#lab-product')).toHaveAttribute('href', /apps.apple.com/);
+});
+
+test('Experience preview enters Team before Ask and reverses every step', async ({ page }) => {
+  await page.goto('/#experience');
+  for (const [id, step] of [
+    [6, 0],
+    [6, 1],
+    [6, 2],
+    [12, 0],
+    [12, 1],
+    [12, 2],
+  ]) {
+    await expect
+      .poll(() => page.evaluate(() => [window.currentStage.id, window.currentStage.step]))
+      .toEqual([id, step]);
+    await page.keyboard.press('ArrowDown');
+  }
+  await expect(page).toHaveURL(/#ask$/);
+  for (const [id, step] of [
+    [12, 2],
+    [12, 1],
+    [12, 0],
+    [6, 2],
+    [6, 1],
+    [6, 0],
+    [11, 2],
+  ]) {
+    await page.keyboard.press('ArrowUp');
+    await expect
+      .poll(() => page.evaluate(() => [window.currentStage.id, window.currentStage.step]))
+      .toEqual([id, step]);
+  }
+  await page.locator('nav [data-go="2"]').click();
+  for (const year of [0, 1, 2]) {
+    await expect(page.locator('#copy [aria-pressed=true]')).toHaveAttribute(
+      'data-year',
+      String(year),
+    );
+    await page.locator('#step').click();
+  }
+  await expect(page).toHaveURL(/#team$/);
 });

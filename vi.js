@@ -19,7 +19,7 @@ window.vietnamese = {
   'AI workflow': 'Quy trình AI',
   'Platform sync': 'Đồng bộ',
   'Loading VSean Studio': 'Đang tải VSean Studio',
-  'Run demo': 'Chạy thử',
+  'View project': 'Xem dự án',
   'Email Văn Sơn': 'Gửi email cho Sơn',
   'Your message': 'Nội dung',
   'Reply email for local inbox (optional)': 'Email nhận phản hồi (không bắt buộc)',
@@ -27,7 +27,7 @@ window.vietnamese = {
   'Open Gmail': 'Mở Gmail',
   'Open email app': 'Mở ứng dụng email',
   'Save to local inbox': 'Lưu vào hộp thư cục bộ',
-  'VSean · Sample data': 'VSean · Dữ liệu mẫu',
+  'Offline simulation': 'Mô phỏng ngoại tuyến',
   'Reset example': 'Làm lại',
   'Engineering note': 'Ghi chú kỹ thuật',
   'VSean home': 'Trang chủ VSean',
@@ -759,7 +759,7 @@ window.vietnamese = {
   'Build and release work': 'Đóng gói và phát hành',
   'I worked on iOS staging builds and TestFlight notifications, Android build variants for Retail POS, and web and Android development builds for Shop Lite and Retail Manager.':
     'Tôi làm bản thử nghiệm iOS và thông báo TestFlight, các biến thể Android cho Retail POS cùng bản phát triển web và Android cho Shop Lite và Retail Manager.',
-  'Example with sample data': 'Ví dụ với dữ liệu mẫu',
+  'How the decision works': 'Cách xử lý tình huống',
   'The example starts with payment 42 recorded and the response missing. Retry twice to see the request count increase while the payment count stays at one. Start a new sale to get a different receipt.':
     'Giao dịch 42 đã được ghi nhận nhưng mất phản hồi. Thử lại hai lần để thấy số yêu cầu tăng còn số thanh toán vẫn là một. Tạo đơn mới để nhận hóa đơn khác.',
   'The in-memory example covers request identity. Concurrent requests and how long results are stored need separate checks in a deployed service.':
