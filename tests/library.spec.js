@@ -48,6 +48,6 @@ test('Daily Run offers a bilingual public demo without a repository link', async
   await expect(page.locator('article .reading a')).toHaveCount(1);
   await expect(page.locator('article .reading a')).toHaveAttribute(
     'href',
-    'https://daily-run.nvs99bn.workers.dev/',
+    'https://run.vsean.dev/',
   );
 });

@@ -36,7 +36,7 @@ Dates show when I first worked on each area. I continued improving these feature
 
 ## Personal project
 
-[Daily Run](https://vsean.dev/project-daily-run) is a daily briefing for Vietnamese readers with an optional bilingual view. I use Cloudflare Workers, Workers AI and KV to select stories, preserve links to the original sources and archive each edition. [Open Daily Run](https://daily-run.nvs99bn.workers.dev/)
+[Daily Run](https://vsean.dev/project-daily-run) is a daily briefing for Vietnamese readers with an optional bilingual view. I use Cloudflare Workers, Workers AI and KV to select stories, preserve links to the original sources and archive each edition. [Open Daily Run](https://run.vsean.dev/)
 
 ## How I automate development workflows
 
