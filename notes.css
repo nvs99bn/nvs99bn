@@ -1,3 +1,6 @@
+html {
+  background: #fffaf3;
+}
 body {
   color: #382720;
   background: #fffaf3;
@@ -6,7 +9,8 @@ body {
     system-ui,
     sans-serif;
   margin: auto;
-  padding: 0 6vw 6vh;
+  padding: var(--safe-top) max(6vw, var(--safe-right)) max(6vh, var(--safe-bottom))
+    max(6vw, var(--safe-left));
   max-width: 760px;
 }
 header,

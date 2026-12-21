@@ -15,6 +15,12 @@ try {
   const last = localStorage.getItem('vsean.theme');
   if (modes.includes(last)) mode = last;
 } catch {}
+function paintSection() {
+  const [tone, ink] = tones[current];
+  document.documentElement.style.setProperty('--tone', tone);
+  $('meta[name="theme-color"]').content = tone;
+  frame.style.setProperty('--ink', ink);
+}
 function theme() {
   frame.dataset.theme = mode;
   $('#logo img').src = 'assets/dawn/' + mode + '-wordmark.svg';
@@ -33,8 +39,7 @@ function theme() {
     t[0] = tints[i];
     t[1] = ink;
   });
-  frame.style.setProperty('--tone', tones[current][0]);
-  frame.style.setProperty('--ink', ink);
+  paintSection();
 }
 $('#theme').onclick = () => {
   mode = modes[(modes.indexOf(mode) + 1) % 3];
@@ -330,8 +335,7 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
           : notes[project]
         : labels[i].toLowerCase();
   token++;
-  frame.style.setProperty('--tone', tones[i][0]);
-  frame.style.setProperty('--ink', tones[i][1]);
+  paintSection();
   document
     .querySelectorAll('nav button')
     .forEach((b, j) => b.setAttribute('aria-current', i === j));
