@@ -296,7 +296,8 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
     .querySelectorAll('nav button[data-go]')
     .forEach((b, j) => b.setAttribute('aria-current', i === j));
   // Only measure and duplicate the outgoing section when it will animate.
-  const previous = !first && !window.still ? copy.cloneNode(true) : null;
+  const simpleMotion = matchMedia('(pointer: coarse), (max-width: 820px)').matches;
+  const previous = !first && !window.still && !simpleMotion ? copy.cloneNode(true) : null;
   if (previous) {
     previous.removeAttribute('id');
     previous.removeAttribute('aria-live');
@@ -318,6 +319,16 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
   }
 
   updateScene(demo, first ? location.hash : '#' + fragment);
+  if (simpleMotion && !first && !window.still) {
+    copy.getAnimations().forEach((animation) => animation.cancel());
+    copy.animate(
+      [
+        { opacity: 0.65, transform: 'translateY(' + dir * 8 + 'px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 190, easing: 'ease-out' },
+    );
+  }
   if (previous) {
     document.querySelectorAll('.depart').forEach((x) => x.remove());
     $('main').append(previous);

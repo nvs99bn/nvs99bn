@@ -490,7 +490,7 @@ async function studio() {
   };
   canvas.onpointermove = (e) => {
     if (drag == null && canvas.hasPointerCapture(e.pointerId)) drag = e.clientX;
-    if (drag != null) {
+    if (drag != null && drag !== e.clientX) {
       angle = T.MathUtils.clamp(angle + (e.clientX - drag) * 0.005, -0.46, 0.56);
       drag = e.clientX;
       dirty = true;

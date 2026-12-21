@@ -42,3 +42,7 @@ Run `npm start` to preview the generated pages. Edit the paired English and Viet
 Add public releases to the array in `projects.json`. Each entry needs `status` set to `released`, a unique lowercase hyphenated `slug`, a `released` date in YYYY-MM-DD format, and public HTTPS links for `demo` and `source`. Provide `title`, `summary`, `contribution` and `evidence` as objects with nonempty `en` and `vi` strings. Describe a reproducible result in the evidence field. Only released entries generate pages. Draft and archived entries stay out of the website, but this repository is public. Keep private drafts outside it.
 
 Run `python -B release.py --sync` after changing routes and commit the updated sitemap. Verify the localized pages in the exported archive before publishing.
+
+## Mobile rendering checks
+
+With Chromium installed for Playwright and the local server running, use `node tests/mobile-fps.mjs`. Pass a site URL as the first argument to check a deployment. The script reports WebGL frame submissions and the 95th percentile interval during idle animation and three vertical swipes. It uses a 390 × 844 viewport and SwiftShader. Compare runs on the same machine under similar load. Verify display smoothness separately on physical phones.

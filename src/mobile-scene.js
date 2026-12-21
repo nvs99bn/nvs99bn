@@ -19,12 +19,14 @@ function outline(width, height, radius) {
 }
 function makeScreen(side) {
   const sheet = document.createElement('canvas');
-  sheet.width = 640;
-  sheet.height = 1320;
+  const scale = matchMedia('(pointer: coarse), (max-width: 820px)').matches ? 0.5 : 1;
+  sheet.width = 640 * scale;
+  sheet.height = 1320 * scale;
   const ctx = sheet.getContext('2d');
+  ctx.scale(scale, scale);
   const map = new T.CanvasTexture(sheet);
   map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = 4;
+  map.anisotropy = scale === 1 ? 4 : 1;
   const geo = new T.ShapeGeometry(outline(2.56, 5.28, 0.31), 14);
   const uv = geo.attributes.uv;
   for (let j = 0; j < uv.count; j++) uv.setXY(j, uv.getX(j) / 2.56 + 0.5, uv.getY(j) / 5.28 + 0.5);

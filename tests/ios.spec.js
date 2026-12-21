@@ -143,6 +143,13 @@ test('every article and quick view preserve theme at both edges', async ({ page 
   await page.goto('/#team');
   const pages = await page.evaluate(async () => [
     'overview',
+    'engineering',
+    'engineering-vi',
+    'blog',
+    'blog-vi',
+    'retry-receipt',
+    'trace-a-repair-vi',
+    'overnight-ticket',
     ...(await (await fetch('work.json')).json()).map((x) => x.slug),
   ]);
   for (const name of pages) {
