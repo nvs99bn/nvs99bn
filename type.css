@@ -6,6 +6,30 @@
   -webkit-text-size-adjust: 100%;
 }
 
+/* Give mobile browser chrome a solid sample at each edge, independent of the
+   height of the content viewport. These layers never take up layout space. */
+.viewport-edge {
+  display: none;
+}
+@media (any-pointer: coarse), (max-width: 1024px) {
+  .viewport-edge {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    height: 5px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 6;
+    background-color: var(--tone, #fffaf3);
+  }
+  .viewport-edge.top {
+    top: 0;
+  }
+  .viewport-edge.bottom {
+    bottom: 0;
+  }
+}
+
 @font-face {
   font-family: 'Manrope Variable';
   font-style: normal;

@@ -2,6 +2,47 @@
 
 test.use({ reducedMotion: 'reduce', hasTouch: true, isMobile: true, colorScheme: 'dark' });
 
+// Inspect the actual first and last rows of the rendered page, not only CSS values.
+async function checkEdgePixels(page) {
+  const png = await page.screenshot({ scale: 'css' });
+  const colors = await page.evaluate(async (encoded) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + encoded;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = 2;
+    const ctx = canvas.getContext('2d');
+    for (const y of [0, 1]) {
+      ctx.drawImage(img, 0, y * (img.height - 1), img.width, 1, 0, y, img.width, 1);
+    }
+    // Leave out the corner pixels and the native scroll indicator on articles.
+    const pixels = ctx.getImageData(8, 0, img.width - 16, 2).data;
+    const expected = document.querySelector('meta[name=theme-color]').content;
+    const rgb = expected
+      .slice(1)
+      .match(/../g)
+      .map((hex) => parseInt(hex, 16));
+    return pixels.every((n, i) => (i % 4 === 3 ? n === 255 : Math.abs(n - rgb[i % 4]) <= 1));
+  }, png.toString('base64'));
+  expect(colors).toBe(true);
+}
+
+test('Both edges follow the theme after resizing and opening a note', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/#manufacturing');
+  await checkEdgePixels(page);
+  await page.locator('#theme').click();
+  await page.setViewportSize({ width: 393, height: 664 });
+  await checkEdgePixels(page);
+  await page.locator('#theme').click();
+  await page.setViewportSize({ width: 852, height: 393 });
+  await checkEdgePixels(page);
+  await page.goto('/manufacturing');
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await checkEdgePixels(page);
+});
+
 test('Phone background reaches the edges while controls stay inside the safe area', async ({
   page,
 }) => {

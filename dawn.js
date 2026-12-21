@@ -23,6 +23,7 @@ function paintSection() {
 }
 function theme() {
   frame.dataset.theme = mode;
+  document.documentElement.style.colorScheme = mode === 'dark' ? 'dark' : 'light';
   $('#logo img').src = 'assets/dawn/' + mode + '-wordmark.svg';
   $('link[rel=icon]').href = 'assets/dawn/' + mode + '-favicon.svg';
   $('#theme .glyph').className =

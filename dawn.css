@@ -1,6 +1,14 @@
 * {
   box-sizing: border-box;
 }
+html {
+  --tone: #fffaf3;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    --tone: #191715;
+  }
+}
 html,
 body {
   margin: 0;
@@ -11,7 +19,11 @@ body {
     16px 'Segoe UI',
     sans-serif;
   color: #13251e;
-  background: var(--tone, #fffaf3);
+  background-color: var(--tone);
+}
+html,
+body,
+.viewport-edge {
   transition: background-color 900ms;
 }
 button,
@@ -52,6 +64,13 @@ input:focus-visible {
   grid-template-rows: auto 1fr auto;
   padding: var(--safe-top) max(5vw, var(--safe-right)) var(--safe-bottom) max(5vw, var(--safe-left));
   overflow: hidden;
+}
+@media (any-pointer: coarse) {
+  /* Keep only the edge colors fixed when Safari resizes its toolbars. */
+  #frame {
+    position: relative;
+    inset: auto;
+  }
 }
 #frame:before {
   content: '';
