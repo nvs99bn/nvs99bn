@@ -149,7 +149,7 @@
     'checkout-retries': ['Flutter', 'iOS', 'Android', 'POS'],
     'mcp-permissions': ['MCP', 'Model Context Protocol'],
     'internal-chat': ['Chat', 'MongoDB', 'Redis'],
-    'ticket-workflow': ['Code review', 'Leadership', 'AI agents'],
+    'ticket-workflow': ['Code review', 'Mentoring', 'AI agents'],
   };
   const normalize = (s) =>
     ' ' +

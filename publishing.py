@@ -28,6 +28,8 @@ def published(rows):
             if not all(row[field][lang].strip() for lang in ('en','vi')):
                 raise ValueError('Both languages are required')
         for field in ['demo','source']:
+            if field == 'source' and not row.get(field):
+                continue
             url = urlsplit(row[field])
             if url.scheme != 'https' or not url.hostname or url.username or url.password:
                 raise ValueError('Expected a public HTTPS link')
@@ -134,11 +136,17 @@ def render(base, projects):
             for row in projects:
                 slug='project-'+row['slug']
                 name,summary,work,evidence=[escape(row[k][lang]) for k in ['title','summary','contribution','evidence']]
-                cards.append(f'<a class="entry" href="{route(slug)}"><small>{escape(row["released"])}</small><h2>{name} ↗</h2><p>{summary}</p></a>')
+                source = ''
+                if row.get('source'):
+                    source = f'<a href="{escape(row["source"])}">{t("Source code|Mã nguồn")} ↗</a>'
+                stack = ' · '.join(escape(s) for s in row.get('stack', []))
+                cards.append(f'<a class="entry" href="{route(slug)}"><small>{escape(row["released"])}</small><h2>{name} ↗</h2><p>{summary}</p><p class="fine">{stack}</p></a>')
                 page(slug,row['title'][lang],row['summary'][lang],f"""<article><small>{t('Personal project|Dự án cá nhân')} · {escape(row['released'])}</small><h1>{name}</h1><p class="lead">{summary}</p>
-<h2>{t('My contribution|Phần tôi thực hiện')}</h2><p>{work}</p><h2>{t('How to verify|Cách kiểm chứng')}</h2><p>{evidence}</p>
 <div class="reading"><a href="{escape(row['demo'])}">{t('Open project|Mở dự án')} ↗</a>
-<a href="{escape(row['source'])}">{t('Source code|Mã nguồn')} ↗</a></div></article>""")
+{source}</div>
+<small>{stack}</small>
+<h2>{t('How I built it|Cách tôi xây dựng ứng dụng')}</h2><p>{work}</p>
+<h2>{t('Try it|Trải nghiệm thử')}</h2><p>{evidence}</p></article>""",'WebPage',row['released'])
             title='Personal projects|Dự án cá nhân'
             page('projects',title,'Independent releases by Văn Sơn|Sản phẩm độc lập của Văn Sơn',f'<h1>{t(title)}</h1><div class="entries">{"".join(cards)}</div>')
     return files

@@ -9,9 +9,9 @@
 
 [Quick view](https://vsean.dev/overview) · [Architecture Explorer](https://vsean.dev/engineering) · [Engineering blog](https://vsean.dev/blog)
 
-**Development Team Lead & Full-stack Developer at OneXAPIs**
+**Full-stack Developer at OneXAPIs**
 
-I lead the development team at OneXAPIs. I design systems, write code and mentor developers.
+I build ERP software and mobile apps at OneXAPIs. I design systems, write code and help other developers solve problems.
 
 Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam. [Email me](mailto:hello@vsean.dev).
 
@@ -34,7 +34,11 @@ Dates show when I first worked on each area. I continued improving these feature
 - **[MCP](https://vsean.dev/#mcp-permissions) · Oct 2026** — I built MCP tools for HR, orders, inventory, accounting and integrations. I carried user permissions into each session, logged tool calls and linked revocation to ERP access.
 - **[Chat](https://vsean.dev/#internal-chat) · Nov 2026** — I built internal chat across web and mobile, from department channels, search and notifications to pinned messages, unread summaries, away replies and in-chat file previews.
 
-## How I lead development
+## Personal project
+
+[Daily Run](https://vsean.dev/project-daily-run) is a daily briefing for Vietnamese readers with an optional bilingual view. I use Cloudflare Workers, Workers AI and KV to select stories, preserve links to the original sources and archive each edition. [Open Daily Run](https://daily-run.nvs99bn.workers.dev/)
+
+## How I automate development workflows
 
 I designed a shared [AI-assisted ticket workflow](https://vsean.dev/ticket-workflow) for web, API and mobile development. After a person approves the specification, an agent can implement the change, open a pull request, monitor CI and attach test results to the ticket. The reviewer can check the evidence against the exact commit before accepting the work.
 
@@ -80,7 +84,7 @@ Each note covers how the feature evolved and includes an example with sample dat
 
 ## How I work
 
-I joined OneXAPIs in May 2023 and began leading the development team in mid-2024 as the company hired more developers. I review code across all OneXAPIs projects. I design system architecture, make technical decisions, assign work and mentor developers.
+I joined OneXAPIs in May 2023 and started mentoring colleagues in mid-2024 as the team grew. I review code across all OneXAPIs projects. I work with colleagues on architecture, implementation and testing, and participate in interviews.
 
 I like to ask customers to walk me through the task that takes too long. I compare options with teammates, build a first version and follow the feature through release. Some of my most useful lessons have come from investigating what went wrong afterwards.
 

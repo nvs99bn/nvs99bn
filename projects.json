@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "status": "released",
+    "slug": "daily-run",
+    "released": "2026-11-13",
+    "demo": "https://daily-run.nvs99bn.workers.dev/",
+    "title": {
+      "en": "Daily Run",
+      "vi": "Daily Run"
+    },
+    "summary": {
+      "en": "A daily briefing for Vietnamese readers. Scan the headlines, explore a trend and try one small task. Switch to bilingual mode to read in English alongside Vietnamese.",
+      "vi": "Bản tin hằng ngày để đọc nhanh tin chính, tìm hiểu một xu hướng và thử một nhiệm vụ nhỏ. Bạn có thể bật chế độ song ngữ để đọc tiếng Anh cùng bản tiếng Việt."
+    },
+    "contribution": {
+      "en": "I built a scheduled Cloudflare Worker that collects stories from feeds and uses Workers AI to select items for each edition. The links come from the original feeds so readers can check the sources. I store editions in Workers KV so people can revisit earlier briefings.",
+      "vi": "Tôi xây dựng tác vụ chạy theo lịch trên Cloudflare Workers để thu thập tin và dùng Workers AI chọn bài cho từng bản tin. Liên kết được lấy từ nguồn cấp gốc để người đọc có thể đối chiếu. Tôi lưu từng bản tin trong Workers KV để người đọc có thể xem lại."
+    },
+    "evidence": {
+      "en": "Open a previous edition, choose VI + EN and follow a story back to its source. Progress is saved in your browser.",
+      "vi": "Mở một bản tin cũ, chọn VI + EN rồi theo liên kết để đọc bài gốc. Tiến độ được lưu trong trình duyệt của bạn."
+    },
+    "stack": ["Cloudflare Workers", "Workers AI", "Workers KV"]
+  }
+]

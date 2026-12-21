@@ -93,7 +93,8 @@ test('Recruiter questions use profile facts and provide relevant links', async (
     ['Bạn học chuyên ngành gì?', 'Information Technology'],
     ['When did you join?', 'May 2023'],
     ['Can you work remotely?', 'Vietnam'],
-    ['Who leads the team?', 'development team'],
+    ['Who leads the team?', 'flat structure'],
+    ['Tell me about Daily Run', 'Workers AI', 'project-daily-run'],
     ['Team bạn có bao nhiêu người?', 'development team'],
     ['Bạn có tham gia phỏng vấn không?', 'candidate interviews'],
     ['Do you gather requirements?', 'directly from customers'],
@@ -121,7 +122,7 @@ test('Recruiter questions use profile facts and provide relevant links', async (
   }
 });
 
-test('Team lead walkthrough links to the runnable checkout example', async ({ page }) => {
+test('Mentoring walkthrough links to the runnable checkout example', async ({ page }) => {
   await page.goto('/#team');
   await expect(page.locator('canvas')).toHaveAttribute('aria-label', /APPROVE SPEC/);
   await expect(page.locator('#copy')).toContainText('May 2023');

@@ -39,7 +39,7 @@ Ask searches bundled project notes in the browser. On https://vsean.dev/ visitor
 
 Run `npm start` to preview the generated pages. Edit the paired English and Vietnamese text in `fieldnotes.py` and `articles.py`. Flow IDs stay stable for saved links such as `/engineering#checkout/3/fault`. Use fictional data only.
 
-Add public releases to the array in `projects.json`. Each entry needs `status` set to `released`, a unique lowercase hyphenated `slug`, a `released` date in YYYY-MM-DD format, and public HTTPS links for `demo` and `source`. Provide `title`, `summary`, `contribution` and `evidence` as objects with nonempty `en` and `vi` strings. Describe a reproducible result in the evidence field. Only released entries generate pages. Draft and archived entries stay out of the website, but this repository is public. Keep private drafts outside it.
+Add public releases to the array in `projects.json`. Each entry needs `status` set to `released`, a unique lowercase hyphenated `slug`, a `released` date in YYYY-MM-DD format, and a public HTTPS link for `demo`. Add `source` only for a public repository. Set `stack` to a list of technology names. Provide `title`, `summary`, `contribution` and `evidence` as objects with nonempty `en` and `vi` strings. Describe a reproducible result in the evidence field. Only released entries generate pages. Draft and archived entries stay out of the website, but this repository is public. Keep private drafts outside it.
 
 Run `python -B release.py --sync` after changing routes and commit the updated sitemap. Verify the localized pages in the exported archive before publishing.
 

@@ -1,12 +1,12 @@
 # Văn Sơn (VSean)
 
-> Văn Sơn (VSean), development team lead and full-stack developer at OneXAPIs in Vietnam building manufacturing and HR software, MCP tools, Flutter apps for iOS and Android, and internal chat. All interactive examples use fictional data.
+> Văn Sơn (VSean), full-stack developer at OneXAPIs in Vietnam building manufacturing and HR software, MCP tools, Flutter apps for iOS and Android, and internal chat. All interactive examples use fictional data.
 
-## Technical leadership
+## Collaboration and code review
 
 [AI-assisted ticket workflow](https://vsean.dev/ticket-workflow) — Sơn designed a shared process for coding agents, with human approval of specifications and final acceptance. Test evidence is tied to the change under review.
 
-Sơn joined OneXAPIs in May 2023 and began leading the development team in mid-2024. He participates in interviews and gathers HR and manufacturing requirements directly from customers. [OneXEOS](https://onexeos.com/vi) reports that more than 1,500 businesses use the platform. He designs system architecture, assigns work, reviews code across all OneXAPIs projects and mentors developers. [Checkout design review](https://vsean.dev/checkout-retries#leadership) explains a Flutter and Python retry decision and illustrates how to divide and test the work.
+Sơn joined OneXAPIs in May 2023 and began mentoring colleagues in mid-2024. He participates in interviews and gathers HR and manufacturing requirements directly from customers. [OneXEOS](https://onexeos.com/vi) reports that more than 1,500 businesses use the platform. He designs systems and reviews code across all OneXAPIs projects. [Checkout design review](https://vsean.dev/checkout-retries#leadership) explains a Flutter and Python retry decision and illustrates how to divide and test the work.
 
 ## OneXEOS employee app
 

@@ -138,7 +138,7 @@ const work = [
 const jobs = [
   [
     'Retail &amp;<br><em>core ERP.</em>',
-    'I started with retail sign-in and orders. In 2024 I helped build the ERP foundation for permissions and inventory. I began leading the team in mid-2024.',
+    'I started with retail sign-in and orders. In 2024 I helped build the ERP foundation for permissions and inventory. I also started mentoring colleagues as the team grew.',
     'React · Redux-Saga · Python · Elasticsearch',
   ],
   [
@@ -152,8 +152,8 @@ const jobs = [
     'Python · AWS · React · Flutter · RAG',
   ],
   [
-    'Leading the<br><em>dev team.</em>',
-    'I joined OneXAPIs in May 2023 and began leading the team in mid-2024. I assign work, mentor developers and participate in interviews.',
+    'Working with<br><em>teammates.</em>',
+    'I joined OneXAPIs in May 2023. Since mid-2024, I’ve helped new developers get up to speed and taken part in interviews.',
     '<a style="text-decoration:underline" href="ticket-workflow">AI ticket workflow <i class="glyph glyph-open" aria-hidden="true"></i></a> · <a style="text-decoration:underline" href="checkout-retries#leadership">Checkout design review <i class="glyph glyph-open" aria-hidden="true"></i></a>',
   ],
 ];
@@ -400,7 +400,7 @@ data.push([
   'Team',
   'OneXAPIs',
   'What is my story?',
-  'I have led the development team since mid-2024. I participate in interviews and review code across all OneXAPIs projects.',
+  'Our development team at OneXAPIs has a flat structure. Since mid-2024, I’ve mentored colleagues and reviewed code across projects.',
   'Experience',
   'lead leadership mentor architecture management assign team teamwork customer support career background collaboration nhom kinh nghiem',
 ]);
@@ -435,8 +435,14 @@ async function ask(q) {
   if ((await window.followUp?.(q, source, $('#answer'))) || id !== token) return;
   const facts = [
     [
+      /\b(daily run|personal projects?|side projects?|du an ca nhan)\b/,
+      'I built Daily Run, a Vietnamese daily briefing with a bilingual reading mode, using Cloudflare Workers, Workers AI and KV.',
+      document.documentElement.lang === 'vi' ? 'project-daily-run-vi' : 'project-daily-run',
+      'Daily Run',
+    ],
+    [
       /\b(team size|how many (?:people|developers|devs)|how big|interviews?|interviewing|hiring|tuyen dung|phong van|bao nhieu (?:dev|nguoi|thanh vien)|quy mo team)\b/,
-      'I lead the development team at OneXAPIs. I mentor developers, assign work and participate in candidate interviews.',
+      'I work in a flat development team at OneXAPIs. I mentor colleagues and take part in candidate interviews.',
     ],
     [
       /\b(requirements?|customer interviews|gather requirements|yeu cau|lam viec voi khach hang)\b/,
@@ -482,7 +488,7 @@ async function ask(q) {
     ],
     [
       /\b(cv|resume)\b/,
-      'My one-page CV covers team leadership and hands-on engineering at OneXAPIs.',
+      'My one-page CV covers product engineering, code review and mentoring at OneXAPIs.',
       'VSean-CV.pdf',
       'Open CV',
     ],
@@ -508,7 +514,7 @@ async function ask(q) {
     ],
     [
       /\b(years? of experience|how long|join|joined|start date|bao nhieu nam|bat dau|since when|tu khi nao)\b/,
-      'I joined OneXAPIs in May 2023 and began leading the development team in mid-2024 as the company hired more developers.',
+      'I joined OneXAPIs in May 2023 and started mentoring colleagues in mid-2024 as the team grew.',
     ],
     [
       /\b(app store|public apps|published apps)\b/,
@@ -534,7 +540,7 @@ async function ask(q) {
       data[8][2],
     ],
     [
-      /\b(leader|leads|lead|leading|leadership|mentor|mentoring|phan cong|lanh dao)\b/,
+      /\b(leader|leads|lead|leading|leadership|mentor|mentoring|phan cong|lanh dao|truong nhom|huong dan dong nghiep)\b/,
       data[9][3],
       'checkout-retries#leadership',
       'Checkout design review',

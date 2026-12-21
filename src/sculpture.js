@@ -278,7 +278,7 @@ async function studio() {
       ['Away until 14:00', 'Automatic reply', 'Shift report preview'],
     ],
     [
-      'Team lead',
+      'Design review',
       'ONEXAPIS',
       'Risk',
       'Split',

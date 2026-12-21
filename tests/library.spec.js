@@ -38,3 +38,16 @@ for (const width of [320, 390, 430]) {
     }
   });
 }
+
+test('Daily Run offers a bilingual public demo without a repository link', async ({ page }) => {
+  await page.goto('/projects');
+  await page.locator('a.entry[href="project-daily-run"]').click();
+  await page.click('#language');
+  await expect(page).toHaveURL(/project-daily-run-vi$/);
+  await expect(page.locator('article h1')).toHaveText('Daily Run');
+  await expect(page.locator('article .reading a')).toHaveCount(1);
+  await expect(page.locator('article .reading a')).toHaveAttribute(
+    'href',
+    'https://daily-run.nvs99bn.workers.dev/',
+  );
+});

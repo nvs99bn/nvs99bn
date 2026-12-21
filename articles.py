@@ -23,7 +23,7 @@ POSTS = [
          'For a serialized part, preserve the link between the finished unit, the production entry and the component serial. For bulk material, keep the lot and the quantity in a consistent unit. Asking for a serial on every gram of material creates work without improving the answer.|Với linh kiện quản lý theo sê-ri, cần giữ liên kết giữa thành phẩm, phiếu sản xuất và sê-ri linh kiện. Với vật liệu rời, lưu lô cùng số lượng theo đơn vị thống nhất. Yêu cầu sê-ri cho từng gam vật tư chỉ làm tăng thao tác.'),
         ('Test both directions|Kiểm tra cả hai chiều',
          'Build two sample units with different lots. Start from U18 and find its component. Then start from the suspect lot and list affected units. Remove one serial and repeat. The screen should distinguish missing evidence from a confirmed absence.|Tạo hai máy mẫu dùng hai lô khác nhau. Từ U18, tìm linh kiện đã lắp. Sau đó đi từ lô nghi vấn để liệt kê máy bị ảnh hưởng. Xóa một sê-ri rồi thử lại. Màn hình cần phân biệt thiếu bằng chứng với việc đã xác nhận không sử dụng linh kiện đó.')]),
-    ('overnight-ticket','ticket','Leadership · AI|Dẫn dắt đội ngũ · AI','2026-12-21',
+    ('overnight-ticket','ticket','Code review · AI|Rà soát mã · AI','2026-12-21',
      'When an AI coding task should stop|Khi nào AI nên dừng xử lý ticket?',
      'An overnight shift crosses a payroll boundary. A passing test can still encode the wrong policy.|Một ca đêm đi qua hai kỳ lương. Kiểm thử có thể chạy đúng nhưng quy tắc nghiệp vụ vẫn sai.',
      [

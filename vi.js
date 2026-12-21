@@ -2,6 +2,8 @@
 window.vietnamese = {
   'Engineering blog': 'Blog kỹ thuật',
   'Architecture Explorer': 'Khám phá kiến trúc',
+  'I built Daily Run, a Vietnamese daily briefing with a bilingual reading mode, using Cloudflare Workers, Workers AI and KV.':
+    'Tôi xây dựng Daily Run, bản tin hằng ngày bằng tiếng Việt có chế độ đọc song ngữ, với Cloudflare Workers, Workers AI và KV.',
   'Personal projects': 'Dự án cá nhân',
   'Flutter apps for iOS and Android': 'Ứng dụng Flutter cho iOS và Android',
   '. I connected channels to HR departments and worked on read status, presence, notifications, file search and drafts that retain attachments.':
@@ -15,9 +17,12 @@ window.vietnamese = {
   Contact: 'Liên hệ',
   'Bắc Ninh · Vietnam · UTC+7': 'Bắc Ninh · Việt Nam · UTC+7',
   'Full-stack Developer': 'Lập trình viên full-stack',
-  'Team Lead': 'Trưởng nhóm',
-  'I lead the development team at OneXAPIs. I design systems, write code and mentor developers.':
-    'Tôi dẫn dắt đội ngũ phát triển tại OneXAPIs, trực tiếp thiết kế hệ thống, lập trình và hướng dẫn các thành viên.',
+  'I gathered manufacturing requirements directly from customers.':
+    'Tôi trực tiếp trao đổi với khách hàng để xác định yêu cầu sản xuất.',
+  'I gathered HR requirements directly from customers.':
+    'Tôi trực tiếp trao đổi với khách hàng để xác định yêu cầu nhân sự.',
+  'I build ERP software and mobile apps at OneXAPIs. I design systems, write code and help other developers solve problems.':
+    'Tôi phát triển phần mềm ERP và ứng dụng di động tại OneXAPIs. Tôi thiết kế hệ thống, viết mã và hỗ trợ đồng nghiệp giải quyết vấn đề kỹ thuật.',
   'Explore projects': 'Xem dự án',
   'Ask VSean': 'Hỏi VSean',
   'AI workflow': 'Quy trình AI',
@@ -109,8 +114,8 @@ window.vietnamese = {
   'team chat.': 'nội bộ.',
   'Retail &': 'Bán lẻ và',
   'core ERP.': 'ERP lõi.',
-  'I started with retail sign-in and orders. In 2024 I helped build the ERP foundation for permissions and inventory. I began leading the team in mid-2024.':
-    'Tôi bắt đầu với đăng nhập và đơn hàng bán lẻ. Năm 2024, tôi tham gia xây nền tảng ERP về phân quyền và kho, rồi nhận vai trò trưởng nhóm từ giữa năm.',
+  'I started with retail sign-in and orders. In 2024 I helped build the ERP foundation for permissions and inventory. I also started mentoring colleagues as the team grew.':
+    'Tôi bắt đầu với đăng nhập và đơn hàng bán lẻ. Năm 2024, tôi tham gia xây nền tảng ERP về phân quyền và kho, đồng thời bắt đầu hướng dẫn đồng nghiệp khi công ty tuyển thêm người.',
   'Building an': 'Xây dựng',
   'AI chatbot.': 'chatbot AI.',
   'I built document retrieval for an AI chatbot, connected conversations to CRM records and improved ERP order mappings and payments.':
@@ -118,10 +123,10 @@ window.vietnamese = {
   '& HR.': 'và nhân sự.',
   'I focused on manufacturing and HR, built MCP tools and mobile chat, and improved chatbot search. I review code across all OneXAPIs projects.':
     'Tôi tập trung vào sản xuất và nhân sự, xây công cụ MCP, chat di động và cải tiến tìm kiếm của chatbot. Tôi rà soát mã nguồn cho mọi dự án của OneXAPIs.',
-  'Leading the': 'Dẫn dắt',
-  'dev team.': 'nhóm phát triển.',
-  'I joined OneXAPIs in May 2023 and began leading the team in mid-2024. I assign work, mentor developers and participate in interviews.':
-    'Tôi gia nhập OneXAPIs tháng 5/2023 và dẫn dắt nhóm từ giữa 2024. Tôi phân công công việc, hướng dẫn lập trình viên và tham gia phỏng vấn.',
+  'Working with': 'Làm việc cùng',
+  'teammates.': 'đồng nghiệp.',
+  'I joined OneXAPIs in May 2023. Since mid-2024, I’ve helped new developers get up to speed and taken part in interviews.':
+    'Tôi gia nhập OneXAPIs tháng 5/2023. Từ giữa năm 2024, tôi giúp các bạn mới làm quen với dự án và tham gia phỏng vấn ứng viên.',
   'AI ticket workflow': 'AI xử lý ticket',
   'Checkout design review': 'Rà soát luồng thanh toán',
   'I built QR and cash checkout, pending-payment filters, receipt sharing and CSV sales exports in Flutter. I also worked on the iOS and Android app setup.':
@@ -157,14 +162,14 @@ window.vietnamese = {
   'Hanoi — on-site, hybrid or remote. Elsewhere in Vietnam, I prefer remote work but will consider exceptional offers. International roles must be fully remote.':
     'Tôi linh hoạt về hình thức làm việc ở Hà Nội. Ở các tỉnh khác, tôi ưu tiên từ xa và cân nhắc cơ hội đặc biệt. Với công ty nước ngoài, tôi chỉ làm từ xa.',
   'Case study': 'Bài phân tích',
-  'I have led the development team since mid-2024. I participate in interviews and review code across all OneXAPIs projects.':
-    'Tôi dẫn dắt đội ngũ phát triển từ giữa năm 2024, tham gia phỏng vấn và rà soát mã nguồn cho mọi dự án của OneXAPIs.',
+  'Our development team at OneXAPIs has a flat structure. Since mid-2024, I’ve mentored colleagues and reviewed code across projects.':
+    'Nhóm phát triển tại OneXAPIs làm việc theo mô hình phẳng. Từ giữa năm 2024, tôi hướng dẫn đồng nghiệp và rà soát mã nguồn ở các dự án.',
   'I earned an Engineer’s Degree in Information Technology at Hanoi University of Science and Technology (HUST), cohort K62. I studied for five and a half years.':
     'Tôi tốt nghiệp kỹ sư Công nghệ thông tin tại Đại học Bách khoa Hà Nội, khóa 62. Thời gian học là 5 năm rưỡi.',
   'I review code across all OneXAPIs projects. My contribution to Storefront and Web Builder was code review.':
     'Tôi rà soát mã nguồn cho mọi dự án của OneXAPIs. Với Storefront và Web Builder, tôi đóng góp ở khâu rà soát mã.',
-  'I lead the development team at OneXAPIs. I mentor developers, assign work and participate in candidate interviews.':
-    'Tôi dẫn dắt đội ngũ phát triển tại OneXAPIs, hướng dẫn thành viên, phân công công việc và tham gia phỏng vấn ứng viên.',
+  'I work in a flat development team at OneXAPIs. I mentor colleagues and take part in candidate interviews.':
+    'Nhóm phát triển tại OneXAPIs làm việc theo mô hình phẳng. Tôi hướng dẫn đồng nghiệp và tham gia phỏng vấn ứng viên.',
   'I gather requirements directly from customers for HR and manufacturing. My work includes overtime approvals and tracing components for repairs.':
     'Tôi trực tiếp nhận yêu cầu nhân sự và sản xuất từ khách hàng, gồm duyệt tăng ca và truy vết linh kiện khi sửa chữa.',
   'OneXEOS reports that more than 1,500 businesses use its platform.':
@@ -180,8 +185,8 @@ window.vietnamese = {
   'My GitHub profile is github.com/nvs99bn.': 'GitHub của tôi là github.com/nvs99bn.',
   'Open GitHub': 'Mở GitHub',
   'You can email me at hello@vsean.dev.': 'Bạn có thể gửi email cho tôi qua hello@vsean.dev.',
-  'My one-page CV covers team leadership and hands-on engineering at OneXAPIs.':
-    'CV một trang tóm tắt vai trò dẫn dắt và trực tiếp phát triển sản phẩm của tôi tại OneXAPIs.',
+  'My one-page CV covers product engineering, code review and mentoring at OneXAPIs.':
+    'CV một trang tóm tắt kinh nghiệm phát triển sản phẩm, rà soát mã và hướng dẫn đồng nghiệp của tôi tại OneXAPIs.',
   'Open CV': 'Mở CV',
   'I read basic English. I have limited speaking practice and am working on adapting to conversations in English.':
     'Tôi đọc hiểu tiếng Anh cơ bản, ít có dịp luyện nói và đang tập thích nghi với việc giao tiếp bằng tiếng Anh.',
@@ -193,8 +198,8 @@ window.vietnamese = {
     'Tôi giảm số lượt truy vấn MongoDB khi chat, làm bộ nhớ đệm Redis, lập chỉ mục Elasticsearch và kết nối DynamoDB Streams với SQS.',
   'I build Python APIs, React and TypeScript interfaces, and Flutter apps. I use AWS for event processing and scheduling.':
     'Tôi xây API Python, giao diện React và TypeScript, ứng dụng Flutter. Tôi dùng AWS để xử lý sự kiện và lập lịch.',
-  'I joined OneXAPIs in May 2023 and began leading the development team in mid-2024 as the company hired more developers.':
-    'Tôi gia nhập OneXAPIs tháng 5/2023 và bắt đầu dẫn dắt đội ngũ phát triển từ giữa 2024 khi công ty mở rộng nhân sự.',
+  'I joined OneXAPIs in May 2023 and started mentoring colleagues in mid-2024 as the team grew.':
+    'Tôi gia nhập OneXAPIs tháng 5/2023 và bắt đầu hướng dẫn đồng nghiệp từ giữa 2024 khi công ty mở rộng nhân sự.',
   'OneXEOS is available on the App Store. The employee app combines HR and internal chat with sales, approvals and warehouse tasks.':
     'OneXEOS có trên App Store. Ứng dụng nhân viên kết hợp nhân sự và chat nội bộ với bán hàng, phê duyệt và kho.',
   'View OneXEOS': 'Xem OneXEOS',
@@ -618,7 +623,7 @@ window.vietnamese = {
   Reply: 'Trả lời',
   'Automatic reply': 'Tự động trả lời',
   'Shift report preview': 'Xem báo cáo ca',
-  'Team lead': 'Trưởng nhóm',
+  'Design review': 'Rà soát thiết kế',
   Risk: 'Rủi ro',
   Split: 'Chia việc',
   Test: 'Kiểm thử',
@@ -702,7 +707,7 @@ window.vietnamese = {
   'Flutter and employee apps across iOS, Android and web':
     'Ứng dụng Flutter cho nhân viên và bán lẻ trên iOS, Android và web',
   By: 'Tác giả',
-  '· Development Team Lead at OneXAPIs': '· Trưởng nhóm phát triển tại OneXAPIs',
+  '· Full-stack Developer at OneXAPIs': '· Lập trình viên full-stack tại OneXAPIs',
   'My mobile work included employee sign-in, team rosters and attendance check-in with GPS and photos in August 2026. By October I was working on the Flutter employee app, including payslip details, dispute history and HR notifications.':
     'Tháng 8/2026, tôi làm tính năng đăng nhập cho nhân viên, lịch nhóm và chấm công bằng GPS kèm ảnh. Đến tháng 10, tôi phát triển ứng dụng nhân viên bằng Flutter với chi tiết phiếu lương, lịch sử khiếu nại và thông báo nhân sự.',
   'What carries across the apps?': 'Các ứng dụng dùng chung những gì?',
@@ -733,7 +738,7 @@ window.vietnamese = {
   'Shop Lite · iOS and Android': 'Shop Lite · iOS và Android',
   'I worked on app setup, cash and QR payments, transfers awaiting confirmation, refunds, receipt sharing and CSV sales exports.':
     'Tôi tham gia thiết lập ứng dụng, thanh toán tiền mặt và QR, chuyển khoản chờ xác nhận, hoàn tiền, chia sẻ hóa đơn và xuất doanh số CSV.',
-  'TEAM LEAD · DESIGN REVIEW': 'TRƯỞNG NHÓM · RÀ SOÁT THIẾT KẾ',
+  'CHECKOUT · DESIGN REVIEW': 'THANH TOÁN · RÀ SOÁT THIẾT KẾ',
   'Should the cashier press Pay again?': 'Thu ngân có nên nhấn thanh toán lần nữa?',
   'The server can save the checkout just before the connection drops. A timeout tells the cashier nothing about whether the sale went through. Starting a new request at that point risks a second receipt.':
     'Máy chủ có thể đã lưu giao dịch ngay trước khi mất mạng. Hết thời gian chờ chưa cho biết giao dịch có thành công hay không. Tạo yêu cầu mới lúc này có nguy cơ sinh thêm hóa đơn.',
@@ -743,9 +748,9 @@ window.vietnamese = {
   'Commit sale': 'Ghi nhận đơn',
   'Lose reply': 'Mất phản hồi',
   'Retry same key': 'Thử lại cùng khóa',
-  'How I would split the work': 'Cách tôi phân công công việc',
-  'I lead the development team at OneXAPIs. This is a sample review plan based on the checkout problem.':
-    'Tôi dẫn dắt đội ngũ phát triển tại OneXAPIs. Đây là kế hoạch rà soát mẫu cho bài toán thanh toán.',
+  'What I check in a design review': 'Những điểm tôi kiểm tra khi rà soát thiết kế',
+  'I help colleagues trace a payment across the app and API. Here is a sample checklist for this scenario.':
+    'Tôi hướng dẫn đồng nghiệp lần theo luồng thanh toán từ ứng dụng đến API. Đây là các bước kiểm tra mẫu cho tình huống này.',
   'Mobile.': 'Di động.',
   'Keep the attempt across reconnects. Show a pending state until the API confirms the outcome.':
     'Giữ lần thử khi kết nối lại. Hiển thị trạng thái chờ đến khi API xác nhận kết quả.',
@@ -910,11 +915,11 @@ window.vietnamese = {
   'The example uses fictional field names. A missing required identifier rejects the record. An unsupported optional field is reported separately.':
     'Ví dụ dùng tên trường giả định. Thiếu mã bắt buộc khiến bản ghi bị từ chối. Trường tùy chọn không được hỗ trợ được thông báo riêng.',
   'Python example': 'Ví dụ Python',
-  'ENGINEERING LEADERSHIP': 'DẪN DẮT KỸ THUẬT',
+  'ENGINEERING WORKFLOW': 'QUY TRÌNH PHÁT TRIỂN',
   'How I designed an AI-assisted ticket workflow':
     'Cách tôi thiết kế quy trình xử lý ticket bằng AI',
-  'I lead the development team at OneXAPIs. I designed a shared ticket workflow for web, API and mobile development. When several developers use coding agents in different repositories, reviewers still need to know what was agreed, which change they are reviewing and how it was tested.':
-    'Tôi dẫn dắt nhóm phát triển tại OneXAPIs và thiết kế quy trình xử lý ticket chung cho web, API và di động. Khi nhiều người dùng tác nhân AI ở các kho mã khác nhau, người duyệt cần biết nội dung đã thống nhất, phiên bản đang xem và cách kiểm thử.',
+  'I designed a shared ticket workflow for web, API and mobile development. When several developers use coding agents in different repositories, reviewers still need to know what was agreed, which change they are reviewing and how it was tested.':
+    'Tôi thiết kế quy trình xử lý ticket chung cho web, API và di động. Khi nhiều người dùng tác nhân AI ở các kho mã khác nhau, người duyệt cần biết nội dung đã thống nhất, phiên bản đang xem và cách kiểm thử.',
   'Explore the 3D ticket example': 'Xem ví dụ ticket 3D',
   'Approve scope': 'Duyệt phạm vi',
   Implement: 'Triển khai',
@@ -945,7 +950,7 @@ window.vietnamese = {
   'The Python example uses fictional data. Run it locally to check that four concurrent attempts produce a single receipt.':
     'Ví dụ Python dùng dữ liệu giả định. Chạy trên máy để kiểm tra bốn yêu cầu đồng thời chỉ tạo một hóa đơn.',
   'Read the design review and run the example': 'Đọc phân tích thiết kế và chạy ví dụ',
-  'Team leadership': 'Dẫn dắt đội ngũ',
+  'Mentoring and code review': 'Hướng dẫn đồng nghiệp và rà soát mã',
   'Ticket workflow': 'Quy trình xử lý ticket',
   'AI chatbot and Vietnamese document search': 'Chatbot AI và tìm kiếm tài liệu tiếng Việt',
   'In 2025 I worked on an AI chatbot that answers questions using uploaded documents. I built upload APIs, worked on text splitting and embeddings, and added processing for spreadsheets, presentations and CSV files.':
@@ -1002,8 +1007,7 @@ window.vietnamese = {
   Closed: 'Đã đóng',
   'Open LinkedIn': 'Mở LinkedIn',
   Data: 'Dữ liệu',
-  'VSean · Văn Sơn | Full-stack Developer & Team Lead':
-    'VSean · Văn Sơn | Lập trình viên Full-stack và Trưởng nhóm',
+  'VSean · Văn Sơn | Full-stack Developer': 'VSean · Văn Sơn | Lập trình viên full-stack',
   'Team chat · Web · Mobile ·': 'Chat nhóm · Web · Di động ·',
   'Manufacturing ERP · BOM · MRP ·': 'ERP sản xuất · BOM · MRP ·',
   'HR · Attendance · Payroll ·': 'Nhân sự · Chấm công · Lương ·',
@@ -1015,8 +1019,8 @@ Object.assign(window.vietnamese, {
   'Văn Sơn · Quick view': 'Văn Sơn · Xem nhanh',
   'Explore in 3D': 'Khám phá 3D',
   'OneXAPIs · 05/2023 — NOW': 'OneXAPIs · 05/2023 — NAY',
-  'I build ERP software at OneXAPIs and have led the development team since mid-2024. I gather manufacturing and HR requirements directly from customers, design systems and review code across all projects.':
-    'Tôi phát triển phần mềm ERP tại OneXAPIs và dẫn dắt nhóm lập trình từ giữa năm 2024. Tôi trực tiếp nhận yêu cầu sản xuất và nhân sự từ khách hàng, thiết kế hệ thống và rà soát mã cho tất cả dự án.',
+  'I build ERP software at OneXAPIs. I gather manufacturing and HR requirements directly from customers, design systems and review code across all projects.':
+    'Tôi phát triển phần mềm ERP tại OneXAPIs. Tôi trực tiếp nhận yêu cầu sản xuất và nhân sự từ khách hàng, thiết kế hệ thống và rà soát mã cho tất cả dự án.',
   'I mentor developers, help interview candidates and design workflows for AI-assisted development. My contribution to Storefront and Web Builder was code review.':
     'Tôi hướng dẫn lập trình viên, tham gia phỏng vấn và thiết kế quy trình phát triển với AI. Tôi đóng góp cho Storefront và Web Builder qua việc rà soát mã.',
   'Location & work': 'Nơi ở và hình thức làm việc',
@@ -1034,7 +1038,7 @@ Object.assign(window.vietnamese, {
     'Chọn kỹ năng để xem tôi đã áp dụng ở đâu. Chọn dự án để xem cách xử lý từng bước.',
   'Filter by skill': 'Lọc theo kỹ năng',
   All: 'Tất cả',
-  Leadership: 'Dẫn dắt nhóm',
+  Mentoring: 'Hướng dẫn đồng nghiệp',
   Data: 'Dữ liệu',
   Product: 'Sản phẩm',
   'ILLUSTRATIVE WORKFLOW': 'QUY TRÌNH MINH HỌA',

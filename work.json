@@ -15,7 +15,7 @@
       "Hạ tầng AWS",
       "Tệp có thể đã lên S3 nhưng thiếu bản ghi trong DynamoDB. Các tác vụ chạy nền cũng cần cơ chế xử lý khi gặp lỗi.",
       "Tôi xử lý lỗi Cognito, phân quyền IAM, khôi phục chỉ mục từ S3 và nối DynamoDB Streams với SQS. Tôi dùng EventBridge để nhắc hạn và dữ liệu đầu vào của Step Functions để kiểm tra đồng bộ đơn hàng.",
-      "Nhóm có thể khôi phục bản ghi từ S3, kiểm tra riêng tác vụ lỗi và gửi nhắc hạn theo lịch của từng hợp đồng."
+      "Nhóm có thể khôi phục bản ghi từ S3, kiểm tra riêng tác vụ lỗi và gửi nhắc hạn theo lịch của từng hợp đồng. Sau đó, tôi tham gia chuyển phần lập lịch vào ứng dụng."
     ]
   },
   {
@@ -65,13 +65,13 @@
     "en": [
       "Manufacturing & repair",
       "A returned unit has a finished serial. The repair team needs the serials of its parts.",
-      "I collected customer requirements, worked on BOM approvals, unit conversion and scrap, and linked component serials to finished units.",
+      "I gathered requirements directly from customers, worked on BOM approvals, unit conversion and scrap, and linked component serials to finished units.",
       "Staff can trace each returned unit back to the parts used in production."
     ],
     "vi": [
       "Sản xuất và sửa chữa",
       "Máy trả về có sê-ri thành phẩm. Bộ phận sửa chữa cần biết sê-ri từng linh kiện.",
-      "Tôi nhận yêu cầu khách hàng, làm duyệt định mức, quy đổi đơn vị và theo dõi hao hụt, đồng thời liên kết sê-ri linh kiện với thành phẩm.",
+      "Tôi trực tiếp nhận yêu cầu từ khách hàng, phát triển chức năng duyệt định mức, quy đổi đơn vị và theo dõi hao hụt. Tôi cũng liên kết sê-ri linh kiện với thành phẩm.",
       "Nhân viên có thể truy ngược từ thành phẩm cần sửa tới linh kiện đã dùng."
     ]
   },
@@ -84,13 +84,13 @@
     "en": [
       "Attendance & payroll",
       "A shift can change after a supervisor confirms attendance.",
-      "I gathered HR requirements, connected attendance devices and worked on overtime checks and approval of earnings.",
+      "I gathered HR requirements directly from customers, connected attendance devices and worked on overtime checks and approval of earnings.",
       "Payroll staff can identify edits that need review before they export payslips."
     ],
     "vi": [
       "Chấm công và tính lương",
       "Ca làm có thể thay đổi sau khi quản lý xác nhận công.",
-      "Tôi thu thập yêu cầu nhân sự, kết nối máy chấm công, làm kiểm tra tăng ca và phê duyệt thu nhập.",
+      "Tôi trực tiếp nhận yêu cầu nhân sự từ khách hàng, kết nối máy chấm công và phát triển chức năng kiểm tra tăng ca, duyệt thu nhập.",
       "Bộ phận tiền lương nhận biết các chỉnh sửa cần rà soát trước khi xuất phiếu lương."
     ]
   },
@@ -154,9 +154,9 @@
   {
     "slug": "ticket-workflow",
     "date": "",
-    "skills": ["Leadership", "AI"],
+    "skills": ["Mentoring", "AI"],
     "flow": ["Specification", "Agent + tests", "Review"],
-    "keywords": "lead team leadership mentor ai agents process review workflow ticket automation quy trinh tu dong hoa",
+    "keywords": "team mentoring mentor peer code huong dan dong nghiep ai agents process review workflow ticket automation quy trinh tu dong hoa",
     "en": [
       "AI-assisted delivery",
       "A ticket needs a clear acceptance test before an AI agent changes code.",

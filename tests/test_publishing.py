@@ -24,6 +24,10 @@ class PublishingTest(TestCase):
         pages = render(BASE, rows)
         self.assertIn(b'Sample &amp; demo', pages['project-example.html'])
         self.assertIn('Ví dụ'.encode(), pages['projects-vi.html'])
+        self.assertIn(b'Source code', pages['project-example.html'])
+        closed = dict(project)
+        del closed['source']
+        self.assertNotIn(b'Source code', render(BASE, published([closed]))['project-example.html'])
         with self.assertRaises(ValueError):
             published([project, project])
         with self.assertRaises(ValueError):
