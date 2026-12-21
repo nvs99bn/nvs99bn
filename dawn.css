@@ -57,19 +57,7 @@ input:focus-visible {
   padding: var(--safe-top) max(5vw, var(--safe-right)) var(--safe-bottom) max(5vw, var(--safe-left));
   overflow: hidden;
 }
-/* Mobile browser chrome takes the new tone immediately. Keep every layer
-   on that same color, including when a second tap interrupts a theme change. */
-@media (min-width: 1025px) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
-  html,
-  body {
-    transition: background-color 900ms;
-  }
-  #frame {
-    transition:
-      background-color 900ms,
-      color 700ms;
-  }
-}
+/* Paint the browser chrome and every page layer in the same frame. */
 @media (any-pointer: coarse) {
   /* Keep only the edge colors fixed when Safari resizes its toolbars. */
   #frame {
@@ -613,7 +601,8 @@ form input {
   box-shadow: none;
 }
 #frame:before {
-  background: radial-gradient(ellipse at 75% 50%, #f2a65635, transparent 47%);
+  inset: calc(var(--safe-top) + clamp(44px, 12vh, 110px)) 0 calc(var(--safe-bottom) + 12px);
+  background: radial-gradient(ellipse 62% 50% at 75% 50%, #f2a65635, transparent 100%);
 }
 #frame[data-theme='dark'] .solid,
 #frame[data-theme='dark'] .tabs [aria-pressed='true'] {
@@ -1196,7 +1185,6 @@ header .flex {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: linear-gradient(128deg, #ffaf5412, transparent 34%);
   }
   .studio-world svg {
     height: 100%;

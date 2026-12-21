@@ -45,13 +45,15 @@ async function checkEdgePixels(page) {
     await img.decode();
     const canvas = document.createElement('canvas');
     canvas.width = img.width;
-    canvas.height = 2;
+    const style = getComputedStyle(document.documentElement);
+    const inset = (name) => parseInt(style.getPropertyValue('--safe-' + name), 10) || 1;
+    const top = inset('top'),
+      bottom = inset('bottom');
+    canvas.height = top + bottom;
     const ctx = canvas.getContext('2d');
-    for (const y of [0, 1]) {
-      ctx.drawImage(img, 0, y * (img.height - 1), img.width, 1, 0, y, img.width, 1);
-    }
-    // Leave out the corner pixels and the native scroll indicator on articles.
-    const pixels = ctx.getImageData(8, 0, img.width - 16, 2).data;
+    ctx.drawImage(img, 0, 0, img.width, top, 0, 0, img.width, top);
+    ctx.drawImage(img, 0, img.height - bottom, img.width, bottom, 0, top, img.width, bottom);
+    const pixels = ctx.getImageData(8, 0, img.width - 16, canvas.height).data;
     const expected = document.querySelector('meta[name=theme-color]').content;
     const rgb = expected
       .slice(1)
@@ -147,6 +149,8 @@ test('every article and quick view preserve theme at both edges', async ({ page 
     'engineering-vi',
     'blog',
     'blog-vi',
+    'projects',
+    'project-daily-run-vi',
     'retry-receipt',
     'trace-a-repair-vi',
     'overnight-ticket',
@@ -154,6 +158,7 @@ test('every article and quick view preserve theme at both edges', async ({ page 
   ]);
   for (const name of pages) {
     await page.goto('/' + name);
+    await page.addStyleTag({ content: ':root{--safe-top:59px;--safe-bottom:34px}' });
     for (const theme of ['dark', 'color', 'light']) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.locator('header img')).toHaveAttribute(
