@@ -1,3 +1,4 @@
+import { mobileQuality } from './render-quality.js';
 import { workflow } from './workflow.js';
 import { createMobileScene } from './mobile-scene.js';
 import * as T from 'three';
@@ -503,16 +504,20 @@ async function studio() {
   canvas.onlostpointercapture = () => (drag = null);
   let width = 0,
     height = 0;
-  function resize() {
+  const quality = mobileQuality();
+  function resize(force = false) {
     const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h || (width === w && height === h)) return;
+    if (!w || !h || (!force && width === w && height === h)) return;
 
     // Reserve a stable backing store during Safari toolbar changes and text reflow.
-    const ratio = Math.min(
+    const nativeRatio = Math.min(
       devicePixelRatio,
       compact ? (software ? 1.5 : 2.25) : 1.65,
       Math.sqrt((compact ? 1100000 : 1600000) / (w * h)),
     );
+    const ratio = compact
+      ? Math.min(nativeRatio, Math.max(1, nativeRatio * quality.scale))
+      : nativeRatio;
     if (
       !width ||
       Math.abs(canvas.width - w * ratio) > 2 ||
@@ -535,7 +540,7 @@ async function studio() {
     resize();
     dirty = true;
   });
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(() => resize()).observe(canvas);
   resize();
   const modal = document.querySelector('#lab'),
     message = document.querySelector('#message');
@@ -546,6 +551,10 @@ async function studio() {
     if (document.hidden || modal.open || message.open || (!dirty && (window.still || ms < due - 1)))
       return;
 
+    if (compact) {
+      if (window.still || elapsed < 0.8 || dirty || drag != null) quality.reset();
+      else if (quality.sample(ms - last)) resize(true);
+    }
     const interval = 1000 / (!compact && (software || elapsed > 1) ? 30 : 60);
     due = dirty || ms - due > interval ? ms + interval : due + interval;
     const dt = window.still ? 0 : Math.min(0.08, (ms - last) / 1000);
