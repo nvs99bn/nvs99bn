@@ -11,12 +11,18 @@ API = "https://vsean-ask.nvs99bn.workers.dev"
 
 
 def get(url, method="GET"):
+    headers = {"User-Agent": "VSean-Site-Health/1.0 (+https://vsean.dev)"}
+    if method == "OPTIONS":
+        headers.update({"Origin": SITE, "Access-Control-Request-Method": "POST",
+                        "Access-Control-Request-Headers": "content-type"})
     for attempt in range(3):
         try:
-            with urlopen(Request(url, method=method, headers={"Origin": SITE}), timeout=15) as r:
+            with urlopen(Request(url, method=method, headers=headers), timeout=15) as r:
                 assert r.geturl() == url, url
                 if method == "OPTIONS":
                     assert r.status == 204 and r.headers.get("Access-Control-Allow-Origin") == SITE, url
+                    assert "POST" in r.headers.get("Access-Control-Allow-Methods", ""), url
+                    assert "content-type" in r.headers.get("Access-Control-Allow-Headers", "").lower(), url
                 else:
                     assert r.status == 200, url
                 return r.read()
