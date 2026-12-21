@@ -26,6 +26,18 @@
     !navigator.globalPrivacyControl &&
     navigator.doNotTrack !== '1'
   ) {
+    if (hosted) {
+      // Defer the Web Vitals beacon until the first render. Share the DNT/GPC guard.
+      const loadMetrics = () => {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.dataset.cfBeacon = JSON.stringify({ token: '52f33e31f45c4970a525fffea5e85cc5' });
+        document.head.append(beacon);
+      };
+      if (document.readyState === 'complete') loadMetrics();
+      else window.addEventListener('load', loadMetrics, { once: true });
+    }
     window.countVisit = (event, target) =>
       fetch((hosted ? apiRoot : '') + '/api/events', {
         method: 'POST',

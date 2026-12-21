@@ -82,3 +82,25 @@ test('direct email requires a reply address and retains the draft until acceptan
   });
   expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('privacy preferences suppress the Web Analytics beacon and event totals', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }),
+  );
+  const calls = [];
+  await page.route('**/*', async (route) => {
+    const u = route.request().url();
+    if (u === 'https://vsean.dev/')
+      return route.fulfill({
+        contentType: 'text/html',
+        body: '<script src="/portfolio.js"></script>',
+      });
+    if (u === 'https://vsean.dev/portfolio.js')
+      return route.fulfill({ path: 'portfolio.js', contentType: 'application/javascript' });
+    if (u.includes('cloudflareinsights') || u.endsWith('/api/events')) calls.push(u);
+    return route.abort();
+  });
+  await page.goto('https://vsean.dev/');
+  expect(await page.evaluate(() => typeof window.countVisit)).toBe('undefined');
+  expect(calls).toEqual([]);
+});

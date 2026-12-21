@@ -132,7 +132,7 @@
     button.textContent = vi ? 'EN' : 'VI';
     button.lang = vi ? 'en' : 'vi';
     button.title = vi ? 'Switch to English' : 'Chuyển sang tiếng Việt';
-    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-label', button.textContent + ' · ' + button.title);
     visit(document.body);
     const heading = document.querySelector('article h1');
     document.title = vi

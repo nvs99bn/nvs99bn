@@ -54,6 +54,11 @@ a billing cap. API failures fall back to local lookup.
 
 ### Usage totals
 
+Cloudflare Web Analytics is set to manual installation because the main hostname
+uses DNS-only GitHub Pages hosting. The production script loads after page load
+and skips both analytics services when the visitor signals DNT or GPC.
+Use Web Analytics for visits and Core Web Vitals, and D1 for portfolio interactions.
+
 The production Pages origin sends a predefined event type and public page slug
 to `/api/events`. The browser skips this for DNT or GPC. D1 stores daily counts
 in UTC. A CV download event measures a click. Contact targets distinguish dialog opens
