@@ -2,6 +2,40 @@
 
 test.use({ reducedMotion: 'reduce', hasTouch: true, isMobile: true, colorScheme: 'dark' });
 
+test('Mobile edge colors stay in sync during rapid theme changes with motion enabled', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/#manufacturing');
+  const mismatches = await page.evaluate(async () => {
+    const layers = ['html', 'body', '#frame', '.viewport-edge.top', '.viewport-edge.bottom'];
+    const failures = [];
+    for (let tap = 0; tap < 3; tap++) {
+      document.querySelector('#theme').click();
+      const target = document.querySelector('meta[name=theme-color]').content;
+      const expected =
+        'rgb(' +
+        target
+          .slice(1)
+          .match(/../g)
+          .map((hex) => parseInt(hex, 16))
+          .join(', ') +
+        ')';
+      for (let frame = 0; frame < 6; frame++) {
+        await new Promise(requestAnimationFrame);
+        for (const selector of layers) {
+          const actual = getComputedStyle(document.querySelector(selector)).backgroundColor;
+          if (actual !== expected) failures.push({ tap, frame, selector, actual, expected });
+        }
+      }
+    }
+    return failures;
+  });
+  expect(mismatches).toEqual([]);
+  await checkEdgePixels(page);
+});
+
 // Inspect the actual first and last rows of the rendered page, not only CSS values.
 async function checkEdgePixels(page) {
   const png = await page.screenshot({ scale: 'css' });
