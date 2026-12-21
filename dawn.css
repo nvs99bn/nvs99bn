@@ -2218,3 +2218,22 @@ html.snap body {
 html.snap:has(dialog[open]) {
   overflow: hidden;
 }
+
+#copy form .remote {
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  flex: none;
+  font-weight: 700;
+  align-self: center;
+  margin: 0 2px 0 5px;
+  border: 1px solid currentColor;
+  color: inherit;
+}
+#copy form .remote:hover {
+  background: var(--ink);
+  color: var(--tone);
+}
+#copy form .remote:disabled {
+  opacity: 0.5;
+}

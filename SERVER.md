@@ -33,3 +33,21 @@ to the browser origin and rate limit API requests at the reverse proxy.
 The private inbox in `preview.py` is separate.
 
 Run `python -B -m unittest discover -s tests` to verify both modes.
+
+## Optional Cloudflare deployment for Pages
+
+The separate `vsean-ask` Worker reads public project summaries only. It refreshes
+them from the published site every 15 minutes per active isolate. New slugs require
+a new build. It does not store questions or connect to the private inbox.
+The JD comparison runs in the browser, independently of this Worker.
+
+Verify Workers Free on the personal account before deploying. A paid account
+can incur usage charges. Check the bundle with
+`wrangler deploy --dry-run --config cloudflare/wrangler.toml` and run
+`node --test cloudflare/worker.test.js`. Deploy with
+`wrangler deploy --config cloudflare/wrangler.toml`. Only enable
+`<meta name="vsean-cloud" content="enabled" />` in the home page after testing
+the endpoint from the production origin. Remove the meta tag to disable remote AI.
+The Worker accepts POST requests from the Pages origin and applies rate limits
+per client and per location. These limits are approximate. They do not enforce
+a billing cap. API failures fall back to local lookup.

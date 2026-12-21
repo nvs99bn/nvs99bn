@@ -107,6 +107,24 @@
           </section>
         </div>
       </section>
+      <details id="match">
+        <summary>Compare a job description</summary>
+        <p>
+          Check selected skills against public project notes. Your text stays on this device. This
+          is a keyword check, not a hiring score.
+        </p>
+        <label for="jd">Job description</label>
+        <textarea
+          id="jd"
+          rows="5"
+          maxlength="12000"
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+        <button class="primary" id="compare">Find relevant projects</button>
+        <button id="clear-jd">Clear</button>
+        <div id="matches" aria-live="polite"></div>
+      </details>
       <section class="updates">
         <h2>Public GitHub activity</h2>
         <p>Only this portfolio repository is public. Company code stays private.</p>

@@ -153,7 +153,11 @@
     attributes: true,
     attributeFilter: ['href', 'hidden'],
   });
-  if (services.includes('assistant')) {
+  const cloud = document.querySelector('meta[name="vsean-cloud"]')?.content === 'enabled';
+  const assistant = cloud
+    ? 'https://vsean-ask.nvs99bn.workers.dev/api/assistant'
+    : '/api/assistant';
+  if (cloud || services.includes('assistant')) {
     const enhance = () => {
       const form = document.querySelector('#copy form');
       if (!form || form.querySelector('.remote')) return;
@@ -161,7 +165,9 @@
       button.type = 'button';
       button.className = 'remote';
       button.textContent = 'AI';
-      button.title = window.localize('Ask the server using public project notes');
+      button.title = window.localize(
+        cloud ? 'Send this question to Cloudflare AI' : 'Ask the server using public project notes',
+      );
       button.setAttribute('aria-label', button.title);
       form.append(button);
       button.onclick = async () => {
@@ -171,6 +177,17 @@
           input.focus();
           return;
         }
+        if (cloud && !button.dataset.accepted) {
+          if (
+            !confirm(
+              window.localize(
+                'Send this question to Cloudflare AI? Leave out private details. Use the search icon to keep questions on this device.',
+              ),
+            )
+          )
+            return;
+          button.dataset.accepted = 'yes';
+        }
         const id = ++token;
         const out = document.querySelector('#answer'),
           a = document.querySelector('#source');
@@ -178,24 +195,32 @@
         a.hidden = true;
         button.disabled = true;
         try {
-          const r = await fetch('/api/assistant', {
+          const r = await fetch(assistant, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, lang: lang() }),
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+            body: JSON.stringify({
+              question,
+              lang: lang(),
+              ...(cloud && last ? { context: last.slug } : {}),
+            }),
             signal: AbortSignal.timeout(18000),
           });
           if (!r.ok) throw Error();
           const result = await r.json();
+          const source = (await read()).find((row) => row.slug === result.sources?.[0]);
           if (token !== id) return;
-          out.textContent = result.answer || window.localize('No match in the project notes.');
-          if (result.sources.length) {
-            a.href = result.sources[0];
+          if (!source || !result.answer) throw Error();
+          out.textContent = result.answer;
+          if (source) {
+            a.href = source.slug;
             a.textContent = window.localize('Read engineering note');
             a.hidden = false;
           }
         } catch {
-          if (token === id)
-            out.textContent = window.localize('Service unavailable. Try local search.');
+          if (token === id) await ask(question);
         } finally {
           button.disabled = false;
         }

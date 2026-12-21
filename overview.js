@@ -125,6 +125,105 @@
   if (location.hash === '#' + selected.slug)
     requestAnimationFrame(() => $('#work').scrollIntoView());
   addEventListener('portfolio-language', render);
+  const field = $('#jd'),
+    results = $('#matches');
+  const skillsByNote = {
+    'eventbridge-billing': [
+      'AWS',
+      'Lambda',
+      'S3',
+      'SQS',
+      'DynamoDB',
+      'EventBridge',
+      'Step Functions',
+      'Cognito',
+      'IAM',
+      'API Gateway',
+      'CloudFormation',
+      'STS',
+    ],
+    'platform-sync': ['React', 'TypeScript', 'ERP', 'Webhook', 'Webhooks'],
+    'vietnamese-search': ['RAG', 'Chatbot', 'Elasticsearch', 'Embeddings'],
+    manufacturing: ['Manufacturing', 'BOM', 'Sản xuất'],
+    'hr-payroll': ['Payroll', 'HR', 'Chấm công', 'Nhân sự'],
+    'checkout-retries': ['Flutter', 'iOS', 'Android', 'POS'],
+    'mcp-permissions': ['MCP', 'Model Context Protocol'],
+    'internal-chat': ['Chat', 'MongoDB', 'Redis'],
+    'ticket-workflow': ['Code review', 'Leadership', 'AI agents'],
+  };
+  const normalize = (s) =>
+    ' ' +
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9+#]+/g, ' ')
+      .trim() +
+    ' ';
+  function compare() {
+    const text = normalize(field.value);
+    const found = (s) => text.includes(normalize(s));
+    const hits = work
+      .map((row) => ({
+        row,
+        matched: [
+          ...new Set([
+            ...(skillsByNote[row.slug] || []),
+            ...row.skills.filter((x) => !['Product', 'Data'].includes(x)),
+          ]),
+        ].filter(found),
+      }))
+      .filter((x) => x.matched.length)
+      .sort((a, b) => b.matched.length - a.matched.length);
+    const gaps = [
+      'Java',
+      'Kotlin',
+      'Spring Boot',
+      'C#',
+      '.NET',
+      'Azure',
+      'GCP',
+      'Kubernetes',
+      'Ruby',
+      'Rust',
+      'Swift',
+      'PHP',
+      'Angular',
+      'Vue',
+      'Terraform',
+    ].filter(found);
+    results.replaceChildren();
+    if (!hits.length)
+      results.append(
+        make('p', t('No matching project keywords found.', 'Chưa tìm thấy từ khóa dự án phù hợp.')),
+      );
+    for (const { row, matched } of hits) {
+      const a = make('a', row[vi() ? 'vi' : 'en'][0] + ' ↗');
+      a.href = row.slug;
+      const p = make('p', '');
+      p.append(a, make('span', ' · ' + matched.join(', ')));
+      results.append(p);
+    }
+    if (gaps.length)
+      results.append(
+        make(
+          'p',
+          t('Ask about skills missing from these notes — ', 'Kỹ năng cần xác nhận thêm — ') +
+            gaps.join(', '),
+        ),
+      );
+  }
+  $('#compare').onclick = compare;
+  field.oninput = () => results.replaceChildren();
+  $('#clear-jd').onclick = () => {
+    field.value = '';
+    results.replaceChildren();
+    field.focus();
+  };
+  addEventListener('portfolio-language', () => {
+    if (results.childElementCount) compare();
+  });
   $('#activity').onclick = async (e) => {
     const btn = e.currentTarget;
     btn.disabled = true;

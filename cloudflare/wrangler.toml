@@ -1,0 +1,21 @@
+﻿name = "vsean-ask"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false
+
+[[ratelimits]]
+name = "ASK_LIMIT"
+namespace_id = "78034"
+simple = { limit = 6, period = 60 }
+
+[[ratelimits]]
+name = "SITE_LIMIT"
+namespace_id = "78035"
+simple = { limit = 24, period = 60 }

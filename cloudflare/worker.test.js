@@ -1,0 +1,69 @@
+﻿import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.js';
+const origin = 'https://nvs99bn.github.io';
+const allow = { limit: async () => ({ success: true }) };
+const env = {
+  ASK_LIMIT: allow,
+  SITE_LIMIT: allow,
+  AI: { run: async () => ({ response: 'Verified reply' }) },
+};
+const request = (question, headers = {}, context) => {
+  const body = JSON.stringify({ question, lang: 'vi', context });
+  return new Request('https://example.org/api/assistant', {
+    method: 'POST',
+    body,
+    headers: {
+      origin,
+      'content-type': 'application/json',
+      'content-length': String(Buffer.byteLength(body)),
+      ...headers,
+    },
+  });
+};
+test('reject invalid requests before using AI', async () => {
+  for (const [req, code] of [
+    [request('AWS', { origin: 'https://example.org' }), 403],
+    [request('a'.repeat(161)), 400],
+    [request('AWS', { 'content-length': '9000' }), 413],
+    [request('AWS', { 'content-type': 'text/plain' }), 415],
+  ]) {
+    assert.equal((await worker.fetch(req, env)).status, code);
+  }
+  assert.equal(
+    (
+      await worker.fetch(request('AWS'), {
+        ...env,
+        ASK_LIMIT: { limit: async () => ({ success: false }) },
+      })
+    ).status,
+    429,
+  );
+});
+test('use public facts when offline and exclude unrelated questions', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => {
+    throw Error('offline');
+  });
+  for (const [q, expected, context] of [
+    ['Chấm công và tiền lương', 'hr-payroll'],
+    ['Cognito IAM', 'eventbridge-billing'],
+    ['How did it impact the team?', 'ticket-workflow'],
+    ['How did it impact the team?', 'internal-chat', 'internal-chat'],
+    ['What was the outcome?', 'manufacturing', 'manufacturing'],
+    ['politics', undefined],
+  ]) {
+    const r = await worker.fetch(request(q, {}, context), env);
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('access-control-allow-origin'), origin);
+    assert.equal((await r.json()).sources[0], expected);
+  }
+  const unavailable = {
+    ...env,
+    AI: {
+      run: async () => {
+        throw Error('quota');
+      },
+    },
+  };
+  assert.equal((await worker.fetch(request('AWS'), unavailable)).status, 503);
+});

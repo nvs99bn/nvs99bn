@@ -28,6 +28,7 @@ jobs:
       - run: python -m unittest discover -s examples
       - run: python -B -m unittest discover -s tests
       - run: npm ci
+      - run: node --test cloudflare/worker.test.js
       - name: Check source formatting
         run: npm run format:check
       - name: Build and verify both browser bundles

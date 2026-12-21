@@ -1062,6 +1062,15 @@ Object.assign(window.vietnamese, {
   'AI answer': 'Trả lời với AI',
   'Ask the server using public project notes': 'Gửi câu hỏi tới máy chủ để tra cứu dự án công khai',
   'Searching…': 'Đang tìm…',
+  'Send this question to Cloudflare AI': 'Gửi câu hỏi này tới Cloudflare AI',
+  'Send this question to Cloudflare AI? Leave out private details. Use the search icon to keep questions on this device.':
+    'Gửi câu hỏi đến Cloudflare AI? Hãy bỏ thông tin riêng tư. Chọn biểu tượng tìm kiếm để xử lý ngay trên thiết bị.',
+  'Compare a job description': 'Đối chiếu mô tả công việc',
+  'Check selected skills against public project notes. Your text stays on this device. This is a keyword check, not a hiring score.':
+    'Đối chiếu từ khóa kỹ năng với các dự án công khai. Nội dung chỉ được xử lý trên thiết bị. Kết quả không dùng để chấm điểm ứng viên.',
+  'Job description': 'Mô tả công việc',
+  'Find relevant projects': 'Tìm dự án phù hợp',
+  Clear: 'Xóa',
   'No match in the project notes.': 'Chưa tìm thấy trong ghi chú dự án.',
   'Service unavailable. Try local search.': 'Dịch vụ chưa sẵn sàng. Hãy thử tìm trên máy.',
 });

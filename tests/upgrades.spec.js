@@ -39,3 +39,45 @@ test('offline notes and quick view load after installation', async ({
   await page.locator('#read').click();
   await expect(page.locator('.decision p')).toHaveCount(3);
 });
+
+test('JD comparison stays local and links evidence in both languages', async ({ page }) => {
+  const sent = [];
+  page.on('request', (r) => {
+    if ((r.postData() || '').includes('private-job') || r.url().includes('private-job'))
+      sent.push(r.url());
+  });
+  await page.goto('/overview');
+  await page.locator('#match summary').click();
+  await page.locator('#jd').fill('private-job: AWS, Cognito, Step Functions, Flutter, Kubernetes');
+  await page.locator('#compare').click();
+  await expect(page.locator('#matches a').first()).toHaveAttribute('href', 'eventbridge-billing');
+  await expect(page.locator('#matches')).toContainText('Kubernetes');
+  await page.locator('#language').click();
+  await expect(page.locator('#matches')).toContainText('Kỹ năng cần xác nhận');
+  await page.locator('#clear-jd').click();
+  await expect(page.locator('#jd')).toHaveValue('');
+  expect(sent).toEqual([]);
+});
+test('Cloudflare answers require opt-in and fall back to local search on quota exhaustion', async ({
+  page,
+}) => {
+  await page.route('**/vsean-ask.nvs99bn.workers.dev/api/assistant', (r) =>
+    r.fulfill({ status: 429, headers: { 'Access-Control-Allow-Origin': '*' } }),
+  );
+  await page.route('http://127.0.0.1:8765/', async (r) => {
+    const response = await r.fetch();
+    await r.fulfill({
+      response,
+      body: (await response.text()).replace(
+        '</head>',
+        '<meta name="vsean-cloud" content="enabled"></head>',
+      ),
+    });
+  });
+  await page.goto('/#ask');
+  await page.locator('#copy input').fill('Cognito');
+  page.once('dialog', (d) => d.accept());
+  await page.locator('.remote').click();
+  await expect(page.locator('#answer')).toContainText('IAM');
+  await expect(page.locator('#source')).toHaveAttribute('href', 'eventbridge-billing');
+});
