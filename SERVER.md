@@ -72,3 +72,17 @@ CREATE TABLE IF NOT EXISTS totals (
   PRIMARY KEY(day, action, target)
 ) WITHOUT ROWID;
 ```
+
+### Email on GitHub Pages
+
+Visitors can choose Gmail, a mail app or direct delivery. The direct action checks
+the honeypot and rate limits at the Worker's `/api/contact`. Only the honeypot
+field goes to this endpoint. A successful check is not a delivery receipt.
+The browser then submits the visitor's reply address and message to FormSubmit
+for the fixed public recipient. The owner must activate the site once via the
+email from FormSubmit. FormSubmit retains submissions for 30 days.
+
+An explicit success response means the service accepted the message. It cannot
+confirm inbox placement. A rejection, network failure or rate limit keeps the
+draft available. No automatic retries are made. The private preview and the
+optional Python SMTP service use their own delivery paths.

@@ -108,3 +108,27 @@ test('metrics store only predefined actions and pages', async () => {
   await post('home', { 'Sec-GPC': '1' });
   assert.deepEqual(saved, [['view', 'hr-payroll']]);
 });
+
+test('contact gate rejects foreign origins, honeypots and unexpected fields', async () => {
+  const body = { website: '' };
+  const post = (data = body, site = origin, limit = allow) => {
+    const json = JSON.stringify(data);
+    return worker.fetch(
+      new Request('https://example.org/api/contact', {
+        method: 'POST',
+        headers: {
+          origin: site,
+          'content-type': 'application/json',
+          'content-length': String(Buffer.byteLength(json)),
+        },
+        body: json,
+      }),
+      { MAIL_LIMIT: limit, MAIL_TOTAL: allow },
+    );
+  };
+  assert.equal((await post(body, 'https://example.org')).status, 403);
+  for (const data of [null, {}, { website: 'spam' }, { ...body, question: 'private' }])
+    assert.equal((await post(data)).status, 400);
+  assert.equal((await post(body, origin, { limit: async () => ({ success: false }) })).status, 429);
+  assert.deepEqual(await (await post()).json(), { allowed: true });
+});

@@ -62,7 +62,7 @@ async function notes() {
   snapshot = bundled;
   try {
     const r = await fetch(origin + '/nvs99bn/work.json', {
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(2400),
     });
     if (r.ok) {
@@ -81,6 +81,21 @@ async function notes() {
   expires = Date.now() + 900000;
   return snapshot;
 }
+async function contact(data, request, env, respond) {
+  // The visitor's address and message go directly to FormSubmit in the browser.
+  if (data?.website !== '' || Object.keys(data).length !== 1) return respond(400);
+  try {
+    const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (
+      !(await env.MAIL_LIMIT.limit({ key })).success ||
+      !(await env.MAIL_TOTAL.limit({ key: 'mail' })).success
+    )
+      return respond(429);
+    return respond(200, { allowed: true });
+  } catch {
+    return respond(503);
+  }
+}
 export default {
   async fetch(request, env) {
     const headers = {
@@ -92,15 +107,16 @@ export default {
     };
     const reply = (status, body = {}) => Response.json(body, { status, headers });
     const path = new URL(request.url).pathname;
-    if (!['/api/assistant', '/api/events'].includes(path)) return reply(404);
+    if (!['/api/assistant', '/api/events', '/api/contact'].includes(path)) return reply(404);
     if (request.headers.get('Origin') !== origin) return reply(403);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return reply(405);
     if (request.headers.get('content-type')?.split(';')[0] !== 'application/json')
       return reply(415);
     const size = Number(request.headers.get('content-length'));
-    if (!size || size > 2048) return reply(413);
+    if (!size || size > (path === '/api/contact' ? 8192 : 2048)) return reply(413);
     const data = await request.json().catch(() => null);
+    if (path === '/api/contact') return contact(data, request, env, reply);
     if (path === '/api/events') {
       if (!['view', 'case', 'share', 'download'].includes(data?.event) || !pages.has(data.target))
         return reply(400);

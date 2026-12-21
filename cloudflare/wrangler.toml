@@ -29,3 +29,13 @@ database_id = "9ee72d5c-4a18-41b5-90b7-2a9066de446f"
 name = "EVENT_LIMIT"
 namespace_id = "78036"
 simple = { limit = 45, period = 60 }
+
+[[ratelimits]]
+name = "MAIL_LIMIT"
+namespace_id = "78037"
+simple = { limit = 2, period = 60 }
+
+[[ratelimits]]
+name = "MAIL_TOTAL"
+namespace_id = "78038"
+simple = { limit = 6, period = 60 }

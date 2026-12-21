@@ -2237,3 +2237,50 @@ html.snap:has(dialog[open]) {
 #copy form .remote:disabled {
   opacity: 0.5;
 }
+
+#message.direct .message-tools {
+  justify-content: center;
+  margin: 0;
+  padding-top: 6px;
+  border: 0;
+}
+#message.direct form {
+  gap: 12px;
+}
+#message.direct textarea {
+  height: clamp(96px, 17dvh, 156px);
+}
+#message.direct .recipient {
+  margin-bottom: 14px;
+}
+#message.direct .actions {
+  display: flex;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  padding-top: 14px;
+}
+#message.direct [type='submit'] {
+  width: 100%;
+  min-height: 46px;
+}
+#message.direct [type='submit']:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#message.direct [role='status'] {
+  font-weight: 600;
+}
+#message.direct [role='status']:not(:empty) {
+  padding: 8px 12px;
+  border-left: 3px solid var(--light);
+}
+@media (max-height: 680px) {
+  #message.direct form {
+    gap: 8px;
+  }
+  #message.direct .recipient {
+    margin-bottom: 8px;
+  }
+  #message.direct textarea {
+    height: 92px;
+  }
+}

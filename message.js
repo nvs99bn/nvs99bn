@@ -3,10 +3,14 @@
   const form = dialog.querySelector('form'),
     status = dialog.querySelector('[role=status]');
   const local = document.querySelector('meta[name="local-inbox"]')?.content;
-  const direct = document
-    .querySelector('meta[name="portfolio-services"]')
-    ?.content.split(' ')
-    .includes('contact');
+  const hosted =
+    location.origin === 'https://nvs99bn.github.io' && location.pathname.startsWith('/nvs99bn/');
+  const direct =
+    hosted ||
+    document
+      .querySelector('meta[name="portfolio-services"]')
+      ?.content.split(' ')
+      .includes('contact');
   const question = form.elements.question,
     reply = form.elements.reply;
   const send = form.querySelector('[type=submit]');
@@ -43,9 +47,19 @@
   dialog.querySelector('[data-gmail]').onclick = () => draft(true);
   dialog.querySelector('[data-mailto]').onclick = () => draft(false);
   if (direct) {
+    dialog.classList.add('direct');
     reply.parentElement.firstChild.textContent = 'Reply email';
     reply.required = true;
     send.textContent = 'Send directly';
+    send.className = 'pill solid';
+    const hint = form.querySelector('.draft-hint');
+    hint.textContent = hosted
+      ? 'FormSubmit delivers your email and keeps a copy for 30 days. For private details, use your email app.'
+      : 'Send directly or review a draft in your email app.';
+    const actions = form.querySelector('.actions');
+    form.insertBefore(send, actions);
+    form.insertBefore(status, actions);
+    form.querySelector('[data-gmail]').classList.remove('solid');
   } else if (!local) {
     reply.parentElement.hidden = true;
     send.textContent = 'Copy message';
@@ -56,12 +70,17 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-message]')) return;
     const typed = document.querySelector('#copy input')?.value.trim();
-    if (typed && typed !== question.dataset.prefill) {
+    if (
+      !send.disabled &&
+      typed &&
+      typed !== question.dataset.prefill &&
+      (!question.value || question.value === question.dataset.prefill)
+    ) {
       question.value = typed;
       question.setCustomValidity('');
       question.dataset.prefill = typed;
     }
-    status.textContent = '';
+    if (!send.disabled) status.textContent = '';
     dialog.showModal();
     if (matchMedia('(pointer: fine)').matches) question.focus();
   });
@@ -73,6 +92,7 @@
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
+    if (send.disabled) return;
     const text = question.value.trim();
     if (!text) {
       status.textContent = 'Please enter a message.';
@@ -81,21 +101,71 @@
     }
     send.disabled = true;
     if (local || direct) {
+      reply.readOnly = question.readOnly = true;
+      if (direct) status.textContent = window.localize('Sending…');
       try {
-        const res = await fetch(direct ? '/api/contact' : local, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: text, reply: reply.value.trim() }),
-        });
-        if (res.status !== 201) throw Error();
+        const res = await fetch(
+          hosted
+            ? 'https://vsean-ask.nvs99bn.workers.dev/api/contact'
+            : direct
+              ? '/api/contact'
+              : local,
+          {
+            method: 'POST',
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+            signal: AbortSignal.timeout(18000),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(
+              hosted
+                ? { website: form.elements.website.value }
+                : { question: text, reply: reply.value.trim() },
+            ),
+          },
+        );
+        if (res.status === 429 && direct) {
+          status.textContent = window.localize(
+            'Please wait a minute or use your email app. Your draft is saved here.',
+          );
+          return;
+        }
+        if (hosted) {
+          if (!res.ok || (await res.json()).allowed !== true) throw Error();
+          const delivery = await fetch('https://formsubmit.co/ajax/nvs99bn@gmail.com', {
+            method: 'POST',
+            credentials: 'omit',
+            redirect: 'error',
+            referrerPolicy: 'origin',
+            signal: AbortSignal.timeout(18000),
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              email: reply.value.trim(),
+              message: text,
+              _subject: 'VSean portfolio inquiry',
+              _url: 'https://nvs99bn.github.io/nvs99bn/',
+              _captcha: 'false',
+            }),
+          });
+          if (!delivery.ok) throw Error();
+          const result = await delivery.json();
+          if (result.success !== true && result.success !== 'true') {
+            status.textContent = window.localize(
+              'Direct email is unavailable. Please use Gmail or your email app below.',
+            );
+            return;
+          }
+        } else if (res.status !== 201) throw Error();
         status.textContent = direct
-          ? 'Message sent.'
+          ? window.localize('Message sent.')
           : 'Saved to the private inbox on this computer.';
         form.reset();
       } catch {
         status.textContent = direct
-          ? 'Delivery failed. Your draft is still here.'
+          ? window.localize('Could not confirm sending. Your draft is still here.')
           : 'Not saved. Keep your message and try again.';
+      } finally {
+        reply.readOnly = question.readOnly = send.disabled = false;
       }
     } else {
       try {

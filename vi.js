@@ -1051,6 +1051,17 @@ Object.assign(window.vietnamese, {
   'Send directly': 'Gửi trực tiếp',
   'Reply email': 'Email nhận phản hồi',
   'Message sent.': 'Đã gửi thư.',
+  'Sending…': 'Đang gửi…',
+  'Direct email is unavailable. Please use Gmail or your email app below.':
+    'Chưa thể gửi trực tiếp. Vui lòng dùng Gmail hoặc ứng dụng email bên dưới.',
+  'Could not confirm sending. Your draft is still here.':
+    'Chưa xác nhận được việc gửi thư. Nội dung vẫn được giữ lại.',
+  'Please wait a minute or use your email app. Your draft is saved here.':
+    'Vui lòng đợi một phút hoặc dùng ứng dụng email. Nội dung vẫn được giữ lại.',
+  'FormSubmit delivers your email and keeps a copy for 30 days. For private details, use your email app.':
+    'FormSubmit chuyển thư và lưu bản sao trong 30 ngày. Với thông tin riêng tư, hãy dùng ứng dụng email.',
+  'Send directly or review a draft in your email app.':
+    'Gửi trực tiếp hoặc xem lại bản nháp trong ứng dụng email.',
   'Delivery failed. Your draft is still here.': 'Chưa gửi được. Nội dung thư vẫn được giữ lại.',
   'Show a related decision': 'Xem cách xử lý',
   'Compare evidence': 'Đối chiếu dự án',
