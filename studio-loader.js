@@ -34,15 +34,7 @@
     start();
     return;
   }
-  // Prepare the first interactive frame while the visitor reads the introduction.
-  if (matchMedia('(pointer: coarse)').matches && !window.still && !navigator.connection?.saveData) {
-    const warm = () => {
-      if (document.hidden || pending) return;
-      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
-      else start();
-    };
-    setTimeout(warm, 1800);
-  }
+  // The offline cache already fetches the bundle. Keep the GPU idle until interaction.
   window.addEventListener('stage', start, { once: true });
   canvas.addEventListener('pointermove', start, { once: true });
   canvas.addEventListener('pointerdown', start, { once: true });

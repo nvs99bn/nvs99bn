@@ -41,3 +41,12 @@ test('Reduced motion keeps the studio poster until interaction', async ({ page }
   await expect(page.locator('#logo img')).toHaveAttribute('src', /wordmark.svg$/);
   await expect(page.locator('#visual')).not.toHaveClass(/ready/);
 });
+
+test('A touch device can read the intro without starting WebGL', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#visual.poster-loaded .studio-poster')).toBeVisible();
+  await page.waitForTimeout(3200);
+  await expect(page.locator('script[src="sculpture.js"]')).toHaveCount(0);
+  await page.locator('#visual canvas').dispatchEvent('pointermove');
+  await expect(page.locator('script[src="sculpture.js"]')).toHaveCount(1);
+});
