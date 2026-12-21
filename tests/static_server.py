@@ -1,9 +1,23 @@
 """Serve the static export to Playwright with room for Chrome's parallel requests."""
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from release import LIBRARY
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
 class PagesHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        key = self.path.split('?')[0].lstrip('/').removesuffix('.html')+'.html'
+        if key not in LIBRARY:
+            return super().do_GET()
+        body = LIBRARY[key]
+        self.send_response(200)
+        self.send_header('Content-Type','text/html; charset=utf-8')
+        self.send_header('Content-Length',str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def translate_path(self, path):
         name = super().translate_path(path)
         if not Path(name).suffix and Path(name + '.html').is_file():

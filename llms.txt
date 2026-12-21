@@ -35,3 +35,9 @@ Hanoi University of Science and Technology (HUST) · Engineer’s Degree in Info
 - [CV](https://vsean.dev/VSean-CV.pdf)
 - [GitHub](https://github.com/nvs99bn)
 - [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/)
+
+## Independent writing and diagrams
+
+[Engineering blog](https://vsean.dev/blog) and [Blog kỹ thuật](https://vsean.dev/blog-vi) contain worked examples by Văn Sơn. [Architecture Explorer](https://vsean.dev/engineering) uses fictional records to explain failure handling. These are illustrative examples, not published OneXAPIs architecture or performance measurements.
+
+## Library URLs

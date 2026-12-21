@@ -152,6 +152,14 @@
     } catch {}
   }
   button.onclick = () => choose(selected === 'en' ? 'vi' : 'en');
+  function libraryLinks() {
+    document.querySelectorAll('[data-library]').forEach((a) => {
+      const name = a.getAttribute('href').split('#')[0].replace(/-vi$/, '');
+      a.setAttribute('href', name + (selected === 'vi' ? '-vi' : '') + a.hash);
+    });
+  }
+  window.addEventListener('portfolio-language', libraryLinks);
+  window.addEventListener('stage', libraryLinks);
   let saved;
   try {
     saved = localStorage.getItem(key);

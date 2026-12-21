@@ -1,0 +1,331 @@
+body.library {
+  padding-bottom: max(24px, var(--safe-bottom));
+  overflow-wrap: anywhere;
+}
+.library #language {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  min-width: 40px;
+  height: 42px;
+  text-decoration: none;
+  border-radius: 50%;
+}
+.library header {
+  flex-wrap: nowrap;
+}
+.library nav,
+.library footer,
+.reading,
+.controls,
+.topics,
+#modes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.library nav {
+  padding: 13px 0;
+  gap: 24px;
+  font-size: 14px;
+}
+.library nav a {
+  text-decoration: none;
+}
+.library nav [aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.library main {
+  padding: clamp(25px, 4vw, 54px) 0 32px;
+}
+.library h1 {
+  font-size: clamp(38px, 5.6vw, 78px);
+  text-wrap: balance;
+  margin: 8px 0 14px;
+}
+.lead {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.52;
+  color: var(--soft);
+  max-width: 64ch;
+  margin: 0 0 24px;
+}
+.library footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  font-size: 14px;
+}
+.library article {
+  max-width: 760px;
+  margin: auto;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.78;
+}
+.library article h1 {
+  font-size: clamp(38px, 4.8vw, 64px);
+}
+.library article h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-top: 1.35em;
+}
+.library article .lead {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+.entry {
+  display: block;
+  text-decoration: none;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+}
+.entry h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin: 16px 0;
+}
+.entry p,
+.fine {
+  color: var(--soft);
+  font-weight: 400;
+}
+.entry p {
+  margin: 0;
+}
+.entry:hover {
+  border-color: var(--accent);
+}
+.topics a {
+  padding: 9px 15px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  font-size: 14px;
+}
+.topics a[aria-current],
+#modes [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#diagram {
+  background: var(--card);
+  border-radius: 26px;
+  margin: 22px 0;
+  padding: clamp(16px, 3vw, 38px);
+}
+.question,
+.inspector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.question h2 {
+  max-width: 38ch;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.34;
+  font-weight: 670;
+  margin: 0;
+}
+#modes {
+  flex-shrink: 0;
+  gap: 5px;
+}
+.library button {
+  min-height: 42px;
+}
+#fault[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+}
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 24px 0;
+  margin: 18px 0;
+  border-block: 1px solid var(--border);
+  background-image: radial-gradient(var(--border) 0.9px, transparent 1px);
+  background-size: 18px 18px;
+}
+.nodes button {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  justify-items: center;
+  position: relative;
+  gap: 12px;
+  padding: 4px;
+  border: none;
+  border-radius: 10px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(54px, 6.6vw, 82px);
+  aspect-ratio: 1.18;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 23%;
+  box-shadow: 0 5px 0 var(--border);
+  margin: 6px 0 10px;
+  transition: transform 0.25s;
+}
+.tile svg {
+  width: 48%;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  fill: none;
+}
+.nodes button[aria-pressed='true'] .tile {
+  background: var(--accent);
+  color: var(--paper);
+  transform: translateY(-5px);
+  box-shadow: 0 5px var(--ink);
+}
+.nodes .passed .tile {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nodes button:not(:last-child)::before,
+.nodes button:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(10px + clamp(54px, 6.6vw, 82px) / 2.36);
+  left: 72%;
+  width: 56%;
+  height: 2px;
+  background: var(--border);
+}
+.nodes button.passed::before {
+  background: var(--accent);
+}
+.nodes button[aria-pressed='true']::after {
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: travel 2s ease-in-out infinite;
+}
+@keyframes travel {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100% + 10vw));
+  }
+}
+.failed .tile {
+  border-style: dashed;
+}
+.inspector > div:first-child {
+  max-width: 66ch;
+  min-height: 128px;
+}
+.inspector p {
+  margin: 6px 0 0;
+}
+.controls {
+  flex-shrink: 0;
+}
+.controls :disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.reading {
+  gap: 20px;
+  margin: 20px 0;
+}
+.fine {
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .question,
+  .inspector {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .inspector > div:first-child {
+    min-height: 0;
+  }
+  .controls {
+    align-self: flex-end;
+  }
+  .question h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 600px) {
+  .library nav {
+    gap: 14px;
+  }
+  .library header a {
+    font-size: 13px;
+  }
+  .topics {
+    gap: 6px;
+  }
+  .topics a,
+  #modes button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .nodes {
+    margin: 15px -6px;
+    padding: 12px 0;
+  }
+  .nodes button {
+    font-size: 12px;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .tile {
+    width: min(12vw, 54px);
+    margin-bottom: 6px;
+  }
+  .nodes button:not(:last-child)::before,
+  .nodes button:not(:last-child)::after {
+    top: calc(10px + min(12vw, 54px) / 2.36);
+    left: 84%;
+    width: 32%;
+  }
+  .nodes button[aria-pressed='true']::after {
+    animation: none;
+    width: 6px;
+    height: 6px;
+    left: 96%;
+  }
+  .reading {
+    font-size: 14px;
+    gap: 14px;
+  }
+  .library article {
+    line-height: 1.65;
+  }
+  .library header .primary {
+    padding-inline: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nodes button[aria-pressed='true']::after {
+    animation: none;
+  }
+}

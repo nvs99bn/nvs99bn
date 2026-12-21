@@ -4,14 +4,15 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 const canvas = document.querySelector('#visual canvas'),
   host = canvas.parentElement;
-const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
+const compact = matchMedia('(pointer: coarse), (max-width: 820px)').matches;
+const gl = canvas.getContext('webgl2', { antialias: !compact, alpha: true });
 if (gl) requestAnimationFrame(studio);
 else {
   canvas.hidden = true;
   document.querySelector('#pause').hidden = true;
 }
 async function studio() {
-  const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
+  const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: !compact });
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
   const software =
     ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
@@ -77,7 +78,7 @@ async function studio() {
     return part(p, geos.get(id), c, x, y, z);
   }
   function disc(p, c, x, y, z, r, h, r2 = r) {
-    return part(p, new T.CylinderGeometry(r, r2, h, 48), c, x, y, z);
+    return part(p, new T.CylinderGeometry(r, r2, h, compact ? 28 : 48), c, x, y, z);
   }
   function group(p, x, y, z) {
     const g = new T.Group();
@@ -132,7 +133,7 @@ async function studio() {
   box(lid, ink, 0, 1.95, 0.05, 6.1, 3.83, 0.095);
   function display(parent, w, h, y, z) {
     const sheet = document.createElement('canvas');
-    sheet.width = w < 2 ? 384 : 1024;
+    sheet.width = w < 2 ? 384 : compact ? 768 : 1024;
     sheet.height = Math.round((sheet.width * h) / w);
     const texture = new T.CanvasTexture(sheet);
     texture.colorSpace = T.SRGBColorSpace;
@@ -496,13 +497,19 @@ async function studio() {
     }
   };
   canvas.onlostpointercapture = () => (drag = null);
+  let resolution = 1,
+    slowFrames = 0,
+    sampleCount = 0,
+    frameCost = 0;
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
-    renderer.setPixelRatio(
-      Math.min(devicePixelRatio, 1.65, (software ? 750 : 1280) / Math.max(w, h)),
+    const ratio = Math.min(
+      devicePixelRatio,
+      compact ? (software ? 1.1 : 1.5) : 1.65,
+      (software ? 750 : 1280) / Math.max(w, h),
     );
-    renderer.setSize(w, h, false);
+    renderer.setDrawingBufferSize(w, h, ratio * resolution);
     const half = Math.max(w < 480 ? 3.85 : 3.16, (4.91 * h) / w);
     camera.top = half;
     camera.bottom = -half;
@@ -515,15 +522,26 @@ async function studio() {
   resize();
   const modal = document.querySelector('#lab'),
     message = document.querySelector('#message');
+  // Use animation time, not frame count. Let dragging and scene changes bypass idle pacing.
+  let due = 0;
   function render(ms) {
     requestAnimationFrame(render);
-    if (
-      document.hidden ||
-      modal.open ||
-      message.open ||
-      (!dirty && (window.still || ms - last < (software ? 85 : 38)))
-    )
+    if (document.hidden || modal.open || message.open || (!dirty && (window.still || ms < due - 1)))
       return;
+    const gap = ms - last;
+    const interval = 1000 / (software || (!compact && elapsed > 1) || resolution < 1 ? 30 : 60);
+    due = dirty || ms - due > interval ? ms + interval : due + interval;
+    if (compact && !software && !dirty && !window.still && gap < 120 && elapsed > 0.7) {
+      frameCost += gap;
+      if (++sampleCount === 36) {
+        slowFrames = frameCost / sampleCount > 24 ? slowFrames + 1 : 0;
+        if (slowFrames >= 2 && resolution === 1) {
+          resolution = 0.8;
+          resize();
+        }
+        frameCost = sampleCount = 0;
+      }
+    }
     const dt = window.still ? 0 : Math.min(0.08, (ms - last) / 1000);
     last = ms;
     time += dt;

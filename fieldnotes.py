@@ -1,0 +1,72 @@
+"""Public, illustrative examples. Each pair is English | Vietnamese."""
+
+# id, engineering note, title, scenario, fault, steps (icon, name, success, fault)
+FLOWS = [
+    ('checkout','checkout-retries','Mobile checkout|Thanh toán di động',
+     'A cashier submits payment for order 42. What happens if they tap again?|Thu ngân thanh toán đơn 42. Điều gì xảy ra nếu họ nhấn lần nữa?',
+     'Lost response|Mất phản hồi', [
+        ('phone','Flutter app|Ứng dụng Flutter','Save attempt A42 on the phone before sending the order.|Lưu lần thanh toán A42 trên điện thoại trước khi gửi đơn.',
+         'The request went out, but the app never received a receipt. Keep A42 after restart.|Yêu cầu đã gửi nhưng ứng dụng chưa nhận biên lai. Giữ A42 khi mở lại ứng dụng.'),
+        ('gate','Python API','Reserve A42 for this order and amount before processing.|Gắn A42 với đơn hàng và số tiền trước khi xử lý.',
+         'A retry presents A42 again. Look up the first attempt instead of charging again.|Khi nhận lại A42, tra cứu lần thanh toán đầu tiên để tránh thu tiền hai lần.'),
+        ('store','Payment record|Bản ghi thanh toán','Store receipt R17 against A42 once payment is confirmed.|Sau khi xác nhận thanh toán, lưu biên lai R17 cho A42.',
+         'R17 already exists. If the outcome were unknown, the order would stay pending for reconciliation.|R17 đã tồn tại. Nếu chưa rõ kết quả, giữ đơn ở trạng thái chờ đối soát.'),
+        ('receipt','Receipt|Biên lai','Show R17 and close the pending attempt.|Hiển thị R17 và kết thúc lần thanh toán đang chờ.',
+         'Return the original R17. The ledger still contains one payment.|Trả lại đúng R17. Sổ giao dịch vẫn chỉ có một khoản thu.')]),
+    ('aws','eventbridge-billing','AWS events|Sự kiện AWS',
+     'An inventory change needs a background update. Follow event E7 through the queue.|Tồn kho thay đổi và cần cập nhật nền. Theo dõi sự kiện E7 qua hàng đợi.',
+     'Worker timeout|Tác vụ quá hạn', [
+        ('store','DynamoDB','A stock change produces a stream record with a stable event ID.|Thay đổi tồn kho sinh bản ghi luồng với mã sự kiện cố định.',
+         'The original change is committed. Keep the same ID on every delivery.|Thay đổi gốc đã lưu. Mọi lần chuyển tiếp đều giữ cùng mã.'),
+        ('layers','SQS','Queue E7 so a slow downstream service does not hold up the write.|Đưa E7 vào hàng đợi để dịch vụ đích chậm không kéo dài thời gian ghi.',
+         'A worker does not acknowledge E7 in time. The message becomes visible again.|Tác vụ không xác nhận E7 đúng hạn. Thông điệp xuất hiện lại trong hàng đợi.'),
+        ('gate','Lambda','Apply the change and record that E7 was processed in one transaction.|Áp dụng thay đổi và đánh dấu E7 đã xử lý trong cùng một giao dịch.',
+         'Check E7 before applying the change. A previous run may have committed before timing out.|Kiểm tra E7 trước khi cập nhật. Lần chạy trước có thể đã ghi xong rồi mới quá hạn.'),
+        ('receipt','Result|Kết quả','Acknowledge E7 after the write succeeds.|Xác nhận E7 sau khi ghi thành công.',
+         'Skip a completed event. Isolate repeated failures for inspection instead of blocking other items.|Bỏ qua sự kiện đã hoàn tất. Tách lỗi lặp lại để kiểm tra mà không chặn các mục khác.')]),
+    ('sync','platform-sync','Platform sync|Đồng bộ nền tảng',
+     'A channel sends a new version of a product with two variants.|Một kênh gửi phiên bản mới của sản phẩm có hai biến thể.',
+     'Missing mapping|Thiếu ánh xạ', [
+        ('layers','Channel|Kênh bán','Read the fields this platform supports and keep its variant IDs.|Đọc các trường nền tảng hỗ trợ và giữ mã biến thể gốc.',
+         'One variant arrives with an unfamiliar unit code. Keep the raw value for diagnosis.|Một biến thể có mã đơn vị lạ. Giữ giá trị gốc để tra cứu.'),
+        ('gate','Mapping|Ánh xạ','Resolve both IDs to ERP items and validate their units.|Đối chiếu hai mã với hàng hóa ERP và kiểm tra đơn vị tính.',
+         'No rule maps BX to an ERP unit. Stop this product before writing either variant.|Chưa có quy tắc đổi BX sang đơn vị ERP. Dừng sản phẩm này trước khi ghi hai biến thể.'),
+        ('store','ERP','Save the two variants together under the same product revision.|Lưu cả hai biến thể theo cùng phiên bản sản phẩm.',
+         'Keep the previous revision intact. Other products can continue syncing.|Giữ nguyên phiên bản trước. Các sản phẩm khác vẫn tiếp tục đồng bộ.'),
+        ('receipt','Sync log|Nhật ký','Record the channel ID and revision so the update can be traced.|Ghi mã kênh và phiên bản để truy vết thay đổi.',
+         'Show the failed field and mapping version. Correct the rule and replay just this product.|Hiện trường lỗi và phiên bản ánh xạ. Sửa quy tắc rồi chạy lại riêng sản phẩm này.')]),
+    ('factory','manufacturing','Manufacturing|Sản xuất',
+     'A unit returns for repair. Which component was actually installed?|Một máy được trả về để sửa. Linh kiện nào đã được lắp thực tế?',
+     'Missing serial|Thiếu số sê-ri', [
+        ('receipt','Return|Tiếp nhận','Scan finished unit U18 on the repair ticket.|Quét mã thành phẩm U18 trên phiếu sửa chữa.',
+         'U18 is readable, but the component label is damaged.|Đọc được U18 nhưng nhãn linh kiện đã hỏng.'),
+        ('store','Build history|Lịch sử lắp ráp','Find the production entry linked to U18.|Tìm phiếu sản xuất gắn với U18.',
+         'The production entry exists, but one component row lacks its serial number.|Có phiếu sản xuất nhưng một dòng linh kiện thiếu số sê-ri.'),
+        ('layers','Components|Linh kiện','Read the recorded component C09 and its lot. The bill of materials only describes the plan.|Đọc linh kiện C09 và lô đã ghi nhận. Định mức chỉ mô tả kế hoạch.',
+         'Do not infer a serial from the planned part. Mark the link as unverified.|Không suy ra số sê-ri từ linh kiện dự kiến. Đánh dấu liên kết chưa xác minh.'),
+        ('gate','Repair|Sửa chữa','Attach the verified component history to the repair record.|Gắn lịch sử linh kiện đã xác minh vào hồ sơ sửa chữa.',
+         'Request a physical check. Record the evidence before confirming the replacement.|Yêu cầu kiểm tra thực tế. Ghi nhận bằng chứng trước khi xác nhận thay thế.')]),
+    ('ticket','ticket-workflow','AI tickets|Ticket với AI',
+     'An HR team requests a change to overnight shift rules.|Đội nhân sự yêu cầu thay đổi cách tính ca qua đêm.',
+     'Missing example|Thiếu ví dụ', [
+        ('receipt','Request|Yêu cầu','Describe the shift, the payroll period and the expected result.|Mô tả ca làm, kỳ lương và kết quả mong đợi.',
+         'The ticket does not say which month gets the hours after midnight.|Ticket chưa nêu giờ sau nửa đêm thuộc tháng nào.'),
+        ('gate','Specification|Đặc tả','A person approves examples for the last day of the month before coding.|Người phụ trách duyệt ví dụ cho ngày cuối tháng trước khi viết mã.',
+         'Ask for a worked example across two months. Leave the request awaiting clarification.|Yêu cầu ví dụ cụ thể qua hai tháng. Giữ ticket ở trạng thái chờ làm rõ.'),
+        ('layers','AI assistant|Trợ lý AI','Use the approved examples to propose a change and regression tests.|Dùng các ví dụ đã duyệt để đề xuất thay đổi và kiểm thử hồi quy.',
+         'Pause implementation. A guessed payroll policy would turn an assumption into a test.|Tạm dừng triển khai. Tự đoán quy tắc lương sẽ biến giả định thành tiêu chí kiểm thử.'),
+        ('store','Review|Duyệt mã','Tie test results to the reviewed revision and ask a person to accept the change.|Gắn kết quả kiểm thử với phiên bản được duyệt và để người phụ trách nghiệm thu.',
+         'There is no change to merge. Resume from the approved specification once clarified.|Chưa có thay đổi để hợp nhất. Tiếp tục từ đặc tả đã duyệt sau khi làm rõ.')]),
+    ('mcp','mcp-permissions','MCP permissions|Phân quyền MCP',
+     'An assistant requests the status of a production order.|Trợ lý yêu cầu xem trạng thái một lệnh sản xuất.',
+     'Access denied|Từ chối truy cập', [
+        ('phone','Assistant|Trợ lý','Choose a read-only lookup and provide order P15.|Chọn thao tác chỉ đọc và truyền mã lệnh P15.',
+         'The assistant asks for order P15 on behalf of a different user.|Trợ lý hỏi về P15 thay mặt một người dùng khác.'),
+        ('gate','MCP server|Máy chủ MCP','Validate the request against the current user and workspace.|Kiểm tra yêu cầu theo người dùng và không gian làm việc hiện tại.',
+         'The user has no access to this workspace. Stop before querying the order.|Người dùng không có quyền trong không gian này. Dừng trước khi truy vấn lệnh.'),
+        ('store','ERP','Read only the status fields permitted for this user.|Chỉ đọc các trường trạng thái người dùng được phép xem.',
+         'No business data is read. A model instruction cannot grant access.|Không đọc dữ liệu nghiệp vụ. Chỉ dẫn cho mô hình không thể cấp quyền.'),
+        ('receipt','Response|Phản hồi','Return the status and a reference to the source record.|Trả về trạng thái và liên kết tới bản ghi gốc.',
+         'Explain the permission issue without disclosing whether P15 exists.|Giải thích vấn đề quyền truy cập mà không tiết lộ P15 có tồn tại hay không.')])
+]
+

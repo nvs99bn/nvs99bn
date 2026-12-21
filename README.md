@@ -7,7 +7,7 @@
 
 # Hi, I’m Văn Sơn
 
-[Quick view](https://vsean.dev/overview) · [Skills and engineering decisions](https://vsean.dev/overview#work)
+[Quick view](https://vsean.dev/overview) · [Architecture Explorer](https://vsean.dev/engineering) · [Engineering blog](https://vsean.dev/blog)
 
 **Development Team Lead & Full-stack Developer at OneXAPIs**
 

@@ -34,3 +34,11 @@ After deployment verify the home page, the CV and the ticket workflow, then open
 Run `python preview.py` and open [Ask VSean on your machine](http://127.0.0.1:8891/#ask). The preview listens on loopback only. The separate local save action saves a UTF-8 text file in `../OneX-profile-private/Ask-Inbox/`. Set `--inbox` to use another directory outside the site. Run `python -B -m unittest discover -s tests` to check delivery with temporary data.
 
 Ask searches bundled project notes in the browser. On https://vsean.dev/ visitors can also request an answer from Workers AI. The contact dialog supports direct delivery through Cloudflare Email, or the visitor can open a draft in Gmail or their email app. See [Hosting and delivery](SERVER.md) for configuration and privacy controls.
+
+## Publishing technical writing and personal projects
+
+Run `npm start` to preview the generated pages. Edit the paired English and Vietnamese text in `fieldnotes.py` and `articles.py`. Flow IDs stay stable for saved links such as `/engineering#checkout/3/fault`. Use fictional data only.
+
+Add public releases to the array in `projects.json`. Each entry needs `status` set to `released`, a unique lowercase hyphenated `slug`, a `released` date in YYYY-MM-DD format, and public HTTPS links for `demo` and `source`. Provide `title`, `summary`, `contribution` and `evidence` as objects with nonempty `en` and `vi` strings. Describe a reproducible result in the evidence field. Only released entries generate pages. Draft and archived entries stay out of the website, but this repository is public. Keep private drafts outside it.
+
+Run `python -B release.py --sync` after changing routes and commit the updated sitemap. Verify the localized pages in the exported archive before publishing.

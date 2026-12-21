@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vsean.dev/</loc></url>
-  <url><loc>https://vsean.dev/overview</loc></url>
-  <url><loc>https://vsean.dev/manufacturing</loc></url>
-  <url><loc>https://vsean.dev/hr-payroll</loc></url>
-  <url><loc>https://vsean.dev/mcp-permissions</loc></url>
+  <url><loc>https://vsean.dev/blog</loc></url>
+  <url><loc>https://vsean.dev/blog-vi</loc></url>
   <url><loc>https://vsean.dev/checkout-retries</loc></url>
-  <url><loc>https://vsean.dev/internal-chat</loc></url>
-  <url><loc>https://vsean.dev/platform-sync</loc></url>
-  <url><loc>https://vsean.dev/vietnamese-search</loc></url>
+  <url><loc>https://vsean.dev/engineering</loc></url>
+  <url><loc>https://vsean.dev/engineering-vi</loc></url>
   <url><loc>https://vsean.dev/eventbridge-billing</loc></url>
+  <url><loc>https://vsean.dev/hr-payroll</loc></url>
+  <url><loc>https://vsean.dev/internal-chat</loc></url>
+  <url><loc>https://vsean.dev/manufacturing</loc></url>
+  <url><loc>https://vsean.dev/mcp-permissions</loc></url>
+  <url><loc>https://vsean.dev/overnight-ticket</loc></url>
+  <url><loc>https://vsean.dev/overnight-ticket-vi</loc></url>
+  <url><loc>https://vsean.dev/overview</loc></url>
+  <url><loc>https://vsean.dev/platform-sync</loc></url>
+  <url><loc>https://vsean.dev/retry-receipt</loc></url>
+  <url><loc>https://vsean.dev/retry-receipt-vi</loc></url>
   <url><loc>https://vsean.dev/ticket-workflow</loc></url>
+  <url><loc>https://vsean.dev/trace-a-repair</loc></url>
+  <url><loc>https://vsean.dev/trace-a-repair-vi</loc></url>
+  <url><loc>https://vsean.dev/vietnamese-search</loc></url>
 </urlset>

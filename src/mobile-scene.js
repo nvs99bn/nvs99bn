@@ -177,10 +177,10 @@ export function createMobileScene(shadow) {
       const mesh = new T.Mesh(
         new T.ExtrudeGeometry(shape, {
           depth,
-          bevelSegments: 4,
+          bevelSegments: 2,
           bevelThickness: 0.03,
           bevelSize: 0.03,
-          curveSegments: 12,
+          curveSegments: 8,
         }),
         material,
       );

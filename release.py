@@ -1,5 +1,6 @@
 """Create a static portfolio archive from an explicit set of public files."""
 import json
+from publishing import read_projects, render
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -9,9 +10,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://vsean.dev/'
-PAGES = set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
+PROJECTS = read_projects()
+LIBRARY = render(BASE, PROJECTS)
+PAGES = {name[:-5] for name in LIBRARY} | set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FILES = {
-    'theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
+    'library.js','library.css','theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
     'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
     '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'robots.txt', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
@@ -47,7 +50,11 @@ def public_files():
         path = ROOT / name
         if path.resolve() != path:
             raise ValueError(f'Unexpected symlink: {name}')
-        content = path.read_bytes()
+        content = LIBRARY[name] if name in LIBRARY else path.read_bytes()
+        if name=='overview.html' and PROJECTS:
+            content = content.replace(b'<!-- personal-releases -->',b'<a href="projects" data-library>Personal projects</a>')
+        if name=='llms.txt':
+            content += ('\n' + '\n'.join(BASE+key[:-5] for key in LIBRARY)+'\n').encode()
         if name.endswith('.html'):
             markup = content.decode().replace('<script data-legacy src="legacy.js"></script>', '')
             if 'data-legacy' in markup or 'local-inbox' in markup:
@@ -79,4 +86,9 @@ def build():
 
 
 if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] == ['--sync']:
+        urls = sorted(BASE + ('' if slug=='index' else slug) for slug in PAGES)
+        xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        (ROOT/'sitemap.xml').write_text(xml + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls) + '</urlset>\n',encoding='utf-8')
     build()

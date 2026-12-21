@@ -1,5 +1,8 @@
 // Vietnamese copy keyed by the original English text.
 window.vietnamese = {
+  'Engineering blog': 'Blog kỹ thuật',
+  'Architecture Explorer': 'Khám phá kiến trúc',
+  'Personal projects': 'Dự án cá nhân',
   'Flutter apps for iOS and Android': 'Ứng dụng Flutter cho iOS và Android',
   '. I connected channels to HR departments and worked on read status, presence, notifications, file search and drafts that retain attachments.':
     '. Tôi liên kết kênh chat với phòng ban, làm trạng thái đã đọc, trạng thái trực tuyến, thông báo, tìm tệp và lưu bản nháp kèm tệp đính kèm.',
