@@ -110,6 +110,7 @@ test('metrics store only predefined actions and pages', async () => {
 });
 
 test('contact gate rejects foreign origins, honeypots and unexpected fields', async () => {
+  const sent = [];
   const body = { website: '' };
   const post = (data = body, site = origin, limit = allow) => {
     const json = JSON.stringify(data);
@@ -123,7 +124,7 @@ test('contact gate rejects foreign origins, honeypots and unexpected fields', as
         },
         body: json,
       }),
-      { MAIL_LIMIT: limit, MAIL_TOTAL: allow },
+      { MAIL_LIMIT: limit, MAIL_TOTAL: allow, EMAIL: { send: async (mail) => sent.push(mail) } },
     );
   };
   assert.equal((await post(body, 'https://example.org')).status, 403);
@@ -131,4 +132,18 @@ test('contact gate rejects foreign origins, honeypots and unexpected fields', as
     assert.equal((await post(data)).status, 400);
   assert.equal((await post(body, origin, { limit: async () => ({ success: false }) })).status, 429);
   assert.deepEqual(await (await post()).json(), { allowed: true });
+  const form = { website: '', reply: 'guest@example.org', question: 'Hello' };
+  for (const fields of [
+    { website: 'spam' },
+    { reply: 'x@example.org\r\nBcc:a@example.org' },
+    { question: ' ' },
+    { to: 'x@example.net' },
+    { question: 'x'.repeat(1201) },
+  ])
+    assert.equal((await post({ ...form, ...fields })).status, 400);
+  assert.equal(sent.length, 0);
+  assert.equal((await post(form)).status, 201);
+  assert.equal(sent[0].to, 'nvs99bn@gmail.com');
+  assert.equal(sent[0].replyTo, form.reply);
+  assert.equal(sent[0].text.endsWith('Hello'), true);
 });

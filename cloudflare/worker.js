@@ -82,8 +82,21 @@ async function notes() {
   return snapshot;
 }
 async function contact(data, request, env, respond) {
-  // The visitor's address and message go directly to FormSubmit in the browser.
-  if (data?.website !== '' || Object.keys(data).length !== 1) return respond(400);
+  if (data?.website !== '') return respond(400);
+  // Cached pages still use the preflight gate until their service worker updates.
+  const legacy = Object.keys(data).length === 1;
+  const { reply, question } = data;
+  if (
+    !legacy &&
+    (Object.keys(data).length !== 3 ||
+      typeof reply !== 'string' ||
+      reply.length > 180 ||
+      !/^[a-z0-9_+.'%-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(reply) ||
+      typeof question !== 'string' ||
+      !question.trim() ||
+      question.length > 1200)
+  )
+    return respond(400);
   try {
     const key = request.headers.get('CF-Connecting-IP') || 'unknown';
     if (
@@ -91,7 +104,15 @@ async function contact(data, request, env, respond) {
       !(await env.MAIL_TOTAL.limit({ key: 'mail' })).success
     )
       return respond(429);
-    return respond(200, { allowed: true });
+    if (legacy) return respond(200, { allowed: true });
+    await env.EMAIL.send({
+      to: 'nvs99bn@gmail.com',
+      from: 'hello@vsean.dev',
+      replyTo: reply,
+      subject: 'VSean portfolio inquiry',
+      text: 'Reply to: ' + reply + '\n\n' + question.trim(),
+    });
+    return respond(201, { accepted: true });
   } catch {
     return respond(503);
   }

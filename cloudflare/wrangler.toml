@@ -39,3 +39,7 @@ simple = { limit = 2, period = 60 }
 name = "MAIL_TOTAL"
 namespace_id = "78038"
 simple = { limit = 6, period = 60 }
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "nvs99bn@gmail.com"

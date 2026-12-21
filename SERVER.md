@@ -75,12 +75,12 @@ CREATE TABLE IF NOT EXISTS totals (
 
 ### Email on GitHub Pages
 
-Visitors can choose Gmail, a mail app or direct delivery. The direct action checks
-the honeypot and rate limits at the Worker's `/api/contact`. Only the honeypot
-field goes to this endpoint. A successful check is not a delivery receipt.
-The browser then submits the visitor's reply address and message to FormSubmit
-for the fixed public recipient. The owner must activate the site once via the
-email from FormSubmit. FormSubmit retains submissions for 30 days.
+Visitors can choose Gmail, a mail app or direct delivery. The production form
+posts JSON to the Cloudflare Worker's `/api/contact` endpoint. The Worker validates
+the reply address, message and honeypot, applies rate limits and uses a restricted
+Cloudflare Email binding to deliver to the verified owner. It sends from
+`hello@vsean.dev` and sets Reply-To to the visitor's address. Keep Email Routing
+active for the public alias. Cached clients may still request a preflight check.
 
 An explicit success response means the service accepted the message. It cannot
 confirm inbox placement. A rejection, network failure or rate limit keeps the

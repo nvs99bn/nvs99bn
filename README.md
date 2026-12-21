@@ -13,7 +13,7 @@
 
 I lead the development team at OneXAPIs. I design systems, write code and mentor developers.
 
-Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam. [Email me](mailto:nvs99bn@gmail.com).
+Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam. [Email me](mailto:hello@vsean.dev).
 
 [Portfolio](https://vsean.dev/) · [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/) · [Retry-safe checkout](https://vsean.dev/checkout-retries)
 

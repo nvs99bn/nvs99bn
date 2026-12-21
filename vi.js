@@ -176,14 +176,14 @@ window.vietnamese = {
     'Tôi làm sản phẩm tại OneXAPIs, phát triển và tiếp tục cải tiến các tính năng ERP sau khi phát hành, từ truy vết lỗi đồng bộ đến xem lại câu trả lời bị đánh giá thấp của chatbot.',
   'My GitHub profile is github.com/nvs99bn.': 'GitHub của tôi là github.com/nvs99bn.',
   'Open GitHub': 'Mở GitHub',
-  'You can email me at nvs99bn@gmail.com.': 'Bạn có thể gửi email cho tôi qua nvs99bn@gmail.com.',
+  'You can email me at hello@vsean.dev.': 'Bạn có thể gửi email cho tôi qua hello@vsean.dev.',
   'My one-page CV covers team leadership and hands-on engineering at OneXAPIs.':
     'CV một trang tóm tắt vai trò dẫn dắt và trực tiếp phát triển sản phẩm của tôi tại OneXAPIs.',
   'Open CV': 'Mở CV',
   'I read basic English. I have limited speaking practice and am working on adapting to conversations in English.':
     'Tôi đọc hiểu tiếng Anh cơ bản, ít có dịp luyện nói và đang tập thích nghi với việc giao tiếp bằng tiếng Anh.',
-  'I discuss compensation directly based on the role and scope. You can reach me at nvs99bn@gmail.com.':
-    'Tôi trao đổi trực tiếp về thu nhập theo vai trò và phạm vi công việc. Liên hệ qua nvs99bn@gmail.com.',
+  'I discuss compensation directly based on the role and scope. You can reach me at hello@vsean.dev.':
+    'Tôi trao đổi trực tiếp về thu nhập theo vai trò và phạm vi công việc. Liên hệ qua hello@vsean.dev.',
   'My portfolio does not document SQL experience. I can share examples of my work with MongoDB, Redis, DynamoDB and Elasticsearch.':
     'Hồ sơ này chưa nêu kinh nghiệm SQL. Tôi có thể chia sẻ về MongoDB, Redis, DynamoDB và Elasticsearch.',
   'I reduced MongoDB round trips in chat, worked with Redis caching and Elasticsearch indexing, and connected DynamoDB Streams to SQS.':
@@ -1064,8 +1064,8 @@ Object.assign(window.vietnamese, {
     'Chưa xác nhận được việc gửi thư. Nội dung vẫn được giữ lại.',
   'Please wait a minute or use your email app. Your draft is saved here.':
     'Vui lòng đợi một phút hoặc dùng ứng dụng email. Nội dung vẫn được giữ lại.',
-  'FormSubmit delivers your email and keeps a copy for 30 days. For private details, use your email app.':
-    'FormSubmit chuyển thư và lưu bản sao trong 30 ngày. Với thông tin riêng tư, hãy dùng ứng dụng email.',
+  'Your message and reply address go to Văn Sơn via Cloudflare.':
+    'Tin nhắn và địa chỉ email của bạn sẽ được gửi đến Văn Sơn qua Cloudflare.',
   'Send directly or review a draft in your email app.':
     'Gửi trực tiếp hoặc xem lại bản nháp trong ứng dụng email.',
   'Delivery failed. Your draft is still here.': 'Chưa gửi được. Nội dung thư vẫn được giữ lại.',

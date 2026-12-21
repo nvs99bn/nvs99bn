@@ -52,7 +52,7 @@ test('Ask keeps the question local until a separate message action', async ({ pa
   const draft = new URL(await page.evaluate(() => window.draftUrl));
   expect(draft.origin).toBe('https://mail.google.com');
   expect(draft.searchParams.get('body')).toBe(body);
-  expect(draft.searchParams.get('to')).toBe('nvs99bn@gmail.com');
+  expect(draft.searchParams.get('to')).toBe('hello@vsean.dev');
   expect(posts).toBe(0);
 });
 
@@ -104,7 +104,7 @@ test('Recruiter questions use profile facts and provide relevant links', async (
     ['What did you build in 2025?', 'AI chatbot'],
     ['Bạn làm chat bot gì?', 'AI chatbot'],
     ['Product or outsourcing?', 'product team'],
-    ['What is your email?', 'nvs99bn@gmail.com', 'mailto:nvs99bn@gmail.com'],
+    ['What is your email?', 'hello@vsean.dev', 'mailto:hello@vsean.dev'],
     ['Your GitHub?', 'github.com/nvs99bn', 'https://github.com/nvs99bn'],
     ['Apps on the App Store?', 'OneXEOS', 'https://apps.apple.com/vn/app/onexeos/id6826167643'],
     ['OneXEOS employee app', 'HR and internal chat', 'checkout-retries#employee-app'],

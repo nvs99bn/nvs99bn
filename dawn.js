@@ -252,7 +252,7 @@ function layout(i) {
       tabs(['Mobile apps', 'Payroll', 'Internal chat'], 'ask', -1) +
       '<div class="ask-actions"><button class="note" data-message><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button><button class="note" id="next" data-jump="4">Contact <i class="glyph glyph-next" aria-hidden="true"></i></button></div>'
     );
-  return '<div class="tag">Bắc Ninh · Vietnam · UTC+7</div><h2>Let’s work<br><em>together.</em></h2><p>Hanoi — on-site, hybrid or remote. Elsewhere in Vietnam, I prefer remote work but will consider exceptional offers. International roles must be fully remote.</p><div class="actions"><a class="pill solid" href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/" target="_blank" rel="noopener">LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i></a><a class="pill" href="https://github.com/nvs99bn">GitHub <i class="glyph glyph-open" aria-hidden="true"></i></a><button data-message class="note"><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button></div><p class="note"><a href="mailto:nvs99bn@gmail.com">nvs99bn@gmail.com</a> · <a href="VSean-CV.pdf">CV (PDF)</a> · <a href="checkout-retries">Case study</a></p>';
+  return '<div class="tag">Bắc Ninh · Vietnam · UTC+7</div><h2>Let’s work<br><em>together.</em></h2><p>Hanoi — on-site, hybrid or remote. Elsewhere in Vietnam, I prefer remote work but will consider exceptional offers. International roles must be fully remote.</p><div class="actions"><a class="pill solid" href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/" target="_blank" rel="noopener">LinkedIn <i class="glyph glyph-open" aria-hidden="true"></i></a><a class="pill" href="https://github.com/nvs99bn">GitHub <i class="glyph glyph-open" aria-hidden="true"></i></a><button data-message class="note"><i class="glyph glyph-mail" aria-hidden="true"></i>Email Sơn</button></div><p class="note"><a href="mailto:hello@vsean.dev">hello@vsean.dev</a> · <a href="VSean-CV.pdf">CV (PDF)</a> · <a href="checkout-retries">Case study</a></p>';
 }
 function closeMenu() {
   $('nav').classList.remove('open');
@@ -465,8 +465,8 @@ async function ask(q) {
     ],
     [
       /\b(email|e mail|gmail|contact|lien he)\b/,
-      'You can email me at nvs99bn@gmail.com.',
-      'mailto:nvs99bn@gmail.com',
+      'You can email me at hello@vsean.dev.',
+      'mailto:hello@vsean.dev',
       'Email Sơn',
     ],
     [
@@ -481,7 +481,7 @@ async function ask(q) {
     ],
     [
       /\b(salary expectations?|expected salary|compensation|desired salary|muc luong|luong mong muon|luong ky vong|hourly rate)\b/,
-      'I discuss compensation directly based on the role and scope. You can reach me at nvs99bn@gmail.com.',
+      'I discuss compensation directly based on the role and scope. You can reach me at hello@vsean.dev.',
     ],
     [
       /\b(sql|postgresql|mysql)\b/,

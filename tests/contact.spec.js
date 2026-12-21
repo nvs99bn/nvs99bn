@@ -20,19 +20,11 @@ test('direct email requires a reply address and retains the draft until acceptan
       return route.fulfill({ response });
     }
     if (url === 'https://vsean-ask.nvs99bn.workers.dev/api/contact') {
-      expect(req.postDataJSON()).toEqual({ website: '' });
-      return route.fulfill({
-        status: result === 429 ? 429 : 200,
-        headers: { 'Access-Control-Allow-Origin': '*' },
-        json: { allowed: true },
-      });
-    }
-    if (url === 'https://formsubmit.co/ajax/nvs99bn@gmail.com') {
       posts.push(req.postDataJSON());
       return route.fulfill({
-        status: result === 502 ? 502 : 200,
+        status: result,
         headers: { 'Access-Control-Allow-Origin': '*' },
-        json: { success: result === 201 ? 'true' : 'false' },
+        json: { accepted: result === 201 },
       });
     }
     return route.abort();
@@ -46,7 +38,7 @@ test('direct email requires a reply address and retains the draft until acceptan
     message = dialog.locator('textarea'),
     reply = dialog.locator('[name=reply]');
   await expect(send).toHaveText('Gửi trực tiếp');
-  await expect(dialog.locator('.draft-hint')).toContainText('30 ngày');
+  await expect(dialog.locator('.draft-hint')).toContainText('Cloudflare');
   await message.fill('Chào Sơn!');
   await send.click();
   expect(posts).toHaveLength(0);
@@ -70,7 +62,11 @@ test('direct email requires a reply address and retains the draft until acceptan
   await send.click();
   await expect(dialog.getByRole('status')).toHaveText('Đã gửi thư.');
   await expect(message).toHaveValue('');
-  expect(posts).toHaveLength(3);
-  expect(posts[0]).toMatchObject({ email: 'visitor@example.org', message: 'Ch\u00e0o S\u01a1n!' });
+  expect(posts).toHaveLength(4);
+  expect(posts[0]).toMatchObject({
+    website: '',
+    reply: 'visitor@example.org',
+    question: 'Ch\u00e0o S\u01a1n!',
+  });
   expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });

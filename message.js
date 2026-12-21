@@ -63,7 +63,7 @@
     send.className = 'pill solid';
     const hint = form.querySelector('.draft-hint');
     hint.textContent = hosted
-      ? 'FormSubmit delivers your email and keeps a copy for 30 days. For private details, use your email app.'
+      ? 'Your message and reply address go to Văn Sơn via Cloudflare.'
       : 'Send directly or review a draft in your email app.';
     const actions = form.querySelector('.actions');
     form.insertBefore(send, actions);
@@ -116,7 +116,7 @@
     send.disabled = true;
     if (local || direct) {
       reply.readOnly = question.readOnly = true;
-      let submitted = false;
+
       if (direct) {
         alternatives.forEach((b) => (b.disabled = true));
         send.textContent = window.localize('Sending…');
@@ -141,11 +141,15 @@
             credentials: 'omit',
             referrerPolicy: 'no-referrer',
             redirect: 'error',
-            signal: AbortSignal.timeout(18000),
+            signal: AbortSignal.timeout(hosted ? 45000 : 18000),
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(
               hosted
-                ? { website: form.elements.website.value }
+                ? {
+                    website: form.elements.website.value,
+                    question: text,
+                    reply: reply.value.trim(),
+                  }
                 : { question: text, reply: reply.value.trim() },
             ),
           },
@@ -157,51 +161,26 @@
           );
           return;
         }
-        if (hosted) {
-          if (!res.ok || (await res.json()).allowed !== true) throw Error();
-          submitted = true;
-          const delivery = await fetch('https://formsubmit.co/ajax/nvs99bn@gmail.com', {
-            method: 'POST',
-            credentials: 'omit',
-            redirect: 'error',
-            referrerPolicy: 'origin',
-            signal: AbortSignal.timeout(60000),
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              email: reply.value.trim(),
-              message: text,
-              _subject: 'VSean portfolio inquiry',
-              _url: 'https://vsean.dev/',
-              _captcha: 'false',
-            }),
-          });
-          if (!delivery.ok) throw Error();
-          const result = await delivery.json();
-          if (result.success !== true && result.success !== 'true') {
-            feedback(
-              'Direct email is unavailable. Please use Gmail or your email app below.',
-              'warning',
-            );
-            return;
-          }
-        } else if (res.status !== 201) throw Error();
+        if (direct && (res.status === 200 || (res.status >= 400 && res.status < 500))) {
+          feedback(
+            'Direct email is unavailable. Please use Gmail or your email app below.',
+            'warning',
+          );
+          return;
+        }
+        if (res.status !== 201 || (hosted && (await res.json()).accepted !== true)) throw Error();
         uncertain = '';
         form.reset();
         if (direct) feedback('Message sent.', 'success');
         else status.textContent = 'Saved to the private inbox on this computer.';
       } catch {
-        if (submitted || (!hosted && direct)) {
+        if (direct) {
           uncertain = fingerprint();
           feedback(
             'Delivery unconfirmed. Your message may have arrived. Please wait before resending.',
             'warning',
           );
-        } else if (direct)
-          feedback(
-            'Direct email is unavailable. Please use Gmail or your email app below.',
-            'warning',
-          );
-        else status.textContent = 'Not saved. Keep your message and try again.';
+        } else status.textContent = 'Not saved. Keep your message and try again.';
       } finally {
         clearTimeout(slow);
         if (direct) {
