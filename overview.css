@@ -61,12 +61,12 @@ button {
   text-decoration: none;
 }
 .primary,
-button[aria-pressed='true'] {
+#filters button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
 }
 .primary:hover,
-button[aria-pressed='true']:hover {
+#filters button[aria-pressed='true']:hover {
   background: var(--accent);
   color: var(--paper);
 }
@@ -153,9 +153,12 @@ dl {
   align-items: baseline;
 }
 .pick[aria-pressed='true'],
-.pick:hover {
+.pick:hover,
+.pick:focus-visible {
   background: var(--card);
   color: var(--ink);
+}
+.pick[aria-pressed='true'] {
   box-shadow: inset 3px 0 var(--accent);
 }
 .pick strong {

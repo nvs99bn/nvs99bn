@@ -81,3 +81,41 @@ test('Cloudflare answers require opt-in and fall back to local search on quota e
   await expect(page.locator('#answer')).toContainText('IAM');
   await expect(page.locator('#source')).toHaveAttribute('href', 'eventbridge-billing');
 });
+
+test('selected project dates and skills remain readable on hover in every theme', async ({
+  page,
+}) => {
+  await page.goto('/overview');
+  const cards = page.locator('.pick');
+  await expect(cards).toHaveCount(9);
+  for (let i = 0; i < 3; i++) {
+    for (const card of await cards.all()) {
+      await card.hover();
+      await card.click();
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      const contrast = await card.evaluate((node) => {
+        const luminosity = (color) =>
+          color
+            .match(/\d+/g)
+            .slice(0, 3)
+            .reduce((sum, val, index) => {
+              const c = Number(val) / 255;
+              return (
+                sum +
+                [0.2126, 0.7152, 0.0722][index] *
+                  (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+              );
+            }, 0);
+        const bg = luminosity(getComputedStyle(node).backgroundColor);
+        return Math.min(
+          ...[...node.children].map((e) => {
+            const fg = luminosity(getComputedStyle(e).color);
+            return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+          }),
+        );
+      });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+    }
+    await page.locator('#theme').click();
+  }
+});
