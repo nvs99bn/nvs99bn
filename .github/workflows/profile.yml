@@ -1,0 +1,25 @@
+name: Refresh public profile
+on:
+  schedule:
+    - cron: '17 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-profile
+jobs:
+  refresh:
+    if: github.repository == 'nvs99bn/nvs99bn' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 profile_activity.py
+      - name: Publish only the journal links and two charts
+        run: |
+          git add README.md assets/dawn/activity-{light,dark}.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public activity and journal links'
+          git push
