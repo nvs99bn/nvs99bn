@@ -51,3 +51,24 @@ the endpoint from the production origin. Remove the meta tag to disable remote A
 The Worker accepts POST requests from the Pages origin and applies rate limits
 per client and per location. These limits are approximate. They do not enforce
 a billing cap. API failures fall back to local lookup.
+
+### Usage totals
+
+The production Pages origin sends a predefined event type and public page slug
+to `/api/events`. The browser skips this for DNT or GPC. D1 stores daily counts
+in UTC. A CV download event measures a click. No questions, IP addresses or job
+descriptions are written to this table. Use the read-only query below to inspect
+totals with an authenticated Wrangler session.
+
+```sh
+wrangler d1 execute vsean-portfolio-metrics --remote --config cloudflare/wrangler.toml --command "SELECT * FROM totals ORDER BY day DESC, count DESC LIMIT 100"
+```
+
+For a new database, initialize the schema before deployment.
+
+```sql
+CREATE TABLE IF NOT EXISTS totals (
+  day TEXT, action TEXT, target TEXT, count INTEGER NOT NULL,
+  PRIMARY KEY(day, action, target)
+) WITHOUT ROWID;
+```

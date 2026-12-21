@@ -2,6 +2,20 @@
 const origin = 'https://nvs99bn.github.io';
 const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const slugs = new Set(bundled.map((item) => item.slug));
+const pages = new Set([
+  ...slugs,
+  'home',
+  'overview',
+  'experience',
+  'team',
+  'ask',
+  'contact',
+  'cv',
+  'employee-app',
+  'retail-pos',
+  'retail-manager',
+  'shop-lite',
+]);
 const stop = new Set(
   'who what have has his her is an the did do can you for in on from how at of and to with this that there he does tell me use used about ban anh la co gi nao cua va voi toi cho da ve cho toi dung duoc hay the khi'.split(
     ' ',
@@ -77,7 +91,8 @@ export default {
       Vary: 'Origin',
     };
     const reply = (status, body = {}) => Response.json(body, { status, headers });
-    if (new URL(request.url).pathname !== '/api/assistant') return reply(404);
+    const path = new URL(request.url).pathname;
+    if (!['/api/assistant', '/api/events'].includes(path)) return reply(404);
     if (request.headers.get('Origin') !== origin) return reply(403);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return reply(405);
@@ -86,6 +101,23 @@ export default {
     const size = Number(request.headers.get('content-length'));
     if (!size || size > 2048) return reply(413);
     const data = await request.json().catch(() => null);
+    if (path === '/api/events') {
+      if (!['view', 'case', 'share', 'download'].includes(data?.event) || !pages.has(data.target))
+        return reply(400);
+      if (request.headers.get('DNT') === '1' || request.headers.get('Sec-GPC') === '1')
+        return reply(200);
+      try {
+        if (!(await env.EVENT_LIMIT.limit({ key: 'events' })).success) return reply(429);
+        await env.METRICS.prepare(
+          "INSERT INTO totals(day,action,target,count) VALUES(date('now'),?,?,1) ON CONFLICT(day,action,target) DO UPDATE SET count=count+1",
+        )
+          .bind(data.event, data.target)
+          .run();
+        return reply(200, { ok: true });
+      } catch {
+        return reply(503);
+      }
+    }
     const q = typeof data?.question === 'string' ? data.question.trim() : '';
     if (!q || q.length > 160) return reply(400);
     const lang = data.lang === 'vi' ? 'vi' : 'en';

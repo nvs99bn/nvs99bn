@@ -69,16 +69,6 @@ test('Cloudflare answers require opt-in and fall back to local search on quota e
   await page.route('**/vsean-ask.nvs99bn.workers.dev/api/assistant', (r) =>
     r.fulfill({ status: 429, headers: { 'Access-Control-Allow-Origin': '*' } }),
   );
-  await page.route('http://127.0.0.1:8765/', async (r) => {
-    const response = await r.fetch();
-    await r.fulfill({
-      response,
-      body: (await response.text()).replace(
-        '</head>',
-        '<meta name="vsean-cloud" content="enabled"></head>',
-      ),
-    });
-  });
   await page.goto('/#ask');
   await page.locator('#copy input').fill('Cognito');
   page.once('dialog', (d) => d.accept());

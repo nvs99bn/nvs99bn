@@ -1,4 +1,7 @@
 (() => {
+  const apiRoot = 'https://vsean-ask.nvs99bn.workers.dev';
+  const hosted =
+    location.origin === 'https://nvs99bn.github.io' && location.pathname.startsWith('/nvs99bn/');
   const services =
     document.querySelector('meta[name="portfolio-services"]')?.content.split(' ') || [];
   const lang = () => (document.documentElement.lang === 'vi' ? 'vi' : 'en');
@@ -20,17 +23,19 @@
       .pop()
       .replace(/\.html$/, '') || 'home';
   if (
-    services.includes('events') &&
+    (hosted || services.includes('events')) &&
     !navigator.globalPrivacyControl &&
     navigator.doNotTrack !== '1'
   ) {
     window.countVisit = (event, target) =>
-      fetch('/api/events', {
+      fetch((hosted ? apiRoot : '') + '/api/events', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ event, target }),
         keepalive: true,
-        referrerPolicy: 'origin',
+        referrerPolicy: 'no-referrer',
+        credentials: 'omit',
+        redirect: 'error',
       }).catch(() => {});
     const pageName = () => {
       const name = location.hash.slice(1).split('/')[0];
@@ -154,9 +159,7 @@
     attributeFilter: ['href', 'hidden'],
   });
   const cloud = document.querySelector('meta[name="vsean-cloud"]')?.content === 'enabled';
-  const assistant = cloud
-    ? 'https://vsean-ask.nvs99bn.workers.dev/api/assistant'
-    : '/api/assistant';
+  const assistant = (cloud ? apiRoot : '') + '/api/assistant';
   if (cloud || services.includes('assistant')) {
     const enhance = () => {
       const form = document.querySelector('#copy form');

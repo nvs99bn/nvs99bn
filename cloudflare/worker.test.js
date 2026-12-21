@@ -67,3 +67,29 @@ test('use public facts when offline and exclude unrelated questions', async (t) 
   };
   assert.equal((await worker.fetch(request('AWS'), unavailable)).status, 503);
 });
+
+test('metrics store only predefined actions and pages', async () => {
+  const saved = [];
+  const fake = {
+    EVENT_LIMIT: allow,
+    METRICS: { prepare: () => ({ bind: (...args) => ({ run: () => saved.push(args) }) }) },
+  };
+  const post = async (target, headers = {}) =>
+    worker.fetch(
+      new Request('https://example.org/api/events', {
+        method: 'POST',
+        headers: {
+          origin,
+          'content-type': 'application/json',
+          'content-length': '100',
+          ...headers,
+        },
+        body: JSON.stringify({ event: 'view', target, question: 'private' }),
+      }),
+      fake,
+    );
+  assert.equal((await post('hr-payroll')).status, 200);
+  assert.equal((await post('private')).status, 400);
+  await post('home', { 'Sec-GPC': '1' });
+  assert.deepEqual(saved, [['view', 'hr-payroll']]);
+});

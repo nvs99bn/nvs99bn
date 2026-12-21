@@ -1,4 +1,4 @@
-﻿name = "vsean-ask"
+name = "vsean-ask"
 main = "worker.js"
 compatibility_date = "2026-06-01"
 workers_dev = true
@@ -19,3 +19,13 @@ simple = { limit = 6, period = 60 }
 name = "SITE_LIMIT"
 namespace_id = "78035"
 simple = { limit = 24, period = 60 }
+
+[[d1_databases]]
+binding = "METRICS"
+database_name = "vsean-portfolio-metrics"
+database_id = "9ee72d5c-4a18-41b5-90b7-2a9066de446f"
+
+[[ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "78036"
+simple = { limit = 45, period = 60 }
