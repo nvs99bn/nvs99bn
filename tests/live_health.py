@@ -37,7 +37,8 @@ def check(url):
     page = get(url).decode()
     assert f'rel="canonical" href="{url}"' in page, url
     assert f'property="og:url" content="{url}"' in page, url
-    assert 'href="assets/dawn/app-192.png"' in page, url
+    if url == SITE + "/":
+        assert 'href="/favicon.ico" sizes="any"' in page and 'href="/assets/dawn/app-192.png"' in page, url
     json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
 
 

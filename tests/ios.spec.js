@@ -212,7 +212,7 @@ test('Touch navigation tip appears once and theme changes keep the search icon s
   await expect(page.locator('#swipe-tip [lang=en]')).toBeVisible();
   await page.locator('#theme').tap();
   await expect(page.locator('#swipe-tip')).toHaveCount(0);
-  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href', 'assets/dawn/app-192.png');
+  await expect(page.locator('link[rel=icon]').first()).toHaveAttribute('href', '/favicon.ico');
   await page.reload();
   await page.waitForTimeout(1300);
   await expect(page.locator('#swipe-tip')).toHaveCount(0);

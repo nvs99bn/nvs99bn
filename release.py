@@ -41,7 +41,8 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key in ('src','href') and value:
                 url = urlsplit(value)
-                if not url.scheme and url.path and url.path not in FILES and url.path not in PAGES | {'./'}:
+                resource = url.path.lstrip('/')
+                if not url.scheme and url.path and resource not in FILES and resource not in PAGES | {'', './'}:
                     raise ValueError(f'Unexpected local link: {value}')
 
 
@@ -63,7 +64,13 @@ def public_files():
             markup = content.decode().replace('<script data-legacy src="legacy.js"></script>', '')
             if 'data-legacy' in markup or 'local-inbox' in markup:
                 raise ValueError(f'Preview markup in {name}')
-            if 'rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png"' not in markup:
+            favicon = (
+                'rel="icon" href="/favicon.ico" sizes="any"' in markup
+                and 'rel="icon" type="image/png" sizes="192x192" href="/assets/dawn/app-192.png"' in markup
+                if name == 'index.html'
+                else 'rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png"' in markup
+            )
+            if not favicon:
                 raise ValueError(f'Missing stable favicon: {name}')
             Links().feed(markup)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',markup,re.S)[1])
