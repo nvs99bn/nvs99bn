@@ -1,8 +1,8 @@
-﻿* {
+* {
   box-sizing: border-box;
 }
 :root {
-  --paper: #fffaf3;
+  --paper: var(--tone, #fffaf3);
   --ink: #382720;
   --accent: #a63c19;
   --border: #57362133;
@@ -77,7 +77,8 @@ button[aria-pressed='true']:hover {
 h1,
 h2,
 h3 {
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Display', sans-serif;
+  font-weight: 760;
   line-height: 1.12;
   letter-spacing: -0.04em;
   margin: 10px 0;
@@ -159,7 +160,7 @@ dl {
 }
 .pick strong {
   font:
-    750 20px/1.3 'Manrope Variable',
+    750 20px/1.3 'Manrope Display',
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -316,4 +317,35 @@ dl {
     break-inside: avoid;
     width: 100%;
   }
+}
+
+.explore-link i {
+  display: none;
+}
+.intro h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+}
+@media (max-width: 460px) {
+  .explore-link span {
+    display: none;
+  }
+  .explore-link i {
+    display: inline-block;
+  }
+  .explore-link {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  header .primary {
+    padding: 8px 7px;
+  }
+}
+
+.intro h2 span + span {
+  color: var(--accent);
 }

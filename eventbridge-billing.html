@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#fffaf3" />
+    <script src="theme.js"></script>
     <title>AWS infrastructure, queues and scheduling | Văn Sơn</title>
     <meta
       name="description"
-      content="I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+      content="My AWS work includes Cognito and IAM, Lambda APIs, S3 and DynamoDB, SQS workers, EventBridge scheduling and order sync validation with Step Functions."
     />
     <meta property="og:title" content="AWS infrastructure, queues and scheduling" />
     <meta
@@ -19,7 +20,7 @@
     <meta property="og:type" content="article" />
     <meta
       property="og:description"
-      content="I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+      content="My AWS work includes Cognito and IAM, Lambda APIs, S3 and DynamoDB, SQS workers, EventBridge scheduling and order sync validation with Step Functions."
     />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
@@ -44,7 +45,7 @@
           ]
         },
         "url": "https://nvs99bn.github.io/nvs99bn/eventbridge-billing",
-        "description": "I started by moving sign-in from Amplify to an auth API. Later I worked on Cognito, Lambda, S3 uploads, DynamoDB indexes, SQS workers and EventBridge schedules."
+        "description": "My AWS work includes Cognito and IAM, Lambda APIs, S3 and DynamoDB, SQS workers, EventBridge scheduling and order sync validation with Step Functions."
       }
     </script>
     <link rel="icon" href="assets/dawn/light-favicon.svg" />
@@ -67,6 +68,9 @@
       >
         VI
       </button>
+      <button id="theme" aria-label="Change theme">
+        <i class="glyph glyph-sun" aria-hidden="true"></i>
+      </button>
     </header>
     <main>
       <article>
@@ -76,11 +80,21 @@
           By <a href="https://github.com/nvs99bn">Văn Sơn</a> · Development Team Lead at OneXAPIs
         </p>
         <small>FIRST DOCUMENTED WORK · MAY 2023</small>
+        <h2>Identity and service permissions</h2>
         <p>
           I moved sign-in from Amplify to an auth API in 2023. In 2024 I worked on S3 files for
-          purchase orders and Lambda configuration. I later handled Cognito sign-in errors and
-          worked on permissions for serverless services.
+          purchase orders and Lambda configuration.
         </p>
+        <p>
+          I handled Cognito sign-in errors and updated IAM policies for DynamoDB tables and SQS
+          dead-letter queues. I also worked on Lambda handlers for API Gateway requests.
+        </p>
+        <h2>Checking order sync with Step Functions</h2>
+        <p>
+          I used the Step Functions API to list executions and read their inputs. This let me
+          compare order mappings against previous runs without triggering another sync.
+        </p>
+        <p>I also added deployment checks for CloudFormation stack failures and rollbacks.</p>
         <h2>From uploads to searchable files</h2>
         <p>
           I implemented multipart uploads, including completion and cancellation, and worked on

@@ -1,54 +1,7 @@
 const $ = (s) => document.querySelector(s),
   frame = $('#frame'),
   copy = $('#copy'),
-  labels = ['Home', 'Projects', 'Experience', 'Ask', 'Contact'],
-  tones = [
-    ['#daf1dc', '#102f21'],
-    ['#dce8ff', '#142b52'],
-    ['#ffdfc5', '#522810'],
-    ['#eae1ff', '#342059'],
-    ['#dffaaf', '#233914'],
-  ];
-const modes = ['light', 'dark', 'color'];
-let mode = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-try {
-  const last = localStorage.getItem('vsean.theme');
-  if (modes.includes(last)) mode = last;
-} catch {}
-function paintSection() {
-  const [tone, ink] = tones[current];
-  document.documentElement.style.setProperty('--tone', tone);
-  $('meta[name="theme-color"]').content = tone;
-  frame.style.setProperty('--ink', ink);
-}
-function theme() {
-  frame.dataset.theme = mode;
-  document.documentElement.style.colorScheme = mode === 'dark' ? 'dark' : 'light';
-  $('#logo img').src = 'assets/dawn/' + mode + '-wordmark.svg';
-  $('link[rel=icon]').href = 'assets/dawn/' + mode + '-favicon.svg';
-  $('#theme .glyph').className =
-    'glyph glyph-' + { light: 'sun', dark: 'moon', color: 'dusk' }[mode];
-  $('#theme').title = 'Theme: ' + mode + ' · Switch to ' + modes[(modes.indexOf(mode) + 1) % 3];
-  $('#theme').setAttribute('aria-label', $('#theme').title);
-  const ink = mode === 'dark' ? '#fffaf3' : '#382720';
-  const tints = {
-    light: ['#fffaf3', '#fff3de', '#fce5d3', '#fff4e9', '#fff1d7'],
-    dark: ['#191715', '#211919', '#2a1c16', '#201a22', '#221b15'],
-    color: ['#ffe9c9', '#ffdcac', '#ffcfab', '#ffdccd', '#ffe2bb'],
-  }[mode];
-  tones.forEach((t, i) => {
-    t[0] = tints[i];
-    t[1] = ink;
-  });
-  paintSection();
-}
-$('#theme').onclick = () => {
-  mode = modes[(modes.indexOf(mode) + 1) % 3];
-  theme();
-  try {
-    localStorage.setItem('vsean.theme', mode);
-  } catch {}
-};
+  labels = ['Home', 'Projects', 'Experience', 'Ask', 'Contact'];
 const data = [
   [
     'Mobile apps',
@@ -78,9 +31,9 @@ const data = [
     'AWS & cloud',
     'How did my cloud work evolve?',
     'File storage, background processing, scheduling and service migrations.',
-    'I worked on sign-in with Amplify and Cognito, Lambda services, S3 uploads, DynamoDB indexes and SQS workers. I also built EventBridge schedules and helped migrate the RAG pipeline.',
+    'I worked on Cognito sign-in, IAM policies, Lambda APIs, S3 uploads and DynamoDB indexing. I connected SQS workers, scheduled work with EventBridge and checked order sync using Step Functions.',
     'Lambda · S3 · DynamoDB · SQS',
-    'aws s3 dynamodb sqs lambda sts iam cloud cognito eventbridge serverless queue migration nats minio billing cloudflare dns devops',
+    'aws s3 dynamodb sqs lambda sts iam step functions stepfunctions api gateway cloudformation amplify cloud cognito eventbridge serverless queue migration nats minio billing cloudflare dns devops',
   ],
   [
     'MCP for ERP',
@@ -338,7 +291,7 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
           : notes[project]
         : labels[i].toLowerCase();
   token++;
-  paintSection();
+  window.paintPortfolioSection(current);
   document
     .querySelectorAll('nav button[data-go]')
     .forEach((b, j) => b.setAttribute('aria-current', i === j));
@@ -576,6 +529,18 @@ async function ask(q) {
       'Checkout design review',
     ],
   ].find(([pattern]) => pattern.test(query));
+  if (/\b(step ?functions?|cognito|iam|api gateway|cloudformation)\b/.test(query)) {
+    $('#answer').textContent = /step ?functions?/.test(query)
+      ? 'I used the Step Functions API to list executions and read their inputs. This let me compare order mappings against previous runs without triggering another sync.'
+      : /cloudformation/.test(query)
+        ? 'I also added deployment checks for CloudFormation stack failures and rollbacks.'
+        : 'I handled Cognito sign-in errors and updated IAM policies for DynamoDB tables and SQS dead-letter queues. I also worked on Lambda handlers for API Gateway requests.';
+    source.hidden = false;
+    source.href = notes[3];
+    sceneStep = 0;
+    updateScene(projectScenes[3]);
+    return;
+  }
   if (facts && !/\b(aws|amazon web services|cloud)\b/.test(query)) {
     $('#answer').textContent = facts[1];
     source.hidden = !facts[2];
@@ -607,7 +572,11 @@ async function ask(q) {
   } else if (/\b(bang luong|tien luong|cham cong|nhan su)\b/.test(query)) {
     index = 6;
     best = 1;
-  } else if (/\b(aws|amazon web services|cloud|s3|sqs|lambda|eventbridge)\b/.test(query)) {
+  } else if (
+    /\b(aws|amazon web services|cloud|s3|sqs|lambda|eventbridge|cognito|amplify|iam|sts|dynamodb|cloudformation|api gateway|step ?functions?)\b/.test(
+      query,
+    )
+  ) {
     index = 3;
     best = 1;
   }
@@ -930,7 +899,7 @@ function updateScene(id, hash = location.hash) {
       ['S3 · STS · DynamoDB', 'SQS · Lambda · NATS', 'EventBridge · Python'][sceneStep] + ' · ';
 
     $('#copy .desc').textContent = [
-      'My AWS work spans authentication, file storage, queues and scheduling. I built multipart S3 uploads and a way to rebuild DynamoDB metadata from stored files.',
+      'I handled Cognito sign-in errors and updated IAM policies. For file storage, I built multipart S3 uploads and a way to rebuild DynamoDB records from stored files.',
       'I connected DynamoDB Streams to SQS, configured batch processing and added dead-letter queues for failed jobs. I later helped move the RAG pipeline to NATS JetStream and MinIO.',
       'For contract billing, I replaced daily scans with EventBridge schedules for each record. I later helped move scheduling into the application. Try changing an invoice due date.',
     ][sceneStep];
@@ -1074,7 +1043,6 @@ function setStep(next) {
     }
   }
 }
-theme();
 function openSection() {
   const [hash, number, targetMode] = location.hash.slice(1).split('/');
   const step = /^[1-3]$/.test(number) ? Number(number) - 1 : 0;

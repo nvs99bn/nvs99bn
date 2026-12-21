@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 BASE = 'https://nvs99bn.github.io/nvs99bn/'
 PAGES = set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FILES = {
-    'overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
+    'theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
     'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
     '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
@@ -24,7 +24,7 @@ FILES = {
     *[f'assets/dawn/{theme}-{kind}.svg' for theme in ['light','dark','color'] for kind in ['wordmark','favicon']],
     *[f'assets/fonts/{font}-LICENSE.txt' for font in ['manrope','be-vietnam-pro']],
     *[f'assets/fonts/{font}-{subset}-{weight}-normal.woff2'
-      for font, weight in [('manrope','wght'),('be-vietnam-pro','400'),('be-vietnam-pro','600')]
+      for font, weight in [('manrope','wght'),('manrope','760'),('manrope','670'),('be-vietnam-pro','400'),('be-vietnam-pro','600')]
       for subset in ['latin','vietnamese']],
 }
 

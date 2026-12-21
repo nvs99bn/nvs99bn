@@ -6,12 +6,12 @@
   const brand = document.querySelector('#logo img,header>a:first-child img');
   if (brand) {
     const apply = () => {
-      const theme = document.querySelector('#frame')?.dataset.theme === 'dark' ? 'dark' : 'light';
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
       const src = 'assets/dawn/' + theme + (reduced.matches ? '-wordmark.svg' : '-signature.gif');
       if (brand.getAttribute('src') !== src) brand.src = src;
     };
     apply();
-    document.querySelector('#theme')?.addEventListener('click', apply);
+    addEventListener('portfolio-theme', apply);
     reduced.addEventListener('change', apply);
   }
   const currentPage =

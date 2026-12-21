@@ -1,6 +1,6 @@
 // Cache only same-origin public assets. Forms, API responses and questions stay out.
 const prefix = 'vsean-' + self.registration.scope;
-const version = prefix + '-01';
+const version = prefix + '-02';
 const base = new URL(self.registration.scope);
 const essentials = [
   './',
@@ -17,6 +17,10 @@ const essentials = [
   'assets/fonts/be-vietnam-pro-latin-600-normal.woff2',
   'assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2',
   'assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2',
+  'assets/fonts/manrope-latin-670-normal.woff2',
+  'assets/fonts/manrope-latin-760-normal.woff2',
+  'assets/fonts/manrope-vietnamese-670-normal.woff2',
+  'assets/fonts/manrope-vietnamese-760-normal.woff2',
   'assets/fonts/manrope-latin-wght-normal.woff2',
   'assets/fonts/manrope-vietnamese-wght-normal.woff2',
   'assets/dawn/light-signature.gif',
@@ -26,6 +30,7 @@ const essentials = [
   'assets/dawn/dark-wordmark.svg',
   'assets/dawn/dark-mark.svg',
   'overview',
+  'theme.js',
   'overview.js',
   'overview.css',
   'portfolio.js',

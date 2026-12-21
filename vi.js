@@ -11,7 +11,8 @@ window.vietnamese = {
   'FIELD NOTES / VSEAN': 'SỔ TAY / VSEAN',
   Contact: 'Liên hệ',
   'Bắc Ninh · Vietnam · UTC+7': 'Bắc Ninh · Việt Nam · UTC+7',
-  'Full-stack Developer · Team Lead': 'Lập trình viên full-stack · Trưởng nhóm',
+  'Full-stack Developer': 'Lập trình viên full-stack',
+  'Team Lead': 'Trưởng nhóm',
   'I lead the development team at OneXAPIs. I design systems, write code and mentor developers.':
     'Tôi dẫn dắt đội ngũ phát triển tại OneXAPIs, trực tiếp thiết kế hệ thống, lập trình và hướng dẫn các thành viên.',
   'Explore projects': 'Xem dự án',
@@ -58,8 +59,8 @@ window.vietnamese = {
   'I connected an AI chatbot to CRM records and built Vietnamese document search. I later added answer quality checks, handoff to staff and AI usage reports.':
     'Tôi kết nối chatbot với CRM và xây dựng tìm kiếm tài liệu tiếng Việt. Sau đó tôi bổ sung đánh giá câu trả lời, chuyển hội thoại cho nhân viên và báo cáo sử dụng AI.',
   'AWS & cloud': 'Hạ tầng AWS',
-  'I worked on sign-in with Amplify and Cognito, Lambda services, S3 uploads, DynamoDB indexes and SQS workers. I also built EventBridge schedules and helped migrate the RAG pipeline.':
-    'Tôi triển khai đăng nhập qua Amplify và Cognito, dịch vụ Lambda, tải tệp S3, chỉ mục DynamoDB và xử lý qua SQS. Tôi cũng lập lịch trên EventBridge và tham gia chuyển đổi hệ thống RAG.',
+  'I worked on Cognito sign-in, IAM policies, Lambda APIs, S3 uploads and DynamoDB indexing. I connected SQS workers, scheduled work with EventBridge and checked order sync using Step Functions.':
+    'Tôi xử lý đăng nhập Cognito, chính sách IAM, API Lambda, tải tệp S3 và chỉ mục DynamoDB. Tôi kết nối tác vụ qua SQS, lập lịch bằng EventBridge và kiểm tra đồng bộ đơn hàng bằng Step Functions.',
   'MCP for ERP': 'MCP cho ERP',
   'I built MCP tools for HR, orders, inventory, accounting and integrations. I carried user permissions into each session, logged tool calls and linked revocation to ERP access.':
     'Tôi xây công cụ MCP cho nhân sự, đơn hàng, kho, kế toán và tích hợp. Mỗi phiên kế thừa quyền ERP, ghi lại lời gọi công cụ và ngừng truy cập khi quyền bị thu hồi.',
@@ -237,8 +238,8 @@ window.vietnamese = {
   'Rebuild an index': 'Tạo lại chỉ mục',
   'Recover a failed job': 'Xử lý tác vụ lỗi',
   'Reschedule a reminder': 'Đổi lịch nhắc',
-  'My AWS work spans authentication, file storage, queues and scheduling. I built multipart S3 uploads and a way to rebuild DynamoDB metadata from stored files.':
-    'Tôi làm xác thực, lưu tệp, hàng đợi và lập lịch trên AWS. Tôi xây chức năng tải tệp theo phần lên S3 và khôi phục siêu dữ liệu DynamoDB từ tệp đã lưu.',
+  'I handled Cognito sign-in errors and updated IAM policies. For file storage, I built multipart S3 uploads and a way to rebuild DynamoDB records from stored files.':
+    'Tôi xử lý lỗi đăng nhập Cognito và cập nhật chính sách IAM. Tôi triển khai tải tệp nhiều phần lên S3 và khôi phục bản ghi DynamoDB từ tệp gốc.',
   'I connected DynamoDB Streams to SQS, configured batch processing and added dead-letter queues for failed jobs. I later helped move the RAG pipeline to NATS JetStream and MinIO.':
     'Tôi nối DynamoDB Streams với SQS, xử lý theo lô và tách tác vụ lỗi vào hàng đợi riêng. Sau đó tôi tham gia chuyển hệ thống RAG sang NATS JetStream và MinIO.',
   'For contract billing, I replaced daily scans with EventBridge schedules for each record. I later helped move scheduling into the application. Try changing an invoice due date.':
@@ -769,8 +770,16 @@ window.vietnamese = {
   'Next note': 'Bài tiếp theo',
   'Lost response and recovery': 'Khôi phục khi mất phản hồi',
   'AWS infrastructure, queues and scheduling': 'Hạ tầng AWS, hàng đợi và lập lịch',
-  'I moved sign-in from Amplify to an auth API in 2023. In 2024 I worked on S3 files for purchase orders and Lambda configuration. I later handled Cognito sign-in errors and worked on permissions for serverless services.':
-    'Năm 2023 tôi chuyển đăng nhập từ Amplify sang API xác thực. Năm 2024 tôi xử lý tệp S3 cho đơn mua hàng và cấu hình Lambda. Sau đó tôi xử lý lỗi đăng nhập Cognito và phân quyền cho các dịch vụ serverless.',
+  'Identity and service permissions': 'Xác thực và phân quyền dịch vụ',
+  'I moved sign-in from Amplify to an auth API in 2023. In 2024 I worked on S3 files for purchase orders and Lambda configuration.':
+    'Năm 2023, tôi chuyển đăng nhập từ Amplify sang API xác thực. Năm 2024, tôi xử lý tệp S3 cho đơn mua hàng và cấu hình Lambda.',
+  'I handled Cognito sign-in errors and updated IAM policies for DynamoDB tables and SQS dead-letter queues. I also worked on Lambda handlers for API Gateway requests.':
+    'Tôi xử lý lỗi đăng nhập Cognito và cập nhật chính sách IAM cho các bảng DynamoDB và hàng đợi lỗi SQS. Tôi cũng phát triển các hàm Lambda xử lý yêu cầu từ API Gateway.',
+  'Checking order sync with Step Functions': 'Kiểm tra đồng bộ đơn hàng bằng Step Functions',
+  'I used the Step Functions API to list executions and read their inputs. This let me compare order mappings against previous runs without triggering another sync.':
+    'Tôi dùng API Step Functions để liệt kê các lần chạy và đọc dữ liệu đầu vào. Nhờ đó tôi đối chiếu cách ánh xạ đơn hàng với các lần chạy trước mà không cần đồng bộ lại.',
+  'I also added deployment checks for CloudFormation stack failures and rollbacks.':
+    'Tôi cũng bổ sung bước kiểm tra lỗi và trạng thái hoàn tác của CloudFormation khi triển khai.',
   'From uploads to searchable files': 'Từ tải tệp đến tìm kiếm',
   'I implemented multipart uploads, including completion and cancellation, and worked on temporary upload credentials with AWS STS. I built a path to rebuild DynamoDB metadata from S3 objects. I also worked on secondary indexes and capacity settings.':
     'Tôi xây chức năng tải tệp nhiều phần, gồm hoàn tất và hủy, cùng thông tin xác thực tạm qua AWS STS. Tôi làm cơ chế tái tạo siêu dữ liệu DynamoDB từ đối tượng S3 và tham gia cấu hình chỉ mục phụ cùng thông lượng.',

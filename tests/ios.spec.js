@@ -137,3 +137,30 @@ test('Phone background reaches the edges while controls stay inside the safe are
     await page.locator('#theme').click();
   }
 });
+
+test('every article and quick view preserve theme at both edges', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#team');
+  const pages = await page.evaluate(async () => [
+    'overview',
+    ...(await (await fetch('work.json')).json()).map((x) => x.slug),
+  ]);
+  for (const name of pages) {
+    await page.goto('/' + name);
+    for (const theme of ['dark', 'color', 'light']) {
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.locator('header img')).toHaveAttribute(
+        'src',
+        new RegExp((theme === 'dark' ? 'dark' : 'light') + '-wordmark'),
+      );
+      await page.evaluate(() => scrollTo(0, 0));
+      await checkEdgePixels(page);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await checkEdgePixels(page);
+      await page.locator('#theme').click();
+    }
+  }
+  await page.locator('#theme').click();
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'color');
+});

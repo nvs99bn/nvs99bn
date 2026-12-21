@@ -1,9 +1,9 @@
 html {
-  background: #fffaf3;
+  background: var(--tone, #fffaf3);
 }
 body {
-  color: #382720;
-  background: #fffaf3;
+  color: var(--ink, #382720);
+  background: var(--tone, #fffaf3);
   font:
     17px/1.7 'Be Vietnam Pro',
     system-ui,
@@ -19,7 +19,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 24px 0;
-  border-bottom: 1px solid #e2d3c6;
+  border-bottom: 1px solid var(--border, #e2d3c6);
 }
 article {
   margin: 6vh 0;
@@ -37,7 +37,7 @@ h2 {
 }
 a,
 small {
-  color: #963716;
+  color: var(--accent, #963716);
   text-underline-offset: 4px;
 }
 small {
@@ -47,7 +47,7 @@ small {
 section {
   border-left: 4px solid #e56532;
   padding: 1px 6% 18px;
-  background: #fff0dd;
+  background: var(--card, #fff0dd);
   border-radius: 0 22px 22px 0;
 }
 
@@ -55,7 +55,7 @@ h1,
 h2,
 h1 em,
 h2 em {
-  font-family: 'Manrope Variable', 'Segoe UI', sans-serif;
+  font-family: 'Manrope Display', 'Segoe UI', sans-serif;
   font-weight: 760;
   letter-spacing: -0.04em;
   line-height: 1.16;
@@ -75,14 +75,14 @@ p {
   font-weight: 600;
 }
 .flow li {
-  background: #ffe8cc;
-  color: #592915;
+  background: var(--card, #ffe8cc);
+  color: var(--ink, #592915);
   border-radius: 0.65rem;
   padding: 0.55rem 0.8rem;
 }
 .flow li:not(:last-child)::after {
   content: ' →';
-  color: #963716;
+  color: var(--accent, #963716);
 }
 
 #leadership {

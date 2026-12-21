@@ -25,7 +25,7 @@ I gather requirements directly from customers for HR and manufacturing. [OneXEOS
 
 Dates show when I first worked on each area. I continued improving these features after release.
 
-- **[AWS](https://nvs99bn.github.io/nvs99bn/#eventbridge-billing) · May 2023** — I moved sign-in from Amplify to an auth API and later worked on Cognito, Lambda, S3 uploads, DynamoDB indexing, SQS workers and EventBridge schedules.
+- **[AWS](https://nvs99bn.github.io/nvs99bn/#eventbridge-billing) · May 2023** — I worked on Cognito sign-in, IAM policies and Lambda APIs. I built S3 uploads, connected DynamoDB Streams to SQS, scheduled reminders with EventBridge and used Step Functions execution data to verify order sync.
 - **[ERP and integrations](https://nvs99bn.github.io/nvs99bn/#platform-sync) · Jan 2024** — I helped build core ERP features for permissions, product variants and inventory. I synced supported data across platforms, including products, images, prices, customers, orders and stock.
 - **[AI chatbot](https://nvs99bn.github.io/nvs99bn/#vietnamese-search) · May 2025** — I connected an AI chatbot to CRM records and built Vietnamese document search. I later added answer quality checks, handoff to staff and AI usage reports.
 - **[Production](https://nvs99bn.github.io/nvs99bn/#manufacturing) · Mar 2026** — I built production stock entries and unit conversions, tracked scrap and yield loss, and linked component serials to finished units. I also worked on BOM approvals and material planning.

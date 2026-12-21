@@ -1530,7 +1530,7 @@ h1,
 h2,
 h1 em,
 h2 em {
-  font-family: 'Manrope Variable', 'Segoe UI', sans-serif;
+  font-family: 'Manrope Display', 'Segoe UI', sans-serif;
   font-weight: 760;
   letter-spacing: -0.04em;
   line-height: 1.16;
@@ -1546,7 +1546,7 @@ p {
 #copy h1,
 #copy h2,
 #copy h2 em {
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Display', sans-serif;
   font-weight: 770;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -1562,19 +1562,19 @@ p {
 .mono,
 #route strong {
   font:
-    650 12px/1.4 'Manrope Variable',
+    650 12px/1.4 'Manrope Display',
     sans-serif;
   letter-spacing: 0.105em;
 }
 #copy .role {
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Display', sans-serif;
   font-weight: 680;
   letter-spacing: -0.027em;
 }
 #frame nav,
 #frame .pill,
 #frame .tabs button {
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Display', sans-serif;
   font-weight: 670;
 }
 #frame .project-tabs {

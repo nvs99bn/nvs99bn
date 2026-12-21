@@ -4,17 +4,17 @@
     "date": "2023-05",
     "skills": ["AWS", "Python", "Data"],
     "flow": ["S3 · DynamoDB", "SQS · Lambda", "EventBridge"],
-    "keywords": "storage cloud eventbridge scheduling reminder upload job file luu tru hang doi tai tep",
+    "keywords": "storage cloud eventbridge scheduling reminder upload job file luu tru hang doi tai tep cognito iam sts step functions stepfunctions api gateway lambda dynamodb s3 sqs cloudformation amplify xac thuc phan quyen",
     "en": [
       "AWS infrastructure",
       "An upload could leave a file in S3 without a matching DynamoDB record. Background jobs also needed a way to recover from failures.",
-      "I built multipart uploads and index recovery, connected DynamoDB Streams to SQS and isolated failed jobs. For billing reminders, I replaced daily scans with a schedule per record.",
+      "I handled Cognito errors and IAM access, built S3 index recovery and connected DynamoDB Streams to SQS. I used EventBridge for billing and Step Functions execution inputs to verify order sync.",
       "The team could rebuild missing records from S3 and inspect failed jobs separately. Billing reminders ran on individual schedules. I later helped move scheduling into the application."
     ],
     "vi": [
       "Hạ tầng AWS",
       "Tệp có thể đã lên S3 nhưng thiếu bản ghi trong DynamoDB. Các tác vụ chạy nền cũng cần cơ chế xử lý khi gặp lỗi.",
-      "Tôi triển khai tải tệp nhiều phần, phục hồi chỉ mục, kết nối DynamoDB Streams với SQS và tách riêng tác vụ lỗi. Với nhắc hạn thanh toán, tôi thay việc quét hằng ngày bằng lịch riêng cho từng bản ghi.",
+      "Tôi xử lý lỗi Cognito, phân quyền IAM, khôi phục chỉ mục từ S3 và nối DynamoDB Streams với SQS. Tôi dùng EventBridge để nhắc hạn và dữ liệu đầu vào của Step Functions để kiểm tra đồng bộ đơn hàng.",
       "Nhóm có thể khôi phục bản ghi từ S3, kiểm tra riêng tác vụ lỗi và gửi nhắc hạn theo lịch của từng hợp đồng."
     ]
   },

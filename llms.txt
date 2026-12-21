@@ -16,7 +16,7 @@ OneXEOS brings HR and internal chat together with sales, warehouse operations an
 
 Dates mark the earliest documented contribution to each area. In 2025 and 2026 Sơn continued improving the same ERP product while adding new capabilities, including an AI chatbot, manufacturing and HR.
 
-- May 2023 · [AWS infrastructure, queues and scheduling](https://nvs99bn.github.io/nvs99bn/eventbridge-billing)
+- May 2023 · [AWS infrastructure, queues and scheduling](https://nvs99bn.github.io/nvs99bn/eventbridge-billing) — Cognito sign-in, IAM policies, Lambda and API Gateway, multipart S3 uploads, DynamoDB Streams, SQS, EventBridge, and order sync checks using Step Functions.
 - Jan 2024 · [Core ERP features and platform integrations](https://nvs99bn.github.io/nvs99bn/platform-sync)
 - May 2025 · [AI chatbot and Vietnamese document search](https://nvs99bn.github.io/nvs99bn/vietnamese-search)
 - Mar 2026 · [Manufacturing from planning to repair](https://nvs99bn.github.io/nvs99bn/manufacturing)
