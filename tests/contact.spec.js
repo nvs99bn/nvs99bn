@@ -55,6 +55,10 @@ test('direct email requires a reply address and retains the draft until acceptan
   await expect(dialog.getByRole('status')).toContainText('Chưa xác nhận');
   await expect(message).toHaveValue('Chào Sơn!');
   await expect(reply).toHaveValue('visitor@example.org');
+  page.once('dialog', (d) => d.dismiss());
+  await send.click();
+  expect(posts).toHaveLength(1);
+  await reply.fill('other@example.org');
   result = 429;
   await send.click();
   await expect(dialog.getByRole('status')).toContainText('một phút');

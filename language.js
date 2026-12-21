@@ -114,7 +114,7 @@
           const file = document.createElement('script');
           file.onload = resolve;
           file.onerror = reject;
-          file.src = 'vi.js?v=5';
+          file.src = 'vi.js?v=6';
           document.head.append(file);
         });
         await dictionary;

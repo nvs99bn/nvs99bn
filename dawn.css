@@ -2284,3 +2284,34 @@ html.snap:has(dialog[open]) {
     height: 92px;
   }
 }
+#message.direct form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+#message.direct [data-state='success'] {
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+#message.direct [data-state='warning'] {
+  background: color-mix(in srgb, var(--light) 12%, transparent);
+}
+#message.direct .message-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+}
+#message.direct [role='status'] {
+  scroll-margin-block: 12px;
+}
+#message.direct .actions .pill {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  #message.direct .actions {
+    gap: 8px;
+  }
+  #message.direct .actions .pill {
+    padding-inline: 8px;
+  }
+}

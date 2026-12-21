@@ -17,6 +17,15 @@
   const linked = dialog.querySelector('a');
   const recipient = dialog.querySelector('.recipient span').textContent;
   const subject = 'Portfolio inquiry for Văn Sơn';
+  const alternatives = [...form.querySelectorAll('.actions button')];
+  let uncertain = '';
+  const fingerprint = () => JSON.stringify([question.value.trim(), reply.value.trim()]);
+  const duplicateWarning = 'This message may already have been sent. Send another copy?';
+  function feedback(text, state) {
+    status.dataset.state = state;
+    status.textContent = window.localize(text);
+    if (dialog.open && state !== 'pending') status.scrollIntoView({ block: 'nearest' });
+  }
   const draft = (webmail) => {
     const body = question.value.trim();
     if (!body) {
@@ -24,6 +33,7 @@
       question.reportValidity();
       return;
     }
+    if (uncertain === fingerprint() && !confirm(window.localize(duplicateWarning))) return;
     if (webmail) {
       const params = new URLSearchParams({
         view: 'cm',
@@ -80,15 +90,19 @@
       question.setCustomValidity('');
       question.dataset.prefill = typed;
     }
-    if (!send.disabled) status.textContent = '';
+    if (!send.disabled && !direct) status.textContent = '';
     dialog.showModal();
-    if (matchMedia('(pointer: fine)').matches) question.focus();
+    if (direct && status.textContent) status.scrollIntoView({ block: 'nearest' });
+    else if (matchMedia('(pointer: fine)').matches) question.focus();
   });
   question.oninput = () => {
     status.textContent = '';
     question.setCustomValidity(
       question.value.trim() ? '' : window.localize('Please enter a message.'),
     );
+  };
+  reply.oninput = () => {
+    status.textContent = '';
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -99,10 +113,23 @@
       question.focus();
       return;
     }
+    if (uncertain === fingerprint() && !confirm(window.localize(duplicateWarning))) return;
     send.disabled = true;
     if (local || direct) {
       reply.readOnly = question.readOnly = true;
-      if (direct) status.textContent = window.localize('Sending…');
+      let submitted = false;
+      if (direct) {
+        alternatives.forEach((b) => (b.disabled = true));
+        send.textContent = window.localize('Sending…');
+        status.textContent = '';
+        form.setAttribute('aria-busy', 'true');
+      }
+      const slow =
+        direct &&
+        setTimeout(
+          () => feedback('Still waiting for confirmation. Please keep this tab open.', 'pending'),
+          8000,
+        );
       try {
         const res = await fetch(
           hosted
@@ -125,19 +152,21 @@
           },
         );
         if (res.status === 429 && direct) {
-          status.textContent = window.localize(
+          feedback(
             'Please wait a minute or use your email app. Your draft is saved here.',
+            'warning',
           );
           return;
         }
         if (hosted) {
           if (!res.ok || (await res.json()).allowed !== true) throw Error();
+          submitted = true;
           const delivery = await fetch('https://formsubmit.co/ajax/nvs99bn@gmail.com', {
             method: 'POST',
             credentials: 'omit',
             redirect: 'error',
             referrerPolicy: 'origin',
-            signal: AbortSignal.timeout(18000),
+            signal: AbortSignal.timeout(60000),
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
               email: reply.value.trim(),
@@ -150,21 +179,37 @@
           if (!delivery.ok) throw Error();
           const result = await delivery.json();
           if (result.success !== true && result.success !== 'true') {
-            status.textContent = window.localize(
+            feedback(
               'Direct email is unavailable. Please use Gmail or your email app below.',
+              'warning',
             );
             return;
           }
         } else if (res.status !== 201) throw Error();
-        status.textContent = direct
-          ? window.localize('Message sent.')
-          : 'Saved to the private inbox on this computer.';
+        uncertain = '';
         form.reset();
+        if (direct) feedback('Message sent.', 'success');
+        else status.textContent = 'Saved to the private inbox on this computer.';
       } catch {
-        status.textContent = direct
-          ? window.localize('Could not confirm sending. Your draft is still here.')
-          : 'Not saved. Keep your message and try again.';
+        if (submitted || (!hosted && direct)) {
+          uncertain = fingerprint();
+          feedback(
+            'Delivery unconfirmed. Your message may have arrived. Please wait before resending.',
+            'warning',
+          );
+        } else if (direct)
+          feedback(
+            'Direct email is unavailable. Please use Gmail or your email app below.',
+            'warning',
+          );
+        else status.textContent = 'Not saved. Keep your message and try again.';
       } finally {
+        clearTimeout(slow);
+        if (direct) {
+          form.removeAttribute('aria-busy');
+          send.textContent = window.localize('Send directly');
+          alternatives.forEach((b) => (b.disabled = false));
+        }
         reply.readOnly = question.readOnly = send.disabled = false;
       }
     } else {

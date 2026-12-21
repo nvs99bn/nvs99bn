@@ -1052,6 +1052,12 @@ Object.assign(window.vietnamese, {
   'Reply email': 'Email nhận phản hồi',
   'Message sent.': 'Đã gửi thư.',
   'Sending…': 'Đang gửi…',
+  'This message may already have been sent. Send another copy?':
+    'Thư này có thể đã được gửi. Bạn muốn gửi thêm một bản nữa không?',
+  'Still waiting for confirmation. Please keep this tab open.':
+    'Vẫn đang chờ xác nhận. Vui lòng giữ tab này mở.',
+  'Delivery unconfirmed. Your message may have arrived. Please wait before resending.':
+    'Chưa xác nhận được trạng thái gửi. Thư có thể đã đến. Vui lòng đợi trước khi gửi lại.',
   'Direct email is unavailable. Please use Gmail or your email app below.':
     'Chưa thể gửi trực tiếp. Vui lòng dùng Gmail hoặc ứng dụng email bên dưới.',
   'Could not confirm sending. Your draft is still here.':
