@@ -156,10 +156,12 @@ $('#pause').onclick = () => {
   motion();
   window.movePlane(current, true);
 };
-$('nav').innerHTML = labels
-  .slice(0, 4)
-  .map((l, i) => '<button data-go="' + i + '">' + l + '</button>')
-  .join('');
+$('nav').innerHTML =
+  labels
+    .slice(0, 4)
+    .map((l, i) => '<button data-go="' + i + '">' + l + '</button>')
+    .join('') +
+  '<a href="overview">Quick view</a><button id="share" aria-label="Copy step link" title="Copy step link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14l4-4m-5-1 3-3a4.24 4.24 0 0 1 6 6l-3 3M9 9l-3 3a4.24 4.24 0 0 0 6 6l3-3"/></svg><span>Copy step link</span></button>';
 const notes = [
   'checkout-retries',
   'platform-sync',
@@ -338,7 +340,7 @@ function show(i, sub = false, first = false, start = 0, dir = i >= current ? 1 :
   token++;
   paintSection();
   document
-    .querySelectorAll('nav button')
+    .querySelectorAll('nav button[data-go]')
     .forEach((b, j) => b.setAttribute('aria-current', i === j));
   // Only measure and duplicate the outgoing section when it will animate.
   const previous = !first && !window.still ? copy.cloneNode(true) : null;
@@ -466,6 +468,7 @@ async function ask(q) {
     .trim();
   const source = $('#source');
   source.textContent = 'Read engineering note';
+  if ((await window.followUp?.(q, source, $('#answer'))) || id !== token) return;
   const facts = [
     [
       /\b(team size|how many (?:people|developers|devs)|how big|interviews?|interviewing|hiring|tuyen dung|phong van|bao nhieu (?:dev|nguoi|thanh vien)|quy mo team)\b/,
@@ -828,6 +831,7 @@ addEventListener(
       dy = y - e.changedTouches[0].clientY;
     if (canvas && Math.abs(dy) < Math.abs(dx) * 1.35) return;
     const vertical = Math.abs(dy) > Math.abs(dx);
+    if (vertical && document.documentElement.classList.contains('snap')) return;
     if (vertical && (dy > 0 ? canDown : canUp)) return;
     const distance = vertical ? dy : dx;
     if (Math.abs(distance) > 55) navigateGesture(Math.sign(distance));
@@ -1053,7 +1057,7 @@ function setStep(next) {
   const hash =
     current === 1 && activeDemo === 0
       ? '#' + (sceneStep === 0 ? notes[0] : mobileRoutes[sceneStep])
-      : location.hash;
+      : location.hash.split('/')[0];
   updateScene(activeDemo, hash);
   if (!window.still) {
     for (const node of [
@@ -1072,7 +1076,9 @@ function setStep(next) {
 }
 theme();
 function openSection() {
-  const hash = location.hash.slice(1);
+  const [hash, number, targetMode] = location.hash.slice(1).split('/');
+  const step = /^[1-3]$/.test(number) ? Number(number) - 1 : 0;
+  if (hash === 'platform-sync') useCatalog = targetMode === 'catalog';
   if (hash.startsWith('demo-')) {
     const target = hash.slice(5);
     const awsStep = ['aws-storage', 'aws-queue', 'eventbridge-billing'].indexOf(target);
@@ -1094,10 +1100,10 @@ function openSection() {
   }
   if (hash === 'team') {
     year = 3;
-    show(2, true, true);
+    show(2, true, true, step);
     return;
   }
-  if (hash === 'experience') year = 0;
+  if (hash === 'experience') year = step;
   if (hash === 'projects') project = timeline[0][0];
   const index = notes.indexOf(hash);
   if (index >= 0) project = index;
@@ -1110,6 +1116,7 @@ function openSection() {
         ),
     false,
     true,
+    index >= 0 || hash === 'ask' || hash === 'contact' ? step : 0,
   );
 }
 addEventListener('hashchange', openSection);

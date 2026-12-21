@@ -3,6 +3,10 @@
   const form = dialog.querySelector('form'),
     status = dialog.querySelector('[role=status]');
   const local = document.querySelector('meta[name="local-inbox"]')?.content;
+  const direct = document
+    .querySelector('meta[name="portfolio-services"]')
+    ?.content.split(' ')
+    .includes('contact');
   const question = form.elements.question,
     reply = form.elements.reply;
   const send = form.querySelector('[type=submit]');
@@ -38,7 +42,11 @@
   };
   dialog.querySelector('[data-gmail]').onclick = () => draft(true);
   dialog.querySelector('[data-mailto]').onclick = () => draft(false);
-  if (!local) {
+  if (direct) {
+    reply.parentElement.firstChild.textContent = 'Reply email';
+    reply.required = true;
+    send.textContent = 'Send directly';
+  } else if (!local) {
     reply.parentElement.hidden = true;
     send.textContent = 'Copy message';
   } else {
@@ -72,18 +80,22 @@
       return;
     }
     send.disabled = true;
-    if (local) {
+    if (local || direct) {
       try {
-        const res = await fetch(local, {
+        const res = await fetch(direct ? '/api/contact' : local, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question: text, reply: reply.value.trim() }),
         });
         if (res.status !== 201) throw Error();
-        status.textContent = 'Saved to the private inbox on this computer.';
+        status.textContent = direct
+          ? 'Message sent.'
+          : 'Saved to the private inbox on this computer.';
         form.reset();
       } catch {
-        status.textContent = 'Not saved. Keep your message and try again.';
+        status.textContent = direct
+          ? 'Delivery failed. Your draft is still here.'
+          : 'Not saved. Keep your message and try again.';
       }
     } else {
       try {

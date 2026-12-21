@@ -15,7 +15,7 @@ import uuid
 ROOT = Path(__file__).resolve().parent
 INBOX = ROOT.parent / "OneX-profile-private" / "Ask-Inbox"
 LOCK = threading.Lock()
-EXTRAS = {"llms.txt", "sitemap.xml", "examples/sync_example.py", "examples/test_sync.py", "examples/checkout.py", "examples/test_checkout.py"}
+EXTRAS = {"work.json","site.webmanifest","llms.txt", "sitemap.xml", "examples/sync_example.py", "examples/test_sync.py", "examples/checkout.py", "examples/test_checkout.py"}
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -37,7 +37,7 @@ class Portfolio(BaseHTTPRequestHandler):
         extra = path.is_relative_to(ROOT) and path.relative_to(ROOT).as_posix() in EXTRAS
         if (not path.is_relative_to(ROOT) or not path.is_file()
             or (not extra and path.parent != ROOT and not path.is_relative_to(ROOT / "assets"))
-            or (not extra and path.suffix not in {".html", ".js", ".css", ".svg", ".png", ".woff2", ".pdf", ".jpg", ".ico", ".webp"})):
+            or (not extra and path.suffix not in {".html", ".js", ".css", ".svg", ".png", ".gif", ".woff2", ".pdf", ".jpg", ".ico", ".webp"})):
             return self.send_error(404)
         content = path.read_bytes()
         if name == "index.html":

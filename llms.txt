@@ -27,6 +27,8 @@ Dates mark the earliest documented contribution to each area. In 2025 and 2026 S
 
 ## Profile
 
+- [Quick view, project outcomes and engineering decisions](https://nvs99bn.github.io/nvs99bn/overview)
+
 Hanoi University of Science and Technology (HUST) · Engineer’s Degree in Information Technology · K62. Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam.
 
 - [Portfolio](https://nvs99bn.github.io/nvs99bn/)

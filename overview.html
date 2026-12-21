@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaf3" />
+    <title>Văn Sơn · Quick view</title>
+    <meta
+      name="description"
+      content="Văn Sơn, full-stack developer and team lead at OneXAPIs. Browse engineering decisions across ERP, cloud, AI, mobile and team delivery."
+    />
+    <link rel="canonical" href="https://nvs99bn.github.io/nvs99bn/overview" />
+    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="stylesheet" href="type.css?v=2" />
+    <link rel="stylesheet" href="overview.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://nvs99bn.github.io/nvs99bn/overview",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://nvs99bn.github.io/nvs99bn/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "jobTitle": "Development Team Lead",
+          "worksFor": { "@type": "Organization", "name": "OneXAPIs" }
+        }
+      }
+    </script>
+    <link rel="manifest" href="site.webmanifest" />
+  </head>
+  <body>
+    <div class="viewport-edge top" aria-hidden="true"></div>
+    <div class="viewport-edge bottom" aria-hidden="true"></div>
+    <header>
+      <a href="./"
+        ><img src="assets/dawn/light-wordmark.svg" width="110" height="44" alt="VSean home" /></a
+      ><a href="./">Explore in 3D</a
+      ><button id="language" lang="vi" aria-label="Chuyển sang tiếng Việt">VI</button
+      ><a class="primary" href="VSean-CV.pdf">CV (PDF)</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>OneXAPIs · 05/2023 — NOW</small>
+          <h1>Văn Sơn<span>.</span></h1>
+          <h2>Full-stack Developer · Team Lead</h2>
+          <p>
+            I build ERP software at OneXAPIs and have led the development team since mid-2024. I
+            gather manufacturing and HR requirements directly from customers, design systems and
+            review code across all projects.
+          </p>
+          <p>
+            I mentor developers, help interview candidates and design workflows for AI-assisted
+            development. My contribution to Storefront and Web Builder was code review.
+          </p>
+        </div>
+        <aside>
+          <dl>
+            <dt>Location & work</dt>
+            <dd>Bắc Ninh · Vietnam · UTC+7</dd>
+            <dd>
+              Hanoi on-site, hybrid or remote. Remote preferred elsewhere in Vietnam. International
+              roles must be fully remote.
+            </dd>
+            <dt>Education</dt>
+            <dd>Hanoi University of Science and Technology</dd>
+            <dd>Engineer’s degree in Information Technology · K62</dd>
+            <dt>Languages</dt>
+            <dd>Native Vietnamese. Basic English reading skills, limited speaking practice.</dd>
+          </dl>
+          <div class="links">
+            <a href="./#ask">Ask VSean</a><a href="mailto:nvs99bn@gmail.com">Email</a
+            ><a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/">LinkedIn ↗</a
+            ><a href="https://github.com/nvs99bn">GitHub ↗</a>
+          </div>
+        </aside>
+      </section>
+      <section id="work">
+        <small>PROJECTS / FIRST CONTRIBUTION</small>
+        <h2>Skills in practice</h2>
+        <p>Choose a skill to see where I used it. Select a project to follow a workflow.</p>
+        <div id="filters" role="group" aria-label="Filter by skill"></div>
+        <div class="workspace">
+          <div id="projects" aria-live="polite">
+            <a href="manufacturing">Manufacturing</a> · <a href="hr-payroll">HR</a> ·
+            <a href="ticket-workflow">AI workflow</a>
+          </div>
+          <section id="system" hidden aria-labelledby="focus">
+            <small>ILLUSTRATIVE WORKFLOW</small>
+            <h3 id="focus"></h3>
+            <div id="layers" role="group" aria-label="Workflow steps"></div>
+            <div id="detail" aria-live="polite">
+              <b></b>
+              <p></p>
+            </div>
+            <div class="links">
+              <a class="primary" id="read">Engineering note</a><a id="explore">View in 3D</a>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="updates">
+        <h2>Public GitHub activity</h2>
+        <p>Only this portfolio repository is public. Company code stays private.</p>
+        <button id="activity">Load recent commits from GitHub</button>
+        <ol id="commits"></ol>
+        <a href="https://github.com/nvs99bn/nvs99bn/commits/main/">View commit history ↗</a>
+      </section>
+    </main>
+    <script src="language.js?v=4"></script>
+    <script src="overview.js"></script>
+    <script src="portfolio.js"></script>
+  </body>
+</html>

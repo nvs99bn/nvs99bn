@@ -1,9 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dawn/dark-wordmark.svg">
-  <img src="assets/dawn/light-wordmark.svg" width="170" alt="VSean">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/dawn/dark-wordmark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/dawn/light-wordmark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dawn/dark-flight.gif">
+  <img src="assets/dawn/light-flight.gif" width="226" alt="VSean">
 </picture>
 
 # Hi, I’m Văn Sơn
+
+[Quick view](https://nvs99bn.github.io/nvs99bn/overview) · [Skills and engineering decisions](https://nvs99bn.github.io/nvs99bn/overview#work)
 
 **Development Team Lead & Full-stack Developer at OneXAPIs**
 

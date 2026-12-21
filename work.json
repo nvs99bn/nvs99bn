@@ -1,0 +1,173 @@
+[
+  {
+    "slug": "eventbridge-billing",
+    "date": "2023-05",
+    "skills": ["AWS", "Python", "Data"],
+    "flow": ["S3 · DynamoDB", "SQS · Lambda", "EventBridge"],
+    "keywords": "storage cloud eventbridge scheduling reminder upload job file luu tru hang doi tai tep",
+    "en": [
+      "AWS infrastructure",
+      "An upload could leave a file in S3 without a matching DynamoDB record. Background jobs also needed a way to recover from failures.",
+      "I built multipart uploads and index recovery, connected DynamoDB Streams to SQS and isolated failed jobs. For billing reminders, I replaced daily scans with a schedule per record.",
+      "The team could rebuild missing records from S3 and inspect failed jobs separately. Billing reminders ran on individual schedules. I later helped move scheduling into the application."
+    ],
+    "vi": [
+      "Hạ tầng AWS",
+      "Tệp có thể đã lên S3 nhưng thiếu bản ghi trong DynamoDB. Các tác vụ chạy nền cũng cần cơ chế xử lý khi gặp lỗi.",
+      "Tôi triển khai tải tệp nhiều phần, phục hồi chỉ mục, kết nối DynamoDB Streams với SQS và tách riêng tác vụ lỗi. Với nhắc hạn thanh toán, tôi thay việc quét hằng ngày bằng lịch riêng cho từng bản ghi.",
+      "Nhóm có thể khôi phục bản ghi từ S3, kiểm tra riêng tác vụ lỗi và gửi nhắc hạn theo lịch của từng hợp đồng."
+    ]
+  },
+  {
+    "slug": "platform-sync",
+    "date": "2024-01",
+    "skills": ["React", "Python", "ERP"],
+    "flow": ["Partner API", "Mapping", "ERP"],
+    "keywords": "integration sync products payments order webhook accounting retail dong bo tich hop kho",
+    "en": [
+      "ERP & integrations",
+      "Haravan, Nhanh.vn and MISA AMIS support different records and fields.",
+      "I worked on ERP permissions and inventory, mapped supported data per platform and built a React view of source data, outgoing requests and replies.",
+      "Operators can trace a failed sync and restore an earlier mapping."
+    ],
+    "vi": [
+      "ERP và tích hợp",
+      "Haravan, Nhanh.vn và MISA AMIS hỗ trợ các loại bản ghi và trường dữ liệu khác nhau.",
+      "Tôi làm phân quyền và kho cho ERP, ánh xạ dữ liệu theo phạm vi từng nền tảng và xây màn hình React đối chiếu dữ liệu gốc, yêu cầu và phản hồi.",
+      "Người vận hành có thể truy nguyên lỗi đồng bộ và khôi phục cấu hình ánh xạ cũ."
+    ]
+  },
+  {
+    "slug": "vietnamese-search",
+    "date": "2025-05",
+    "skills": ["AI", "Python", "Data"],
+    "flow": ["Question", "Keyword + vector", "CRM"],
+    "keywords": "search ai chatbot rag embeddings elasticsearch language semantic tim kiem tro ly hoi thoai",
+    "en": [
+      "Vietnamese AI chatbot",
+      "An overtime request and a report share keywords but serve different needs.",
+      "I combined keyword and vector retrieval, connected chats to CRM records and reviewed low-rated answers.",
+      "The chatbot can surface the relevant form and hand a conversation to a staff member."
+    ],
+    "vi": [
+      "Chatbot AI tiếng Việt",
+      "Đơn xin tăng ca và báo cáo tăng ca có chung từ khóa nhưng phục vụ hai nhu cầu khác nhau.",
+      "Tôi kết hợp tìm kiếm từ khóa với vector, liên kết hội thoại với CRM và rà soát câu trả lời bị đánh giá thấp.",
+      "Chatbot có thể tìm đúng biểu mẫu và chuyển cuộc trò chuyện cho nhân viên."
+    ]
+  },
+  {
+    "slug": "manufacturing",
+    "date": "2026-03",
+    "skills": ["ERP", "Python", "Product"],
+    "flow": ["Component", "Assembly", "Repair"],
+    "keywords": "manufacturing production parts bom stock conversion component repair san xuat linh kien sua chua",
+    "en": [
+      "Manufacturing & repair",
+      "A returned unit has a finished serial. The repair team needs the serials of its parts.",
+      "I collected customer requirements, worked on BOM approvals, unit conversion and scrap, and linked component serials to finished units.",
+      "Staff can trace each returned unit back to the parts used in production."
+    ],
+    "vi": [
+      "Sản xuất và sửa chữa",
+      "Máy trả về có sê-ri thành phẩm. Bộ phận sửa chữa cần biết sê-ri từng linh kiện.",
+      "Tôi nhận yêu cầu khách hàng, làm duyệt định mức, quy đổi đơn vị và theo dõi hao hụt, đồng thời liên kết sê-ri linh kiện với thành phẩm.",
+      "Nhân viên có thể truy ngược từ thành phẩm cần sửa tới linh kiện đã dùng."
+    ]
+  },
+  {
+    "slug": "hr-payroll",
+    "date": "2026-04",
+    "skills": ["ERP", "Python", "Product"],
+    "flow": ["Clock", "Shift review", "Payroll"],
+    "keywords": "hr attendance salary payroll shift overtime cham cong luong nhan su tang ca",
+    "en": [
+      "Attendance & payroll",
+      "A shift can change after a supervisor confirms attendance.",
+      "I gathered HR requirements, connected attendance devices and worked on overtime checks and approval of earnings.",
+      "Payroll staff can identify edits that need review before they export payslips."
+    ],
+    "vi": [
+      "Chấm công và tính lương",
+      "Ca làm có thể thay đổi sau khi quản lý xác nhận công.",
+      "Tôi thu thập yêu cầu nhân sự, kết nối máy chấm công, làm kiểm tra tăng ca và phê duyệt thu nhập.",
+      "Bộ phận tiền lương nhận biết các chỉnh sửa cần rà soát trước khi xuất phiếu lương."
+    ]
+  },
+  {
+    "slug": "checkout-retries",
+    "date": "2026-08",
+    "skills": ["Flutter", "Python", "Product"],
+    "flow": ["Flutter", "Python API", "Receipt"],
+    "keywords": "mobile ios android pos shop lite retail manager payment retry checkout app di dong thanh toan ung dung hoa don",
+    "en": [
+      "Mobile apps · iOS & Android",
+      "The employee app brings HR and chat together. In Retail POS, losing a payment response creates a different risk.",
+      "I built approvals and chat in OneXEOS, worked on Retail Manager and Shop Lite, and kept the same payment identifier across Flutter retries.",
+      "The Python API can return the original receipt when the cashier retries a sale."
+    ],
+    "vi": [
+      "Ứng dụng iOS và Android",
+      "Ứng dụng nhân viên tích hợp nhân sự và chat. Với Retail POS, rủi ro phát sinh khi máy thu ngân mất phản hồi thanh toán.",
+      "Tôi làm phê duyệt và chat trên OneXEOS, tham gia Retail Manager và Shop Lite, đồng thời giữ nguyên mã thanh toán khi Flutter gửi lại yêu cầu.",
+      "API Python có thể trả lại hóa đơn gốc khi thu ngân thử lại."
+    ]
+  },
+  {
+    "slug": "mcp-permissions",
+    "date": "2026-10",
+    "skills": ["AI", "Python", "ERP"],
+    "flow": ["Assistant", "MCP", "ERP session"],
+    "keywords": "mcp connectors permissions access revoke tools read only phan quyen thu hoi",
+    "en": [
+      "MCP access controls",
+      "An assistant must respect the permissions of the person using it.",
+      "I built lookup tools, tested read-only sessions and connected assistant access to ERP session revocation.",
+      "A read-only connection blocks edits. Revoking the ERP session ends assistant access."
+    ],
+    "vi": [
+      "Phân quyền MCP",
+      "Trợ lý phải tuân theo quyền của người đang sử dụng.",
+      "Tôi xây công cụ tra cứu, kiểm thử phiên chỉ đọc và liên kết quyền của trợ lý với việc thu hồi phiên ERP.",
+      "Kết nối chỉ đọc chặn chỉnh sửa. Thu hồi phiên ERP cũng ngắt quyền của trợ lý."
+    ]
+  },
+  {
+    "slug": "internal-chat",
+    "date": "2026-11",
+    "skills": ["Flutter", "Product"],
+    "flow": ["OneXEOS", "Channel", "Handover"],
+    "keywords": "internal chat messaging team unread employee away reply handover noi bo nhan vien ban giao",
+    "en": [
+      "Internal chat",
+      "A shift handover can get buried in a busy conversation.",
+      "I implemented pinned messages, unread summaries, away replies and file previews in employee chat.",
+      "Employees can find handover notes and preview supporting documents inside the conversation."
+    ],
+    "vi": [
+      "Chat nội bộ",
+      "Nội dung bàn giao ca dễ bị trôi trong kênh chat nhiều tin nhắn.",
+      "Tôi làm ghim tin nhắn, tóm tắt tin chưa đọc, trả lời khi vắng mặt và xem trước tệp trong chat nhân viên.",
+      "Nhân viên có thể tìm ghi chú bàn giao và xem tài liệu ngay trong cuộc trò chuyện."
+    ]
+  },
+  {
+    "slug": "ticket-workflow",
+    "date": "",
+    "skills": ["Leadership", "AI"],
+    "flow": ["Specification", "Agent + tests", "Review"],
+    "keywords": "lead team leadership mentor ai agents process review workflow ticket automation quy trinh tu dong hoa",
+    "en": [
+      "AI-assisted delivery",
+      "A ticket needs a clear acceptance test before an AI agent changes code.",
+      "I designed a workflow where a reviewer approves the scope, the agent implements and tests the change, and a developer reviews the evidence.",
+      "The final decision stays with a human reviewer. For checkout, one acceptance check is a single receipt after retries."
+    ],
+    "vi": [
+      "Quy trình phát triển với AI",
+      "Ticket cần tiêu chí nghiệm thu rõ ràng trước khi AI sửa mã.",
+      "Tôi thiết kế quy trình để người duyệt chốt phạm vi, AI triển khai và kiểm thử, sau đó lập trình viên kiểm tra kết quả.",
+      "Người duyệt quyết định nghiệm thu. Với thanh toán, một tiêu chí là chỉ có một hóa đơn sau nhiều lần thử lại."
+    ]
+  }
+]

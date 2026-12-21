@@ -5,6 +5,8 @@ from urllib.parse import quote, urlsplit
 from wsgiref.simple_server import make_server
 
 from release import BASE, PAGES, public_files
+from portfolio_api import Services
+import json
 
 
 ROUTES = {f'{page}.html': '/' if page == 'index' else '/' + page for page in PAGES}
@@ -23,6 +25,8 @@ def render_site(origin):
         mime = mimetypes.guess_type(name)[0] or 'application/octet-stream'
         if name.endswith(('.py', '.txt')):
             mime = 'text/plain'
+        elif name.endswith('.webmanifest'):
+            mime = 'application/manifest+json'
         elif name.endswith('.js'):
             mime = 'text/javascript'
         if mime.startswith('text/'):
@@ -39,13 +43,22 @@ def api(path):
 
 def create_app(origin):
     site = render_site(origin)
+    services = Services(origin, site['/work.json'][1])
+    capabilities = '<meta name="portfolio-services" content="' + ' '.join(sorted(services.features)) + '"/>'
+    for route in ROUTES.values():
+        mime, html = site[route]
+        site[route] = mime, html.replace(b'</head>', capabilities.encode() + b'</head>', 1)
 
     def application(environ, start_response):
         path = environ['PATH_INFO']
         method = environ['REQUEST_METHOD']
         headers = [('X-Content-Type-Options', 'nosniff')]
         status = '200 OK'
-        if method not in ('GET', 'HEAD'):
+        if method == 'POST' and path in ('/api/contact','/api/events','/api/assistant'):
+            status, value = services.post(environ)
+            headers.append(('Cache-Control','no-store'))
+            result = ('application/json',json.dumps(value).encode())
+        elif method not in ('GET', 'HEAD'):
             status = '405 Method Not Allowed'
             headers.append(('Allow', 'GET, HEAD'))
             result = ('text/plain', b'Method not allowed')

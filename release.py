@@ -9,8 +9,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://nvs99bn.github.io/nvs99bn/'
-PAGES = set('index checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
+PAGES = set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FILES = {
+    'overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
+    *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
+    'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
     '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
     'dawn.css', 'type.css', 'notes.css', 'icons.css', 'language.js', 'vi.js',
     'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
@@ -52,7 +55,7 @@ def public_files():
             Links().feed(markup)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',markup,re.S)[1])
             canonical = BASE + ('' if name == 'index.html' else name[:-5])
-            if schema.get('mainEntity',schema)['url'] != canonical or f'rel="canonical" href="{canonical}"' not in markup:
+            if schema.get('mainEntity',schema).get('url',schema.get('url')) != canonical or f'rel="canonical" href="{canonical}"' not in markup:
                 raise ValueError(f'Invalid canonical URL in {name}')
             content = markup.encode()
         data[name] = content
