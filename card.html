@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaf3" />
+    <script src="theme.js?v=19"></script>
+    <title>Văn Sơn · VSean | Contact card</title>
+    <meta
+      name="description"
+      content="Văn Sơn, full-stack developer at OneXAPIs. Save my contact details and explore my ERP, Flutter and AI projects."
+    />
+    <meta property="og:title" content="Văn Sơn · Full-stack Developer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vsean.dev/card" />
+    <meta
+      property="og:description"
+      content="Find my work, save my contact details or share my profile."
+    />
+    <meta property="og:image" content="https://vsean.dev/assets/dawn/portfolio-card.png" />
+    <meta property="og:image:alt" content="Văn Sơn (VSean) · Full-stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://vsean.dev/card" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png" />
+    <link rel="stylesheet" href="type.css?v=2" />
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="card.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://vsean.dev/card",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://vsean.dev/#person",
+          "name": "Văn Sơn",
+          "alternateName": "VSean",
+          "url": "https://vsean.dev/card",
+          "jobTitle": "Full-stack Developer",
+          "email": "mailto:hello@vsean.dev",
+          "sameAs": [
+            "https://github.com/nvs99bn",
+            "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="viewport-edge top"></div>
+    <div class="viewport-edge bottom"></div>
+    <main>
+      <header>
+        <a href="./"
+          ><img src="assets/dawn/light-wordmark.svg" width="112" height="44" alt="VSean"
+        /></a>
+        <button id="language" lang="vi">VI</button
+        ><button id="theme" aria-label="Theme">
+          <i class="glyph glyph-sun" aria-hidden="true"></i>
+        </button>
+      </header>
+      <section>
+        <div class="bio">
+          <img
+            class="portrait"
+            src="https://vsean-card-assets.nvs99bn.workers.dev/van-son.png"
+            width="108"
+            height="108"
+            alt="Văn Sơn"
+          />
+          <div>
+            <h1>Văn Sơn<span>.</span></h1>
+            <strong>Full-stack Developer</strong><small>Bắc Ninh · Vietnam</small>
+          </div>
+        </div>
+        <p data-vi="Tôi xây dựng hệ thống ERP cho sản xuất và nhân sự tại OneXAPIs.">
+          I build manufacturing and HR software for the OneXAPIs ERP platform.
+        </p>
+        <div class="actions">
+          <a class="save" href="VSean.vcf" download="VSean.vcf"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="7" r="4" />
+              <path d="M2 21v-2a7 6 0 0 1 14 0v2M17 9h6m-3-3v6" /></svg
+            ><span data-vi="Lưu liên hệ">Save contact</span></a
+          >
+          <button id="share" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2" /></svg
+            ><span data-vi="Chia sẻ">Share</span>
+          </button>
+        </div>
+        <output role="status"></output>
+      </section>
+      <aside>
+        <button aria-label="QR · VSean" class="qr" aria-haspopup="dialog">
+          <img src="VSean-QR.png" width="230" height="230" alt="QR VSean" />
+        </button>
+        <button class="expand" aria-haspopup="dialog" data-vi="Phóng to QR ⤢">Show QR ⤢</button
+        ><a href="VSean-QR.png" download="VSean-QR.png" data-vi="Tải mã QR ↓">Download QR ↓</a>
+      </aside>
+      <section class="more">
+        <a class="project" href="https://run.vsean.dev/"
+          ><span class="signal" aria-hidden="true">◉</span
+          ><span
+            >Daily Run<small data-vi="Bản tin song ngữ tôi phát triển"
+              >My bilingual daily briefing</small
+            ></span
+          ><i class="glyph glyph-open"></i
+        ></a>
+        <nav>
+          <a href="mailto:hello@vsean.dev"><i class="glyph glyph-mail"></i>hello@vsean.dev</a>
+          <a href="overview"
+            ><i class="glyph glyph-flow"></i
+            ><span data-vi="Kinh nghiệm và dự án">Experience &amp; projects</span></a
+          >
+          <a href="VSean-CV.pdf"><i class="glyph glyph-doc"></i>CV (PDF)</a>
+        </nav>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/">LinkedIn ↗</a
+          ><a href="https://github.com/nvs99bn">GitHub ↗</a><a href="./">Portfolio ↗</a>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="qr-title">
+      <button id="close" aria-label="Close / Đóng">×</button
+      ><b id="qr-title" data-vi="Quét để xem hồ sơ">Scan to view profile</b
+      ><img src="VSean-QR.png" alt="QR VSean" /><a href="https://vsean.dev/card">vsean.dev/card</a>
+    </dialog>
+    <dialog id="options" aria-labelledby="share-head">
+      <button class="dismiss" aria-label="Close / Đóng">×</button
+      ><b id="share-head" data-vi="Chia sẻ danh thiếp">Share my card</b
+      ><button id="file" data-vi="Gửi danh thiếp có ảnh">Share card with photo</button
+      ><button id="link" data-vi="Chia sẻ liên kết">Share link</button><small>vsean.dev/card</small>
+    </dialog>
+    <script src="card.js"></script>
+  </body>
+</html>

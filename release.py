@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parent
 BASE = 'https://vsean.dev/'
 PROJECTS = read_projects()
 LIBRARY = render(BASE, PROJECTS)
-PAGES = {name[:-5] for name in LIBRARY} | set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
+PAGES = {name[:-5] for name in LIBRARY} | set('index card overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FEEDS = {name:feed(POSTS,BASE,lang) for name,lang in [('feed.xml','en'),('feed-vi.xml','vi')]}
 FILES = {
+    'card.css','card.js','VSean-QR.png','VSean.vcf',
     *FEEDS, 'journal.css','journal.js','journal-demos.js','journal-demos.css','assets/dawn/u18.svg',
     'library.js','library.css','theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
