@@ -34,11 +34,11 @@ html[data-theme] footer {
     background-color: var(--tone, #fffaf3);
   }
   .viewport-edge.top {
-    height: max(5px, var(--safe-top));
+    height: max(var(--edge-size, 5px), var(--safe-top));
     top: 0;
   }
   .viewport-edge.bottom {
-    height: max(5px, var(--safe-bottom));
+    height: max(var(--edge-size, 5px), var(--safe-bottom));
     bottom: 0;
   }
 }

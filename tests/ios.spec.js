@@ -176,3 +176,27 @@ test('every article and quick view preserve theme at both edges', async ({ page 
   await page.goBack();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'color');
 });
+
+test('Experience keeps the scroll position and refreshes both fixed edges on a dark phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 430, height: 775 });
+  await page.goto('/#experience');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.waitForTimeout(400);
+  const position = await page.evaluate(() => {
+    window.oldEdges = [...document.querySelectorAll('.viewport-edge')];
+    return scrollY;
+  });
+  await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'color');
+  await page.waitForFunction(() => window.oldEdges.every((edge) => !edge.isConnected));
+  await expect(page).toHaveURL(/#experience$/);
+  expect(await page.evaluate(() => scrollY)).toBe(position);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffcfab');
+  await checkEdgePixels(page);
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
+  );
+  await checkEdgePixels(page);
+});

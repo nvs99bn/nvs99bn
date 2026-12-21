@@ -31,12 +31,38 @@
               ? 4
               : 1;
   }
+  // Safari may retain the previous tint of a composited fixed layer after
+  // an in-place color change. Renew only the two decorative strips after
+  // navigation, never the snap container or its interactive descendants.
+  let edgeFrame = 0;
+  function refreshEdges() {
+    if (!matchMedia('(any-pointer: coarse), (max-width: 1024px)').matches) return;
+    cancelAnimationFrame(edgeFrame);
+    edgeFrame = requestAnimationFrame(() => {
+      for (const edge of document.querySelectorAll('body > .viewport-edge')) {
+        const next = edge.cloneNode(false);
+        next.style.backgroundColor = palettes[mode][section];
+        next.style.setProperty(
+          '--edge-size',
+          edge.style.getPropertyValue('--edge-size') === '6px' ? '5px' : '6px',
+        );
+        edge.replaceWith(next);
+      }
+    });
+  }
   function paint() {
     const tone = palettes[mode][section];
+    const changed = root.style.getPropertyValue('--tone') !== tone;
     root.dataset.theme = mode;
     root.style.colorScheme = mode === 'dark' ? 'dark' : 'light';
     root.style.setProperty('--tone', tone);
     document.querySelector('meta[name=theme-color]').content = tone;
+    if (changed && document.body) {
+      for (const edge of document.querySelectorAll('body > .viewport-edge')) {
+        edge.style.backgroundColor = tone;
+      }
+      refreshEdges();
+    }
     const frame = document.querySelector('#frame');
     if (frame) {
       frame.dataset.theme = mode;
@@ -77,6 +103,12 @@
     }
   };
   addEventListener('storage', sync);
-  addEventListener('pageshow', sync);
+  addEventListener('pageshow', () => {
+    sync();
+    refreshEdges();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshEdges();
+  });
   system.addEventListener('change', sync);
 })();
