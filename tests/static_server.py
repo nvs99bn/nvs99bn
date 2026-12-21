@@ -2,13 +2,22 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from release import LIBRARY
+from release import LIBRARY, FEEDS
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
 class PagesHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         key = self.path.split('?')[0].lstrip('/').removesuffix('.html')+'.html'
+        resource = self.path.split('?')[0].lstrip('/')
+        if resource in FEEDS:
+            body = FEEDS[resource]
+            self.send_response(200)
+            self.send_header('Content-Type','application/rss+xml; charset=utf-8')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if key not in LIBRARY:
             return super().do_GET()
         body = LIBRARY[key]

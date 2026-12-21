@@ -84,7 +84,7 @@
   }
   let loaded;
   const read = () => (loaded ??= fetch('work.json').then((r) => r.json()));
-  if (document.querySelector('article')) {
+  if (document.querySelector('article') && !document.body.classList.contains('library')) {
     read()
       .then((rows) => {
         const item = rows.find((x) => x.slug === currentPage);

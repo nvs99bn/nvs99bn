@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from articles import POSTS
+from journal_build import journal_pages, read_posts, TOPICS
+
+POSTS = read_posts()
 from fieldnotes import FLOWS
 
 
@@ -58,12 +60,27 @@ def render(base, projects):
             en, vn = slug, slug+'-vi'
             other = en if vi else vn
             url = base+route(slug)
-            title = title.split('|')[-1 if vi else 0]
-            desc = description.split('|')[-1 if vi else 0]
+            title = title if kind=='BlogPosting' else title.split('|')[-1 if vi else 0]
+            desc = description if kind=='BlogPosting' else description.split('|')[-1 if vi else 0]
             schema = {'@context':'https://schema.org','@type':kind,'url':url,'inLanguage':lang,
                       'name':title,'description':desc,'author':{'@type':'Person','name':'Nguyễn Văn Sơn','url':base,'@id':base+'#person'}}
             if published_on:
                 schema.update(headline=title,datePublished=published_on,image=base+'assets/dawn/portfolio-card.png')
+            journal = kind in ('BlogPosting','Blog')
+            extra_head = ''
+            extra_scripts = ''
+            if journal:
+                extra_head = f'<link rel="alternate" type="application/rss+xml" href="{route("feed")}.xml" title="VSean RSS"/><link rel="stylesheet" href="journal.css"/>'
+                extra_scripts = '<script src="journal.js"></script>'
+            if kind == 'Blog':
+                schema['blogPost'] = [{'@type':'BlogPosting','headline':pair[lang]['title'],'url':base+route(key)} for key,pair in POSTS.items()]
+            if kind == 'BlogPosting':
+                post=POSTS[slug][lang]
+                schema.update(dateModified=post.get("updated",post['date']),articleSection=TOPICS[post['topic']][vi],
+                              mainEntityOfPage=url,isPartOf={'@type':'Blog','url':base+route("blog")})
+                if '{{demo}}' in post['body']:
+                    extra_head += '<link rel="stylesheet" href="journal-demos.css"/>'
+                    extra_scripts += '<script src="journal-demos.js"></script>'
             data = json.dumps(schema,ensure_ascii=False).replace('<',r'\u003c')
             files[route(slug)+'.html'] = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"/>
@@ -82,19 +99,22 @@ def render(base, projects):
 <link rel="icon" href="assets/dawn/light-favicon.svg"/>
 <link rel="stylesheet" href="overview.css?v=3"/><link rel="stylesheet" href="type.css?v=2"/>
 <link rel="stylesheet" href="icons.css"/><link rel="stylesheet" href="library.css"/>
+{extra_head}
 <script type="application/ld+json">{data}</script>
-</head><body class="library">
+</head><body class="library{' journal' if journal else ''}" >
 <div class="viewport-edge top"></div><div class="viewport-edge bottom"></div>
 <header><a href="./"><img width="105" height="42" src="assets/dawn/light-wordmark.svg" alt="VSean"/></a>
 <a href="overview">{t('Quick view|Tổng quan')}</a>
 <a id="language" class="primary" href="{other}" hreflang="{'en' if vi else 'vi'}">{'EN' if vi else 'VI'}</a>
 <button id="theme" aria-label="{t('Theme|Giao diện')}"><i class="glyph glyph-sun" aria-hidden="true"></i></button></header>
-<nav aria-label="{t('Library|Thư viện')}">{link('engineering','Architecture|Kiến trúc')}{link('blog','Blog')}{link('projects','Personal projects|Dự án cá nhân') if projects else ''}</nav>
+<nav aria-label="{t('Library|Thư viện')}">{link('engineering','Architecture|Kiến trúc')}{link('blog','Journal|Nhật ký')}{link('projects','Personal projects|Dự án cá nhân') if projects else ''}</nav>
 <main>{body}</main>
 <footer><a href="./#ask">{t('Ask VSean|Hỏi VSean')} ↗</a><a href="mailto:hello@vsean.dev">hello@vsean.dev</a></footer>
-<script src="library.js"></script><script src="portfolio.js?v=7"></script></body></html>""".encode()
+<script src="library.js"></script>{extra_scripts}<script src="portfolio.js?v=7"></script></body></html>""".encode()
 
-        links = {flow:slug for slug,flow,*_ in POSTS}
+        links = {pair[lang]["flow"]:slug for slug,pair in POSTS.items() if pair[lang].get("flow")}
+        if links.keys() - {row[0] for row in FLOWS}:
+            raise ValueError("Unknown article workflow")
         notes = {key:note for key,note,*_ in FLOWS}
         diagrams = []
         for key,note,name,prompt,fault,steps in FLOWS:
@@ -119,18 +139,7 @@ def render(base, projects):
 <p class="fine">{t('Illustrative flows with fictional data. No live systems are connected.|Luồng minh họa với dữ liệu giả định. Không kết nối hệ thống thật.')}</p>
 <noscript>{''.join(f'<h2>{d["name"]}</h2><p>{d["prompt"]}</p><a href="{d["note"]}">{d["name"]} ↗</a>' for d in diagrams)}</noscript>
 <script type="application/json" id="flow-data">{flow_data}</script>""",'WebPage')
-        cards = []
-        for slug,flow,topic,day,title,desc,sections in POSTS:
-            cards.append(f'<a class="entry" href="{route(slug)}"><small>{t(topic)} · {day}</small><h2>{t(title)} ↗</h2><p>{t(desc)}</p></a>')
-            prose = ''.join('<h2>'+t(heading)+'</h2>'+''.join('<p>'+t(text)+'</p>' for text in paragraphs)
-                          for heading,*paragraphs in sections)
-            page(slug,title,desc,f"""<article><small>{t(topic)} · <time datetime="{day}">{day}</time> · Văn Sơn</small>
-<h1>{t(title)}</h1><p class="lead">{t(desc)}</p>{prose}
-<div class="reading"><a href="{route('engineering')}#{flow}">{t('Explore the flow|Xem sơ đồ')} ↗</a>
-<a href="{notes[flow]}">{t('Project note|Ghi chú dự án')} ↗</a></div></article>""",'BlogPosting',day)
-        title='Engineering blog|Blog kỹ thuật'
-        desc='Decisions behind the software I build, with examples you can check.|Những quyết định khi làm sản phẩm, kèm ví dụ để bạn kiểm chứng.'
-        page('blog',title,desc,f'<small>VSean / {t("Writing|Bài viết")}</small><h1>{t(title)}</h1><p class="lead">{t(desc)}</p><div class="entries">{"".join(cards)}</div>','Blog')
+        journal_pages(POSTS,page,lang,route,t)
         if projects:
             cards = []
             for row in projects:

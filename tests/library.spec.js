@@ -51,3 +51,41 @@ test('Daily Run offers a bilingual public demo without a repository link', async
     'https://run.vsean.dev/',
   );
 });
+
+test('Journal filters, language links, sections and interactive examples', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/blog');
+  await page.locator('[data-topic="product"]').click();
+  await expect(page.locator('.story:visible')).toHaveCount(1);
+  await page.click('#language');
+  await expect(page).toHaveURL(/blog-vi#product$/);
+  await page.locator('.featured-story').click();
+  await expect(page.locator('article')).toBeVisible();
+  await page.locator('.contents summary').click();
+  await page.locator('.contents details a').first().click();
+  await page.click('#language');
+  await expect(page).toHaveURL(/trace-a-repair#section-1$/);
+  for (const path of [
+    'trace-a-repair',
+    'retry-receipt-vi',
+    'overnight-ticket',
+    'aws-recovery',
+    'daily-run-vi',
+  ]) {
+    await page.goto('/' + path);
+    const first = await page.locator('.jd-result').innerText();
+    await page.locator('.jd-options button').last().click();
+    await expect(page.locator('.jd-result')).not.toHaveText(first);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      375,
+    );
+  }
+  for (const path of ['/feed.xml', '/feed-vi.xml']) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    expect(await response.text()).toContain('<rss');
+  }
+});

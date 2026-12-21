@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vsean.dev/</loc></url>
+  <url><loc>https://vsean.dev/aws-recovery</loc></url>
+  <url><loc>https://vsean.dev/aws-recovery-vi</loc></url>
   <url><loc>https://vsean.dev/blog</loc></url>
   <url><loc>https://vsean.dev/blog-vi</loc></url>
   <url><loc>https://vsean.dev/checkout-retries</loc></url>
+  <url><loc>https://vsean.dev/daily-run</loc></url>
+  <url><loc>https://vsean.dev/daily-run-vi</loc></url>
   <url><loc>https://vsean.dev/engineering</loc></url>
   <url><loc>https://vsean.dev/engineering-vi</loc></url>
   <url><loc>https://vsean.dev/eventbridge-billing</loc></url>

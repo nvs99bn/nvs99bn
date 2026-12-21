@@ -1,6 +1,7 @@
 """Create a static portfolio archive from an explicit set of public files."""
 import json
-from publishing import read_projects, render
+from publishing import POSTS, read_projects, render
+from journal_build import feed
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -13,7 +14,9 @@ BASE = 'https://vsean.dev/'
 PROJECTS = read_projects()
 LIBRARY = render(BASE, PROJECTS)
 PAGES = {name[:-5] for name in LIBRARY} | set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
+FEEDS = {name:feed(POSTS,BASE,lang) for name,lang in [('feed.xml','en'),('feed-vi.xml','vi')]}
 FILES = {
+    *FEEDS, 'journal.css','journal.js','journal-demos.js','journal-demos.css','assets/dawn/u18.svg',
     'library.js','library.css','theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
     'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
@@ -50,7 +53,7 @@ def public_files():
         path = ROOT / name
         if path.resolve() != path:
             raise ValueError(f'Unexpected symlink: {name}')
-        content = LIBRARY[name] if name in LIBRARY else path.read_bytes()
+        content = LIBRARY.get(name) or FEEDS.get(name) or path.read_bytes()
         if name=='overview.html' and PROJECTS:
             content = content.replace(b'<!-- personal-releases -->',b'<a href="projects" data-library>Personal projects</a>')
         if name=='llms.txt':

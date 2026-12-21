@@ -37,7 +37,11 @@ Ask searches bundled project notes in the browser. On https://vsean.dev/ visitor
 
 ## Publishing technical writing and personal projects
 
-Run `npm start` to preview the generated pages. Edit the paired English and Vietnamese text in `fieldnotes.py` and `articles.py`. Flow IDs stay stable for saved links such as `/engineering#checkout/3/fault`. Use fictional data only.
+Install dependencies with `python -m pip install -r requirements.txt` and `npm ci`. Run `npm start` to preview the site. Restart after editing content. Run `python -B release.py --sync` when adding or retiring URLs.
+
+Write paired `journal/<slug>.en.md` and `journal/<slug>.vi.md` files. Copy an existing JSON header between lines of three dashes. Match the date, topic, flow and project note in both versions. Use `updated` for revisions. Set both statuses to `published` to include them in the site, sitemap and localized feeds. Draft and archived posts stay off the site. Keep sensitive drafts outside this public repository.
+
+Use level-two headings for the table of contents. Markdown supports fenced code with language identifiers, tables and links. The optional standalone `{{demo}}` marker mounts a local illustration. Register new demos in `journal-demos.js` and the related reading list in `journal_build.py`. Use fictional data. Preserve flow IDs in `fieldnotes.py` for links such as `/engineering#checkout/3/fault`.
 
 Add public releases to the array in `projects.json`. Each entry needs `status` set to `released`, a unique lowercase hyphenated `slug`, a `released` date in YYYY-MM-DD format, and a public HTTPS link for `demo`. Add `source` only for a public repository. Set `stack` to a list of technology names. Provide `title`, `summary`, `contribution` and `evidence` as objects with nonempty `en` and `vi` strings. Describe a reproducible result in the evidence field. Only released entries generate pages. Draft and archived entries stay out of the website, but this repository is public. Keep private drafts outside it.
 

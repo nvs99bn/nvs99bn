@@ -7,7 +7,7 @@
 
 # Hi, I’m Văn Sơn
 
-[Quick view](https://vsean.dev/overview) · [Architecture Explorer](https://vsean.dev/engineering) · [Engineering blog](https://vsean.dev/blog)
+[Quick view](https://vsean.dev/overview) · [Architecture Explorer](https://vsean.dev/engineering) · [Engineering Journal](https://vsean.dev/blog)
 
 **Full-stack Developer at OneXAPIs**
 
