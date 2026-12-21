@@ -24,7 +24,7 @@ FILES = {
     'favicon.ico', '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'robots.txt', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
     'dawn.css', 'type.css', 'notes.css', 'icons.css', 'language.js', 'vi.js',
     'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
-    'assets/dawn/portfolio-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
+    'assets/dawn/portfolio-card.png','assets/dawn/contact-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
     'assets/dawn/light-mark.svg', 'assets/dawn/dark-mark.svg',
     'examples/checkout.py', 'examples/test_checkout.py', 'examples/sync_example.py', 'examples/test_sync.py',
     *[f'{name}.html' for name in PAGES],

@@ -6,7 +6,7 @@
   const lang = () => (document.documentElement.lang === 'vi' ? 'vi' : 'en');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const brand = document.querySelector('#logo img,header>a:first-child img');
-  if (brand) {
+  if (brand && !document.querySelector('.portrait')) {
     const apply = () => {
       const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
       const src =
@@ -61,6 +61,15 @@
     };
     let previous = document.querySelector('#frame') ? pageName() : currentPage;
     window.countVisit('view', previous);
+    if (currentPage === 'card') {
+      if (new URLSearchParams(location.search).get('src') === 'qr')
+        window.countVisit('view', 'card-qr');
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a[download="VSean.vcf"]')) window.countVisit('download', 'vcard');
+        if (e.target.closest('a[download="VSean-QR.png"]'))
+          window.countVisit('download', 'card-qr');
+      });
+    }
     addEventListener('stage', () => {
       const name = pageName();
       if (name !== previous) {

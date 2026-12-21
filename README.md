@@ -9,7 +9,7 @@
 
 I build ERP software and mobile apps at OneXAPIs. I work directly with customers in manufacturing and HR, then follow features from the first workflow sketch through release and maintenance.
 
-[Portfolio](https://vsean.dev/) · [CV](https://vsean.dev/VSean-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/) · [Email](mailto:hello@vsean.dev)
+[Portfolio](https://vsean.dev/) · [Contact card](https://vsean.dev/card) · [CV](https://vsean.dev/VSean-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/) · [Email](mailto:hello@vsean.dev)
 
 ## Try something I built
 

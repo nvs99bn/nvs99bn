@@ -32,6 +32,7 @@ Dates mark the earliest documented contribution to each area. In 2025 and 2026 S
 Hanoi University of Science and Technology (HUST) · Engineer’s Degree in Information Technology · K62. Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam.
 
 - [Portfolio](https://vsean.dev/)
+- [Contact card](https://vsean.dev/card) — Save Văn Sơn’s contact details (vCard), share a QR code or open his professional profiles.
 - [CV](https://vsean.dev/VSean-CV.pdf)
 - [GitHub](https://github.com/nvs99bn)
 - [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/)

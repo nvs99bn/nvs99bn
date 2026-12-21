@@ -109,9 +109,17 @@ test('metrics store only predefined actions and pages', async () => {
   assert.equal((await post('private', {}, 'contact')).status, 400);
   await post('form', { DNT: '1' }, 'contact');
   await post('accepted', {}, 'contact');
+  await post('card');
+  await post('card-qr');
+  await post('vcard', {}, 'download');
+  await post('photo', {}, 'share');
   assert.deepEqual(saved, [
     ['view', 'hr-payroll'],
     ['contact', 'accepted'],
+    ['view', 'card'],
+    ['view', 'card-qr'],
+    ['download', 'vcard'],
+    ['share', 'photo'],
   ]);
 });
 

@@ -66,6 +66,7 @@ photo.onclick = async () => {
   if (file) {
     try {
       await navigator.share({ files: [file] });
+      window.countVisit?.('share', 'photo');
       options.close();
       return;
     } catch (e) {
@@ -76,6 +77,7 @@ photo.onclick = async () => {
   a.href = photoURL;
   a.download = 'VSean.png';
   a.click();
+  window.countVisit?.('download', 'photo');
   options.close();
 };
 document.getElementById('link').onclick = async () => {
@@ -84,9 +86,11 @@ document.getElementById('link').onclick = async () => {
   try {
     if (navigator.share) {
       await navigator.share({ title: document.title, url });
+      window.countVisit?.('share', 'card');
       return;
     }
     await navigator.clipboard.writeText(url);
+    window.countVisit?.('share', 'card');
     output.textContent = lang === 'vi' ? 'Đã sao chép liên kết' : 'Profile link copied';
   } catch (e) {
     if (e.name !== 'AbortError') output.textContent = url;

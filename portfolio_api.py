@@ -106,7 +106,7 @@ class Services:
         text = payload.get('question','').strip()
         if action == 'events':
             event, target = payload.get('event'), payload.get('target')
-            allowed = {r['slug'] for r in self.rows} | {'home','overview','experience','team','ask','contact','cv'}
+            allowed = {r['slug'] for r in self.rows} | {'home','card-qr','vcard','photo','overview','experience','team','ask','contact','cv'}
             from release import PAGES
             allowed.update(PAGES)
             if event == 'contact':

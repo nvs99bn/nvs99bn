@@ -1015,6 +1015,7 @@ window.vietnamese = {
   'HR · Attendance · Payroll ·': 'Nhân sự · Chấm công · Lương ·',
 };
 Object.assign(window.vietnamese, {
+  'Contact card': 'Danh thiếp',
   'Quick view': 'Xem nhanh',
   'Copy step link': 'Chép liên kết bước này',
   'Link copied': 'Đã chép liên kết',
