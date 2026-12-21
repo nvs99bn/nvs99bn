@@ -127,7 +127,21 @@ export default {
       const matches = retrieve(await notes(), q, data.context);
       if (!matches.length) return reply(200, { sources: [] });
       if (!(await env.SITE_LIMIT.limit({ key: 'portfolio' })).success) return reply(429);
-      const facts = matches.map((x) => x[lang]);
+      // Keep the order comparison separate from the unrelated billing scheduler.
+      const syncCheck =
+        matches[0].slug === 'eventbridge-billing' &&
+        /step\s*functions?|order sync|sync orders|đồng bộ đơn|dong bo don/i.test(q) &&
+        !/eventbridge|billing|lập lịch|nhắc hạn/i.test(q);
+      const facts = syncCheck
+        ? [
+            [
+              'AWS Step Functions',
+              'Check order mappings without running a second synchronization.',
+              'Sơn listed executions and read the original inputs with the Step Functions API.',
+              'He compared order mappings against those past inputs without triggering a new sync.',
+            ],
+          ]
+        : matches.map((x) => x[lang]);
       const result = await env.AI.run(model, {
         messages: [
           {
@@ -145,7 +159,7 @@ export default {
       const answer = result.response?.trim();
       if (!answer || answer.length > 350 || /UNKNOWN|https?:|www\.|@/i.test(answer))
         return reply(503);
-      return reply(200, { answer, sources: matches.map((x) => x.slug) });
+      return reply(200, { answer, sources: matches.slice(0, facts.length).map((x) => x.slug) });
     } catch {
       return reply(503);
     }

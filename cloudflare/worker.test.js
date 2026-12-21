@@ -65,6 +65,21 @@ test('use public facts when offline and exclude unrelated questions', async (t) 
       },
     },
   };
+  const scoped = await worker.fetch(
+    request('How did he verify order sync with AWS Step Functions?'),
+    {
+      ...env,
+      AI: {
+        run: async (_, options) => {
+          const payload = options.messages[1].content;
+          assert.match(payload, /original inputs/);
+          assert.doesNotMatch(payload, /EventBridge/);
+          return { response: 'Step Functions' };
+        },
+      },
+    },
+  );
+  assert.deepEqual((await scoped.json()).sources, ['eventbridge-billing']);
   assert.equal((await worker.fetch(request('AWS'), unavailable)).status, 503);
 });
 
