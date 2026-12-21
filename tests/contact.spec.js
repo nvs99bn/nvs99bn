@@ -8,11 +8,17 @@ test('direct email requires a reply address and retains the draft until acceptan
   page,
 }) => {
   const host = 'https://vsean.dev/';
-  const posts = [];
+  const posts = [],
+    metrics = [];
   let result = 502;
   await page.route('**/*', async (route) => {
     const req = route.request(),
       url = req.url();
+    if (url.endsWith('/api/events')) {
+      const data = req.postDataJSON();
+      if (data.event === 'contact') metrics.push(data);
+      return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { ok: true } });
+    }
     if (url.startsWith(host)) {
       const response = await route.fetch({
         url: 'http://127.0.0.1:8765/' + url.slice(host.length),
@@ -62,6 +68,12 @@ test('direct email requires a reply address and retains the draft until acceptan
   await send.click();
   await expect(dialog.getByRole('status')).toHaveText('Đã gửi thư.');
   await expect(message).toHaveValue('');
+  await expect
+    .poll(() => metrics)
+    .toEqual([
+      { event: 'contact', target: 'form' },
+      { event: 'contact', target: 'accepted' },
+    ]);
   expect(posts).toHaveLength(4);
   expect(posts[0]).toMatchObject({
     website: '',

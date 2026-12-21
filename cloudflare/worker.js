@@ -139,8 +139,11 @@ export default {
     const data = await request.json().catch(() => null);
     if (path === '/api/contact') return contact(data, request, env, reply);
     if (path === '/api/events') {
-      if (!['view', 'case', 'share', 'download'].includes(data?.event) || !pages.has(data.target))
-        return reply(400);
+      const valid =
+        data?.event === 'contact'
+          ? ['form', 'accepted', 'gmail', 'mailto', 'linkedin'].includes(data.target)
+          : ['view', 'case', 'share', 'download'].includes(data?.event) && pages.has(data.target);
+      if (!valid) return reply(400);
       if (request.headers.get('DNT') === '1' || request.headers.get('Sec-GPC') === '1')
         return reply(200);
       try {

@@ -33,6 +33,7 @@
       return;
     }
     if (uncertain === fingerprint() && !confirm(window.localize(duplicateWarning))) return;
+    window.countVisit?.('contact', webmail ? 'gmail' : 'mailto');
     if (webmail) {
       const params = new URLSearchParams({
         view: 'cm',
@@ -91,6 +92,7 @@
     }
     if (!send.disabled && !direct) status.textContent = '';
     dialog.showModal();
+    window.countVisit?.('contact', 'form');
     if (direct && status.textContent) status.scrollIntoView({ block: 'nearest' });
     else if (matchMedia('(pointer: fine)').matches) question.focus();
   });
@@ -171,6 +173,7 @@
         if (res.status !== 201 || (hosted && (await res.json()).accepted !== true)) throw Error();
         uncertain = '';
         form.reset();
+        if (direct) window.countVisit?.('contact', 'accepted');
         if (direct) feedback('Message sent.', 'success');
         else status.textContent = 'Saved to the private inbox on this computer.';
       } catch {

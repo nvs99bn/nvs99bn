@@ -107,7 +107,10 @@ class Services:
         if action == 'events':
             event, target = payload.get('event'), payload.get('target')
             allowed = {r['slug'] for r in self.rows} | {'home','overview','experience','team','ask','contact','cv'}
-            if event not in ('view','case','download','share') or target not in allowed:
+            if event == 'contact':
+                if target not in ('form','accepted','gmail','mailto','linkedin'):
+                    return '400 Bad Request', {}
+            elif event not in ('view','case','download','share') or target not in allowed:
                 return '400 Bad Request', {}
         elif action == 'contact':
             reply = payload.get('reply','')

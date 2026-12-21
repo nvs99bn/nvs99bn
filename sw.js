@@ -1,6 +1,6 @@
 // Cache only same-origin public assets. Forms, API responses and questions stay out.
 const prefix = 'vsean-' + self.registration.scope;
-const version = prefix + '-09';
+const version = prefix + '-10';
 const base = new URL(self.registration.scope);
 const essentials = [
   './',
@@ -33,7 +33,7 @@ const essentials = [
   'theme.js',
   'overview.js?v=3',
   'overview.css?v=3',
-  'portfolio.js?v=5',
+  'portfolio.js?v=6',
   'work.json',
   'dawn.js?v=5',
   'dawn.css?v=6',
@@ -45,7 +45,7 @@ const essentials = [
   'sculpture.js',
   'desk.js',
   'lab.js',
-  'message.js?v=7',
+  'message.js?v=8',
   'journey.js',
   'VSean-CV.pdf',
   'assets/dawn/desk.webp',

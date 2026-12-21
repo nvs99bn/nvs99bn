@@ -15,7 +15,7 @@ switching DNS. The server redirects old article links to extensionless URLs.
 
 ## Optional services
 
-GitHub Pages runs local search and opens email drafts. For same-origin JSON
+GitHub Pages uses local search, email drafts and the Cloudflare services below. For same-origin JSON
 POST requests on the Python host, set `PORTFOLIO_DB` to a writable, persistent
 SQLite file outside the checkout and restart the app. This enables daily totals
 at `/api/events` and shared rate limits. Run `python portfolio_api.py` with the
@@ -56,7 +56,10 @@ a billing cap. API failures fall back to local lookup.
 
 The production Pages origin sends a predefined event type and public page slug
 to `/api/events`. The browser skips this for DNT or GPC. D1 stores daily counts
-in UTC. A CV download event measures a click. No questions, IP addresses or job
+in UTC. A CV download event measures a click. Contact targets distinguish dialog opens
+(`form`), Gmail or mail app launches (`gmail`, `mailto`), LinkedIn clicks
+(`linkedin`) and submissions accepted by the delivery service (`accepted`).
+These are browser events, including test traffic, not unique people or inbox receipts. No questions, IP addresses or job
 descriptions are written to this table. Use the read-only query below to inspect
 totals with an authenticated Wrangler session.
 

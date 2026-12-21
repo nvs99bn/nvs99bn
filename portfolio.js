@@ -52,6 +52,9 @@
       }
     });
     document.addEventListener('click', (e) => {
+      if (e.target.closest('a[href^="mailto:"]')) window.countVisit('contact', 'mailto');
+      if (e.target.closest('a[href^="https://www.linkedin.com/in/"]'))
+        window.countVisit('contact', 'linkedin');
       if (e.target.closest('a[href$="VSean-CV.pdf"]')) window.countVisit('download', 'cv');
     });
   }
