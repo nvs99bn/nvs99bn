@@ -13,7 +13,7 @@
   const skills = ['All', ...new Set(work.flatMap((row) => row.skills))];
   let selected = work.find((row) => row.slug === location.hash.slice(1)) || work[0],
     skill = 'All',
-    step = 1;
+    step = 0;
   const stages = ['Problem', 'My decision', 'Outcome'];
   const translated = {
     Question: 'Câu hỏi',
@@ -75,7 +75,7 @@
           skill = key;
           const rows = work.filter((x) => key === 'All' || x.skills.includes(key));
           if (!rows.includes(selected)) selected = rows[0];
-          step = 1;
+          step = 0;
           render();
           $('#filters').children[skills.indexOf(key)].focus({ preventScroll: true });
           selectLink();
@@ -91,7 +91,7 @@
           const values = r[vi() ? 'vi' : 'en'];
           const item = make('button', '');
           item.className = 'pick';
-          item.setAttribute('aria-pressed', r === selected);
+          item.setAttribute('aria-current', r === selected);
           item.append(
             make(
               'time',
@@ -103,8 +103,8 @@
           );
           item.onclick = () => {
             selected = r;
-            step = 1;
-            for (const card of list.children) card.setAttribute('aria-pressed', item === card);
+            step = 0;
+            for (const card of list.children) card.setAttribute('aria-current', item === card);
             system();
             selectLink();
             if (list.scrollWidth > list.clientWidth)
@@ -113,7 +113,7 @@
           return item;
         }),
     );
-    const card = list.querySelector('[aria-pressed=true]');
+    const card = list.querySelector('[aria-current=true]');
     list.scrollLeft = card.offsetLeft - list.firstElementChild.offsetLeft;
     system();
   }

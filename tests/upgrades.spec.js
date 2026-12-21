@@ -13,11 +13,16 @@ test('a copied step restores the right point in the project', async ({ page }) =
 test('quick view opens the associated project in both languages', async ({ page }) => {
   await page.goto('/overview#manufacturing');
   await expect(page.locator('#read')).toHaveAttribute('href', 'manufacturing');
+  const first = page.locator('#layers button').first();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#detail b')).toHaveText('Problem');
   await page.locator('#layers button').last().click();
   await expect(page.locator('#explore')).toHaveAttribute('href', './#manufacturing/3');
   await page.locator('#language').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  await expect(page.locator('#layers button').last()).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#filters button').filter({ hasText: 'AWS' }).click();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#read')).toHaveAttribute('href', 'eventbridge-billing');
   await page.locator('#read').click();
   await expect(page.locator('.decision p')).toHaveCount(3);
@@ -90,9 +95,14 @@ test('selected project dates and skills remain readable on hover in every theme'
   await expect(cards).toHaveCount(9);
   for (let i = 0; i < 3; i++) {
     for (const card of await cards.all()) {
+      await page
+        .locator('#layers button')
+        .nth(1)
+        .evaluate((el) => el.click());
       await card.hover();
       await card.click();
-      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      await expect(card).toHaveAttribute('aria-current', 'true');
+      await expect(page.locator('#layers button').first()).toHaveAttribute('aria-pressed', 'true');
       const contrast = await card.evaluate((node) => {
         const luminosity = (color) =>
           color

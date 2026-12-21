@@ -152,13 +152,13 @@ dl {
   border-radius: 0;
   align-items: baseline;
 }
-.pick[aria-pressed='true'],
-.pick:hover,
-.pick:focus-visible {
+#projects .pick[aria-current='true'],
+#projects .pick:hover,
+#projects .pick:focus-visible {
   background: var(--card);
   color: var(--ink);
 }
-.pick[aria-pressed='true'] {
+#projects .pick[aria-current='true'] {
   box-shadow: inset 3px 0 var(--accent);
 }
 .pick strong {
@@ -178,6 +178,7 @@ dl {
   color: var(--soft);
 }
 .pick time {
+  color: var(--accent);
   font-size: 12px;
 }
 #system {

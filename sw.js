@@ -1,6 +1,6 @@
 // Cache only same-origin public assets. Forms, API responses and questions stay out.
 const prefix = 'vsean-' + self.registration.scope;
-const version = prefix + '-03';
+const version = prefix + '-04';
 const base = new URL(self.registration.scope);
 const essentials = [
   './',
@@ -31,8 +31,8 @@ const essentials = [
   'assets/dawn/dark-mark.svg',
   'overview',
   'theme.js',
-  'overview.js',
-  'overview.css?v=2',
+  'overview.js?v=3',
+  'overview.css?v=3',
   'portfolio.js',
   'work.json',
   'dawn.js?v=4',
@@ -53,7 +53,15 @@ const essentials = [
   'site.webmanifest',
 ];
 self.addEventListener('install', (event) =>
-  event.waitUntil(caches.open(version).then((cache) => cache.addAll(essentials))),
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(version);
+      await cache.addAll(
+        essentials.map((path) => new Request(new URL(path, base), { cache: 'reload' })),
+      );
+      await self.skipWaiting();
+    })(),
+  ),
 );
 self.addEventListener('activate', (event) =>
   event.waitUntil(
@@ -78,7 +86,10 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(version);
       try {
-        const res = await fetch(req);
+        const overview = /^overview(?:\.html|\.css|\.js)?$/.test(
+          url.pathname.slice(base.pathname.length),
+        );
+        const res = await fetch(req, overview ? { cache: 'no-cache' } : undefined);
         if (
           (!url.search || /^\?v=\d+$/.test(url.search)) &&
           res.ok &&
