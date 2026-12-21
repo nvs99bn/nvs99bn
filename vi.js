@@ -1,5 +1,7 @@
 // Vietnamese copy keyed by the original English text.
 window.vietnamese = {
+  'I review code across all OneXAPIs projects. My contributions to Storefront and Web Builder were limited to code review.':
+    'Tôi rà soát mã nguồn cho tất cả dự án tại OneXAPIs. Với Storefront và Web Builder, tôi chỉ tham gia rà soát mã.',
   'Engineering blog': 'Blog kỹ thuật',
   'Architecture Explorer': 'Khám phá kiến trúc',
   'I built Daily Run, a Vietnamese daily briefing with a bilingual reading mode, using Cloudflare Workers, Workers AI and KV.':

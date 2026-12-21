@@ -528,8 +528,8 @@ async function ask(q) {
     ],
     [/\b(store ?front|web ?builder)\b/, data.at(-1)[3]],
     [
-      /\b(code reviews?|review code|reviewing code|review projects|projects do you review|duyet code)\b/,
-      data[9][3],
+      /\b(code reviews?|review code|reviewing code|review projects|projects do you review|duyet code|review nhung du an|ra soat ma)\b/,
+      'I review code across all OneXAPIs projects. My contributions to Storefront and Web Builder were limited to code review.',
     ],
     [
       /\b(hust|k62|ltu|education|university|degree|study|college|bach khoa|hoc van|tot nghiep|chuyen nganh)\b/,
