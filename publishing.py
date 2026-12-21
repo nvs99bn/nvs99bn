@@ -85,7 +85,7 @@ def render(base, projects):
             files[route(slug)+'.html'] = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#fffaf3"/><script src="theme.js"></script>
+<meta name="theme-color" content="#fffaf3"/><script src="theme.js?v=19"></script>
 <title>{escape(title)} · VSean</title><meta name="description" content="{escape(desc)}"/>
 <link rel="canonical" href="{url}"/>
 <link rel="alternate" hreflang="en" href="{base+en}"/>
