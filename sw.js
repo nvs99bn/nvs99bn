@@ -1,9 +1,11 @@
 // Cache only same-origin public assets. Forms, API responses and questions stay out.
 const prefix = 'vsean-' + self.registration.scope;
-const version = prefix + '-18';
+const version = prefix + '-19';
 const base = new URL(self.registration.scope);
 const essentials = [
   './',
+  'favicon.ico',
+  'assets/dawn/app-192.png',
   'checkout-retries',
   'eventbridge-billing',
   'hr-payroll',

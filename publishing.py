@@ -96,7 +96,7 @@ def render(base, projects):
 <meta property="og:url" content="{url}"/><meta property="og:type" content="{'article' if published_on else 'website'}"/>
 <meta property="og:image" content="{base}assets/dawn/portfolio-card.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="assets/dawn/light-favicon.svg"/>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png"/>
 <link rel="stylesheet" href="overview.css?v=3"/><link rel="stylesheet" href="type.css?v=2"/>
 <link rel="stylesheet" href="icons.css"/><link rel="stylesheet" href="library.css"/>
 {extra_head}

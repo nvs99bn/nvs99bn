@@ -2315,3 +2315,39 @@ html.snap:has(dialog[open]) {
     padding-inline: 8px;
   }
 }
+
+#swipe-tip {
+  position: absolute;
+  z-index: 2;
+  inset: 4px 0 auto;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px;
+  background: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: 20px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 650;
+  pointer-events: none;
+}
+html:lang(en) #swipe-tip [lang='vi'],
+html:lang(vi) #swipe-tip [lang='en'] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #swipe-tip span:first-child {
+    display: inline-block;
+    animation: suggest-swipe 0.8s ease-in-out 2 alternate;
+  }
+}
+@keyframes suggest-swipe {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}

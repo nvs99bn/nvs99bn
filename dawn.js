@@ -1106,3 +1106,33 @@ function openSection() {
 }
 addEventListener('hashchange', openSection);
 openSection();
+
+// Make horizontal navigation discoverable without blocking the 3D canvas.
+(function introduceSwipe() {
+  if (!matchMedia('(pointer: coarse)').matches || current !== 0) return;
+  const key = 'vsean.swipe-seen';
+  try {
+    if (localStorage.getItem(key)) return;
+  } catch {}
+  const tip = document.createElement('div');
+  tip.id = 'swipe-tip';
+  tip.innerHTML =
+    '<span aria-hidden="true">↔</span> <span lang="en">Swipe the text to change steps</span><span lang="vi">Vuốt ngang phần chữ để đổi bước</span>';
+  const dismiss = () => {
+    clearTimeout(timer);
+    tip.remove();
+    removeEventListener('pointerdown', dismiss);
+    removeEventListener('hashchange', dismiss);
+  };
+  const timer = setTimeout(() => {
+    if (current !== 0 || document.hidden || document.querySelector('dialog[open], nav.open'))
+      return dismiss();
+    document.querySelector('#visual').append(tip);
+    try {
+      localStorage.setItem(key, '1');
+    } catch {}
+    setTimeout(dismiss, 4600);
+  }, 950);
+  addEventListener('pointerdown', dismiss);
+  addEventListener('hashchange', dismiss);
+})();

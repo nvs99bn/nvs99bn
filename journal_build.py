@@ -24,10 +24,11 @@ TOPICS = {
 }
 FEATURE = "trace-a-repair"
 RELATED = {
+    "mcp-payroll": ["overnight-ticket", "trace-a-repair"],
     "trace-a-repair": ["overnight-ticket", "aws-recovery"],
     "daily-run": ["aws-recovery", "retry-receipt"],
     "aws-recovery": ["retry-receipt", "daily-run"],
-    "overnight-ticket": ["trace-a-repair", "daily-run"],
+    "overnight-ticket": ["mcp-payroll", "trace-a-repair"],
     "retry-receipt": ["aws-recovery", "overnight-ticket"],
 }
 

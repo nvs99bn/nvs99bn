@@ -37,6 +37,46 @@
       .join('') +
     '</div>';
   const demos = {
+    'mcp-payroll': {
+      title: t('Can this call reach payroll?', 'Yêu cầu có đến được dịch vụ tính lương?'),
+      context: t(
+        'The same chat stays open. Try another request.',
+        'Giữ nguyên cửa sổ chat và thử một yêu cầu khác.',
+      ),
+      options: [
+        t('Read count', 'Đếm số khoản'),
+        t('Approve payroll', 'Duyệt lương'),
+        t('Read after sign-out', 'Đọc sau đăng xuất'),
+      ],
+      draw(i) {
+        const active = i !== 2;
+        return [
+          steps([
+            ['sheet', t('Request', 'Yêu cầu'), i === 1 ? t('Approve', 'Duyệt') : t('Count', 'Đếm')],
+            [
+              'layers',
+              t('ERP session', 'Phiên ERP'),
+              active ? t('Read only', 'Chỉ đọc') : t('Revoked', 'Đã thu hồi'),
+            ],
+            [i ? 'block' : 'check', t('Payroll calls', 'Số lần gọi'), i ? '0' : '1'],
+          ]),
+          [
+            t(
+              'Four entries need review in branch B. No salary details were returned.',
+              'Chi nhánh B còn bốn khoản. Kết quả không chứa mức lương từng người.',
+            ),
+            t(
+              'The session allows summaries only. No approval was recorded.',
+              'Phiên chỉ cho xem số tổng hợp. Bảng lương chưa được duyệt.',
+            ),
+            t(
+              'Sign in again to refresh the count. Four was the previous result.',
+              'Đăng nhập lại để cập nhật. Bốn là số liệu của lần xem trước.',
+            ),
+          ][i],
+        ];
+      },
+    },
     'trace-a-repair': {
       title: t('Which unit needs an inspection?', 'Máy nào cần kiểm tra?'),
       context: t(

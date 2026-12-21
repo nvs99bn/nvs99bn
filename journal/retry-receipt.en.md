@@ -50,3 +50,11 @@ python examples/checkout.py
 ```
 
 Look for `created again = False` on the second attempt. The script uses its own sample IDs and tests a change to 130,000 VND. Its evidence stops at the local receipt. A real payment integration also needs a provider reference and a way to reconcile an uncertain result before the cashier can safely try again.
+
+## A restart test for Flutter on iOS and Android
+
+I’d run the same scenario on both platforms with a fake checkout API. Let the server commit receipt R17, hold its response, then terminate the app process. A widget rebuild alone leaves in-memory state alive and misses this failure.
+
+On a cold start the app should find A42 in durable storage, scoped to the store and order. I’d open order 42 while offline first. The screen should show that confirmation is pending and keep the cashier from starting a second charge. Once connected, the app can look up A42 and display R17.
+
+One more test catches a race. Switch to order 43 before the lookup finishes, then release the response. The app may update the record for 42. The screen for 43 must stay unpaid. I’d assert both the stored result and the visible order number, because a correct ledger can still produce a misleading screen.

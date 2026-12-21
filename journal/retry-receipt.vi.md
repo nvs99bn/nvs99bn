@@ -50,3 +50,11 @@ python examples/checkout.py
 ```
 
 Hãy tìm dòng `created again = False` ở lần gửi thứ hai. Chương trình dùng bộ mã mẫu riêng, thử đổi giá thành 130.000 đồng và chỉ kiểm chứng việc ghi biên lai nội bộ. Khi tích hợp thanh toán thật, còn cần mã giao dịch của đối tác và cách đối soát kết quả chưa rõ trước khi cho thu ngân thử lại.
+
+## Kiểm thử khởi động lại Flutter trên iOS và Android
+
+Tôi sẽ chạy cùng một kịch bản trên cả hai nền tảng với API thanh toán giả lập. Cho máy chủ ghi biên lai R17, giữ lại phản hồi rồi tắt hẳn tiến trình ứng dụng. Nếu chỉ dựng lại widget, dữ liệu trong bộ nhớ có thể vẫn còn và bài thử sẽ bỏ sót lỗi.
+
+Khi khởi động lại, ứng dụng cần tìm được A42 trong bộ nhớ lưu bền theo cửa hàng và đơn hàng. Tôi sẽ mở đơn 42 khi máy chưa có mạng. Màn hình cần báo đang chờ xác nhận và ngăn thu ngân thu tiền lần nữa. Khi có mạng, ứng dụng tra cứu A42 rồi hiển thị R17.
+
+Còn một tình huống dễ bỏ sót. Hãy chuyển sang đơn 43 trước khi tra cứu xong rồi mới cho phản hồi về. Ứng dụng có thể cập nhật bản ghi của đơn 42, nhưng đơn 43 trên màn hình vẫn phải ở trạng thái chưa thanh toán. Tôi sẽ kiểm tra cả dữ liệu đã lưu lẫn số đơn đang hiển thị vì sổ giao dịch đúng vẫn có thể đi kèm một màn hình gây hiểu nhầm.

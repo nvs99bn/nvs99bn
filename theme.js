@@ -73,7 +73,6 @@
     paint();
     const button = document.querySelector('#theme');
     if (!button) return;
-    document.querySelector('link[rel=icon]').href = 'assets/dawn/' + mode + '-favicon.svg';
     button.querySelector('.glyph').className =
       'glyph glyph-' + { light: 'sun', dark: 'moon', color: 'dusk' }[mode];
     button.title = 'Theme: ' + mode + ' · Switch to ' + modes[(modes.indexOf(mode) + 1) % 3];

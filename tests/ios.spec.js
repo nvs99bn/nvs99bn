@@ -154,6 +154,8 @@ test('every article and quick view preserve theme at both edges', async ({ page 
     'retry-receipt',
     'trace-a-repair-vi',
     'overnight-ticket',
+    'mcp-payroll',
+    'mcp-payroll-vi',
     ...(await (await fetch('work.json')).json()).map((x) => x.slug),
   ]);
   for (const name of pages) {
@@ -199,4 +201,19 @@ test('Experience keeps the scroll position and refreshes both fixed edges on a d
     window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
   );
   await checkEdgePixels(page);
+});
+
+test('Touch navigation tip appears once and theme changes keep the search icon stable', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#swipe-tip')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('#swipe-tip [lang=en]')).toBeVisible();
+  await page.locator('#theme').tap();
+  await expect(page.locator('#swipe-tip')).toHaveCount(0);
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href', 'assets/dawn/app-192.png');
+  await page.reload();
+  await page.waitForTimeout(1300);
+  await expect(page.locator('#swipe-tip')).toHaveCount(0);
 });

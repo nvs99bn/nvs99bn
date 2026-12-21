@@ -36,6 +36,10 @@ Hanoi University of Science and Technology (HUST) · Engineer’s Degree in Info
 - [GitHub](https://github.com/nvs99bn)
 - [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/)
 
+## MCP and ERP access
+
+[Session revocation example](https://vsean.dev/mcp-payroll) · [Bản tiếng Việt](https://vsean.dev/mcp-payroll-vi). A fictional payroll scenario illustrates the distinction between a past chat answer and a new authorized tool call.
+
 ## Independent writing and diagrams
 
 [Engineering Journal](https://vsean.dev/blog) and [Nhật ký kỹ thuật](https://vsean.dev/blog-vi) contain worked examples by Văn Sơn. [Architecture Explorer](https://vsean.dev/engineering) uses fictional records to explain failure handling. These are illustrative examples, not published OneXAPIs architecture or performance measurements.

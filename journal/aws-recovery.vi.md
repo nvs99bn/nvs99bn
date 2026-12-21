@@ -40,3 +40,19 @@ Nếu giao dịch quá hạn, kết quả vẫn chưa rõ. Dấu xác nhận đ�
 Hàng đợi lỗi cho tôi thời gian điều tra. Điều đó cũng có nghĩa là một sự kiện có thể quay lại rất muộn. Nếu dấu xác nhận đã hết hạn trước khi chạy lại, hệ thống có thể cộng trùng.
 
 Tôi sẽ giữ một ca kiểm thử gửi E7 hai lần rồi gửi E8, một phiếu nhập khác cũng có ba sản phẩm. Số tồn mong đợi lần lượt là **13, 13, 16**. Bước cuối giúp phát hiện một lỗi dễ mắc khi lọc trùng. Hai phiếu nhập hợp lệ hoàn toàn có thể có cùng số lượng.
+
+## AWS Lambda cần thử lại phần tử nào?
+
+Ở lần thử thứ hai, tôi đưa ba sự kiện kho độc lập vào cùng một lô SQS. E7 đã được ghi nhận, E8 có số lượng sai định dạng, E9 là một lần nhập mới. Trong ví dụ này, tôi dùng hàng đợi tiêu chuẩn và bật trả kết quả lỗi từng phần trên cấu hình kết nối SQS với Lambda.
+
+| Sự kiện | Kết quả kiểm tra | Xử lý mong đợi |
+| --- | --- | --- |
+| E7 | Trùng mã và nội dung | Xác nhận, giữ nguyên tồn kho |
+| E8 | Số lượng không hợp lệ | Báo lỗi bằng mã tin nhắn SQS của E8 |
+| E9 | Mã mới | Cộng kho một lần rồi xác nhận |
+
+Hai loại mã đảm nhiệm hai việc khác nhau. Mã sự kiện nghiệp vụ giúp quyết định có cộng kho hay không. **Mã tin nhắn SQS** cho Lambda biết lần giao nào thất bại. Nếu hàm dừng đột ngột và cả lô được gửi lại, bản ghi sự kiện vẫn phải ngăn E7 và E9 bị cộng hai lần.
+
+Với hàng đợi FIFO cần giữ thứ tự, tôi sẽ dừng ngay ở lỗi đầu tiên và báo lại cả phần tử lỗi lẫn các phần tử chưa xử lý. Chạy E9 quá sớm có thể khiến một phiếu điều chỉnh được áp dụng trước phiếu gốc.
+
+[Tài liệu AWS về xử lý lỗi từng phần trong lô SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)

@@ -20,7 +20,7 @@ FILES = {
     'library.js','library.css','theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
     'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
-    '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'robots.txt', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
+    'favicon.ico', '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'robots.txt', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
     'dawn.css', 'type.css', 'notes.css', 'icons.css', 'language.js', 'vi.js',
     'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
     'assets/dawn/portfolio-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
@@ -62,6 +62,8 @@ def public_files():
             markup = content.decode().replace('<script data-legacy src="legacy.js"></script>', '')
             if 'data-legacy' in markup or 'local-inbox' in markup:
                 raise ValueError(f'Preview markup in {name}')
+            if 'rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png"' not in markup:
+                raise ValueError(f'Missing stable favicon: {name}')
             Links().feed(markup)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',markup,re.S)[1])
             canonical = BASE + ('' if name == 'index.html' else name[:-5])

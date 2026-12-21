@@ -14,9 +14,10 @@
       name="description"
       content="Văn Sơn (VSean), full-stack developer at OneXAPIs in Vietnam. Manufacturing, HR, integrations, Flutter and MCP."
     />
+    <meta property="og:site_name" content="VSean" />
     <meta property="og:title" content="VSean · Văn Sơn — Full-stack Developer" />
     <meta property="og:image" content="https://vsean.dev/assets/dawn/portfolio-card.png" />
-    <link rel="icon" href="assets/dawn/light-favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/dawn/app-192.png" />
     <link rel="apple-touch-icon" href="assets/dawn/favicon-180.png" />
     <link
       rel="preload"
@@ -64,6 +65,12 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://vsean.dev/#website",
+          "name": "VSean",
+          "url": "https://vsean.dev/"
+        },
         "mainEntity": {
           "@type": "Person",
           "@id": "https://vsean.dev/#person",

@@ -74,6 +74,8 @@ test('Journal filters, language links, sections and interactive examples', async
     'overnight-ticket',
     'aws-recovery',
     'daily-run-vi',
+    'mcp-payroll',
+    'mcp-payroll-vi',
   ]) {
     await page.goto('/' + path);
     const first = await page.locator('.jd-result').innerText();

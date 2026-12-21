@@ -12,6 +12,7 @@ const pages = new Set([
     'retry-receipt',
     'trace-a-repair',
     'overnight-ticket',
+    'mcp-payroll',
   ].flatMap((slug) => [slug, slug + '-vi']),
   'projects',
   'projects-vi',

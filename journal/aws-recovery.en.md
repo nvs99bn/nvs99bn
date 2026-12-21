@@ -40,3 +40,19 @@ If the transaction times out, the result is uncertain. A matching committed mark
 A dead-letter queue gives me time to inspect a failure. It also creates a longer window in which a duplicate can arrive. If markers expire before a later replay, the guard can disappear.
 
 I’d keep a test that sends E7 twice and then sends a distinct E8 for another three units. The expected sequence is **13, 13, 16**. The last step catches a tempting mistake in duplicate detection. Two legitimate deliveries can contain exactly the same quantity.
+
+## Which item should an AWS Lambda retry?
+
+For a second test I’d put three independent stock events in one SQS batch. E7 has already been applied, E8 has a malformed quantity, and E9 is a new delivery. I’d enable partial batch responses on the SQS event source mapping for this example with a standard queue.
+
+| Event | Ledger check | Expected action |
+| --- | --- | --- |
+| E7 | Same ID and payload | Acknowledge without adding stock |
+| E8 | Invalid quantity | Report its SQS message ID as failed |
+| E9 | New ID | Apply once and acknowledge |
+
+Two identifiers have different jobs here. I use the business event ID to decide whether stock should move. I return the **SQS message ID** to tell Lambda which delivery failed. If the entire invocation crashes, I still want the ledger to protect E7 and E9 when the batch returns.
+
+For a FIFO queue with ordered updates I’d stop on the first failure and report the failed and unprocessed items. Processing E9 early could apply a later correction before its original entry.
+
+[AWS documentation on handling failures in SQS batches](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
