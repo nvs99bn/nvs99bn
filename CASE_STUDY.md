@@ -1,6 +1,8 @@
 # The Sunny: a GitHub profile you can explore
 
-[Play the live demo](https://vsean.dev/#adventure) · [Read the visual case study](https://vsean.dev/case-study.html) · [Source code](https://github.com/nvs99bn/nvs99bn)
+Archived project. Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root to [play the local demo](http://127.0.0.1:8000/voyage.html#adventure) or [read the visual case study](http://127.0.0.1:8000/case-study.html).
+
+[Current portfolio](https://vsean.dev/) | [Source code](https://github.com/nvs99bn/nvs99bn)
 
 ![Three islands and a pirate ship in the playable scene](assets/grand-line-preview.png)
 

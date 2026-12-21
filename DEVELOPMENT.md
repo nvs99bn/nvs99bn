@@ -25,7 +25,7 @@ Set `CHROME_PATH` to use an installed Chromium browser. The tests cover the port
 
 The intended URL is https://vsean.dev/. Update canonical and social metadata, structured data, sitemap, CV, README, release script and llms.txt together if it changes.
 
-The repository currently serves the root of main. Before merging a public release, switch the Pages source to GitHub Actions to avoid publishing the entire source tree. After the workflow is on main, run Quality checks manually from main with **publish** selected. The default run produces the static archive without deploying it. To roll back, restore the last approved revision on main and run the same checks and publish action.
+GitHub Actions publishes the validated archive to GitHub Pages. Run Quality checks manually from main with **publish** selected. The default run produces the static archive without deploying it. To roll back, restore the last approved revision on main and run the same checks and publish action.
 
 After deployment verify the home page, the CV and the ticket workflow, then open a mobile project directly and verify the example dialog. Verify the old game URL is absent. The profile README is a separate GitHub surface and uses assets/dawn from the repository.
 
@@ -33,6 +33,4 @@ After deployment verify the home page, the CV and the ticket workflow, then open
 
 Run `python preview.py` and open [Ask VSean on your machine](http://127.0.0.1:8891/#ask). The preview listens on loopback only. The separate local save action saves a UTF-8 text file in `../OneX-profile-private/Ask-Inbox/`. Set `--inbox` to use another directory outside the site. Run `python -B -m unittest discover -s tests` to check delivery with temporary data.
 
-Ask searches the bundled project notes in the browser. The optional on-device language model can rephrase a match. A static deployment or a file preview offers copy and LinkedIn instead of a server inbox. No message is automatically sent to LinkedIn.
-
-The Email Sơn dialog opens a draft in Gmail or the visitor’s default mail app only when they select that option. The visitor sends the email. The local preview also provides a separate save action that never forwards mail.
+Ask searches bundled project notes in the browser. On https://vsean.dev/ visitors can also request an answer from Workers AI. The contact dialog supports direct delivery through Cloudflare Email, or the visitor can open a draft in Gmail or their email app. See [Hosting and delivery](SERVER.md) for configuration and privacy controls.

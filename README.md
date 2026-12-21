@@ -17,7 +17,7 @@ Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote ro
 
 [Portfolio](https://vsean.dev/) · [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/) · [Retry-safe checkout](https://vsean.dev/checkout-retries)
 
-[English CV (PDF)](./VSean-CV.pdf)
+[English CV (PDF)](https://vsean.dev/VSean-CV.pdf)
 
 ## Product development at OneXAPIs
 
@@ -36,7 +36,7 @@ Dates show when I first worked on each area. I continued improving these feature
 
 ## How I lead development
 
-I designed a shared [AI-assisted ticket workflow](https://vsean.dev/ticket-workflow.html) for web, API and mobile development. After a person approves the specification, an agent can implement the change, open a pull request, monitor CI and attach test results to the ticket. The reviewer can check the evidence against the exact commit before accepting the work.
+I designed a shared [AI-assisted ticket workflow](https://vsean.dev/ticket-workflow) for web, API and mobile development. After a person approves the specification, an agent can implement the change, open a pull request, monitor CI and attach test results to the ticket. The reviewer can check the evidence against the exact commit before accepting the work.
 
 I automated release checks and release notes across web, API and mobile repositories, with a separate path for urgent fixes.
 
@@ -57,7 +57,7 @@ The demo drops the first reply, reconnects and retries. The final line should re
 
 ## Try it yourself
 
-Open **[Manufacturing](https://vsean.dev/#manufacturing)** and choose **Try it yourself**. Find the part behind a finished serial, mark the unit for repair and look up an unknown serial. The eight examples run in your browser with fictional data.
+Open the [manufacturing example](https://vsean.dev/#demo-manufacturing). Find the part behind a finished serial, mark the unit for repair and look up an unknown serial. The examples run in your browser with fictional data.
 
 [Read the mapping example](./examples/sync_example.py) · [See the tests](./examples/test_sync.py)
 
@@ -69,14 +69,14 @@ python examples/sync_example.py
 
 Each note covers how the feature evolved and includes an example with sample data.
 
-- May 2023 · [AWS infrastructure, queues and scheduling](https://vsean.dev/eventbridge-billing.html)
-- Jan 2024 · [Core ERP features and platform integrations](https://vsean.dev/platform-sync.html)
-- May 2025 · [AI chatbot and Vietnamese document search](https://vsean.dev/vietnamese-search.html)
-- Mar 2026 · [Manufacturing from planning to repair](https://vsean.dev/manufacturing.html)
-- Apr 2026 · [HR from attendance to payroll](https://vsean.dev/hr-payroll.html)
+- May 2023 · [AWS infrastructure, queues and scheduling](https://vsean.dev/eventbridge-billing)
+- Jan 2024 · [Core ERP features and platform integrations](https://vsean.dev/platform-sync)
+- May 2025 · [AI chatbot and Vietnamese document search](https://vsean.dev/vietnamese-search)
+- Mar 2026 · [Manufacturing from planning to repair](https://vsean.dev/manufacturing)
+- Apr 2026 · [HR from attendance to payroll](https://vsean.dev/hr-payroll)
 - Aug 2026 · [Flutter and employee apps across iOS, Android and web](https://vsean.dev/checkout-retries)
-- Oct 2026 · [MCP connectors and ERP access](https://vsean.dev/mcp-permissions.html)
-- Nov 2026 · [OneXEOS internal chat for shift handovers](https://vsean.dev/internal-chat.html)
+- Oct 2026 · [MCP connectors and ERP access](https://vsean.dev/mcp-permissions)
+- Nov 2026 · [OneXEOS internal chat for shift handovers](https://vsean.dev/internal-chat)
 
 ## How I work
 
