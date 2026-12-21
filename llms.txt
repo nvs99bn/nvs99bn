@@ -4,34 +4,34 @@
 
 ## Technical leadership
 
-[AI-assisted ticket workflow](https://nvs99bn.github.io/nvs99bn/ticket-workflow) — Sơn designed a shared process for coding agents, with human approval of specifications and final acceptance. Test evidence is tied to the change under review.
+[AI-assisted ticket workflow](https://vsean.dev/ticket-workflow) — Sơn designed a shared process for coding agents, with human approval of specifications and final acceptance. Test evidence is tied to the change under review.
 
-Sơn joined OneXAPIs in May 2023 and began leading the development team in mid-2024. He participates in interviews and gathers HR and manufacturing requirements directly from customers. [OneXEOS](https://onexeos.com/vi) reports that more than 1,500 businesses use the platform. He designs system architecture, assigns work, reviews code across all OneXAPIs projects and mentors developers. [Checkout design review](https://nvs99bn.github.io/nvs99bn/checkout-retries#leadership) explains a Flutter and Python retry decision and illustrates how to divide and test the work.
+Sơn joined OneXAPIs in May 2023 and began leading the development team in mid-2024. He participates in interviews and gathers HR and manufacturing requirements directly from customers. [OneXEOS](https://onexeos.com/vi) reports that more than 1,500 businesses use the platform. He designs system architecture, assigns work, reviews code across all OneXAPIs projects and mentors developers. [Checkout design review](https://vsean.dev/checkout-retries#leadership) explains a Flutter and Python retry decision and illustrates how to divide and test the work.
 
 ## OneXEOS employee app
 
-OneXEOS brings HR and internal chat together with sales, warehouse operations and tasks. Sơn worked on approval controls, pinned messages, unread summaries, automatic away replies and file previews. [Employee workflows](https://nvs99bn.github.io/nvs99bn/checkout-retries#employee-app) · [Internal chat](https://nvs99bn.github.io/nvs99bn/internal-chat)
+OneXEOS brings HR and internal chat together with sales, warehouse operations and tasks. Sơn worked on approval controls, pinned messages, unread summaries, automatic away replies and file previews. [Employee workflows](https://vsean.dev/checkout-retries#employee-app) · [Internal chat](https://vsean.dev/internal-chat)
 
 ## Engineering notes
 
 Dates mark the earliest documented contribution to each area. In 2025 and 2026 Sơn continued improving the same ERP product while adding new capabilities, including an AI chatbot, manufacturing and HR.
 
-- May 2023 · [AWS infrastructure, queues and scheduling](https://nvs99bn.github.io/nvs99bn/eventbridge-billing) — Cognito sign-in, IAM policies, Lambda and API Gateway, multipart S3 uploads, DynamoDB Streams, SQS, EventBridge, and order sync checks using Step Functions.
-- Jan 2024 · [Core ERP features and platform integrations](https://nvs99bn.github.io/nvs99bn/platform-sync)
-- May 2025 · [AI chatbot and Vietnamese document search](https://nvs99bn.github.io/nvs99bn/vietnamese-search)
-- Mar 2026 · [Manufacturing from planning to repair](https://nvs99bn.github.io/nvs99bn/manufacturing)
-- Apr 2026 · [HR from attendance to payroll](https://nvs99bn.github.io/nvs99bn/hr-payroll)
-- Aug 2026 · [Flutter and employee apps across iOS, Android and web](https://nvs99bn.github.io/nvs99bn/checkout-retries)
-- Oct 2026 · [MCP connectors and ERP access](https://nvs99bn.github.io/nvs99bn/mcp-permissions)
-- Nov 2026 · [OneXEOS internal chat for shift handovers](https://nvs99bn.github.io/nvs99bn/internal-chat)
+- May 2023 · [AWS infrastructure, queues and scheduling](https://vsean.dev/eventbridge-billing) — Cognito sign-in, IAM policies, Lambda and API Gateway, multipart S3 uploads, DynamoDB Streams, SQS, EventBridge, and order sync checks using Step Functions.
+- Jan 2024 · [Core ERP features and platform integrations](https://vsean.dev/platform-sync)
+- May 2025 · [AI chatbot and Vietnamese document search](https://vsean.dev/vietnamese-search)
+- Mar 2026 · [Manufacturing from planning to repair](https://vsean.dev/manufacturing)
+- Apr 2026 · [HR from attendance to payroll](https://vsean.dev/hr-payroll)
+- Aug 2026 · [Flutter and employee apps across iOS, Android and web](https://vsean.dev/checkout-retries)
+- Oct 2026 · [MCP connectors and ERP access](https://vsean.dev/mcp-permissions)
+- Nov 2026 · [OneXEOS internal chat for shift handovers](https://vsean.dev/internal-chat)
 
 ## Profile
 
-- [Quick view, project outcomes and engineering decisions](https://nvs99bn.github.io/nvs99bn/overview)
+- [Quick view, project outcomes and engineering decisions](https://vsean.dev/overview)
 
 Hanoi University of Science and Technology (HUST) · Engineer’s Degree in Information Technology · K62. Based in Bắc Ninh, Vietnam (UTC+7). I’m open to on-site, hybrid or remote roles in Hanoi. Elsewhere in Vietnam, I prefer remote work but can consider exceptional offers. For international roles, I work fully remotely from Vietnam.
 
-- [Portfolio](https://nvs99bn.github.io/nvs99bn/)
-- [CV](https://nvs99bn.github.io/nvs99bn/VSean-CV.pdf)
+- [Portfolio](https://vsean.dev/)
+- [CV](https://vsean.dev/VSean-CV.pdf)
 - [GitHub](https://github.com/nvs99bn)
 - [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/)

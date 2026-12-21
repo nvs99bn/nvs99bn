@@ -7,7 +7,7 @@ test.use({
 test('direct email requires a reply address and retains the draft until acceptance', async ({
   page,
 }) => {
-  const host = 'https://nvs99bn.github.io/nvs99bn/';
+  const host = 'https://vsean.dev/';
   const posts = [];
   let result = 502;
   await page.route('**/*', async (route) => {

@@ -3,8 +3,7 @@
   const form = dialog.querySelector('form'),
     status = dialog.querySelector('[role=status]');
   const local = document.querySelector('meta[name="local-inbox"]')?.content;
-  const hosted =
-    location.origin === 'https://nvs99bn.github.io' && location.pathname.startsWith('/nvs99bn/');
+  const hosted = location.origin === 'https://vsean.dev';
   const direct =
     hosted ||
     document
@@ -172,7 +171,7 @@
               email: reply.value.trim(),
               message: text,
               _subject: 'VSean portfolio inquiry',
-              _url: 'https://nvs99bn.github.io/nvs99bn/',
+              _url: 'https://vsean.dev/',
               _captcha: 'false',
             }),
           });

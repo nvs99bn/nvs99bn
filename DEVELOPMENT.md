@@ -23,7 +23,7 @@ Set `CHROME_PATH` to use an installed Chromium browser. The tests cover the port
 
 `release.py` checks page metadata and local HTML links, then writes `dist/portfolio.zip`. The archive includes the public pages, CV, assets, licenses and illustrative Python examples. Only those files belong in the published site. Keep previews, inbox data, test logs and the old personal project out of the deployment.
 
-The intended URL is https://nvs99bn.github.io/nvs99bn/. Update canonical and social metadata, structured data, sitemap, CV, README, release script and llms.txt together if it changes.
+The intended URL is https://vsean.dev/. Update canonical and social metadata, structured data, sitemap, CV, README, release script and llms.txt together if it changes.
 
 The repository currently serves the root of main. Before merging a public release, switch the Pages source to GitHub Actions to avoid publishing the entire source tree. After the workflow is on main, run Quality checks manually from main with **publish** selected. The default run produces the static archive without deploying it. To roll back, restore the last approved revision on main and run the same checks and publish action.
 

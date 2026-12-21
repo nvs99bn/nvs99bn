@@ -8,13 +8,13 @@ from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
-BASE = 'https://nvs99bn.github.io/nvs99bn/'
+BASE = 'https://vsean.dev/'
 PAGES = set('index overview checkout-retries eventbridge-billing hr-payroll internal-chat manufacturing mcp-permissions platform-sync ticket-workflow vietnamese-search'.split())
 FILES = {
     'theme.js','overview.js','overview.css','journey.js','work.json','portfolio.js','sw.js','site.webmanifest',
     *[f'assets/dawn/{theme}-{name}.gif' for theme in ('dark','light') for name in ('mark','signature','flight')],
     'assets/dawn/VSean-logos.zip','assets/dawn/app-192.png','assets/dawn/app-512.png',
-    '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
+    '.nojekyll', 'VSean-CV.pdf', 'sitemap.xml', 'robots.txt', 'llms.txt', 'THIRD_PARTY_LICENSES.txt',
     'dawn.css', 'type.css', 'notes.css', 'icons.css', 'language.js', 'vi.js',
     'dawn.js', 'desk.js', 'sculpture.js', 'studio-loader.js', 'lab.js', 'message.js',
     'assets/dawn/portfolio-card.png', 'assets/dawn/desk.webp', 'assets/dawn/favicon-180.png',
@@ -58,7 +58,11 @@ def public_files():
             if schema.get('mainEntity',schema).get('url',schema.get('url')) != canonical or f'rel="canonical" href="{canonical}"' not in markup:
                 raise ValueError(f'Invalid canonical URL in {name}')
             content = markup.encode()
+        if b'nvs99bn.' + b'github.io' in content:
+            raise ValueError(f'Legacy host in {name}')
         data[name] = content
+    if f'Sitemap: {BASE}sitemap.xml' not in data['robots.txt'].decode().splitlines():
+        raise ValueError('Missing canonical sitemap in robots.txt')
     # Provide a plain-text sitemap from the same verified set of canonical URLs.
     data['sitemap.txt'] = ''.join(url + '\n' for url in sorted(sitemap)).encode('utf-8')
     return data

@@ -1,7 +1,6 @@
 (() => {
   const apiRoot = 'https://vsean-ask.nvs99bn.workers.dev';
-  const hosted =
-    location.origin === 'https://nvs99bn.github.io' && location.pathname.startsWith('/nvs99bn/');
+  const hosted = location.origin === 'https://vsean.dev';
   const services =
     document.querySelector('meta[name="portfolio-services"]')?.content.split(' ') || [];
   const lang = () => (document.documentElement.lang === 'vi' ? 'vi' : 'en');

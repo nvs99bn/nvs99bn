@@ -1,5 +1,5 @@
 ﻿import bundled from '../work.json' with { type: 'json' };
-const origin = 'https://nvs99bn.github.io';
+const origin = 'https://vsean.dev';
 const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const slugs = new Set(bundled.map((item) => item.slug));
 const pages = new Set([
@@ -61,7 +61,7 @@ async function notes() {
   if (Date.now() < expires) return snapshot;
   snapshot = bundled;
   try {
-    const r = await fetch(origin + '/nvs99bn/work.json', {
+    const r = await fetch(origin + '/work.json', {
       redirect: 'manual',
       signal: AbortSignal.timeout(2400),
     });

@@ -1,6 +1,6 @@
 # The Sunny: a GitHub profile you can explore
 
-[Play the live demo](https://nvs99bn.github.io/nvs99bn/#adventure) · [Read the visual case study](https://nvs99bn.github.io/nvs99bn/case-study.html) · [Source code](https://github.com/nvs99bn/nvs99bn)
+[Play the live demo](https://vsean.dev/#adventure) · [Read the visual case study](https://vsean.dev/case-study.html) · [Source code](https://github.com/nvs99bn/nvs99bn)
 
 ![Three islands and a pirate ship in the playable scene](assets/grand-line-preview.png)
 

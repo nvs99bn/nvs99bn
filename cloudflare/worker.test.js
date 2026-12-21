@@ -1,7 +1,7 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.js';
-const origin = 'https://nvs99bn.github.io';
+const origin = 'https://vsean.dev';
 const allow = { limit: async () => ({ success: true }) };
 const env = {
   ASK_LIMIT: allow,
