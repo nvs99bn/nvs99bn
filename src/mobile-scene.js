@@ -17,16 +17,14 @@ function outline(width, height, radius) {
   s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
   return s;
 }
-function makeScreen(side) {
+function makeScreen(side, scale) {
   const sheet = document.createElement('canvas');
-  const scale = matchMedia('(pointer: coarse), (max-width: 820px)').matches ? 0.5 : 1;
   sheet.width = 640 * scale;
   sheet.height = 1320 * scale;
   const ctx = sheet.getContext('2d');
   ctx.scale(scale, scale);
   const map = new T.CanvasTexture(sheet);
   map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = scale === 1 ? 4 : 1;
   const geo = new T.ShapeGeometry(outline(2.56, 5.28, 0.31), 14);
   const uv = geo.attributes.uv;
   for (let j = 0; j < uv.count; j++) uv.setXY(j, uv.getX(j) / 2.56 + 0.5, uv.getY(j) / 5.28 + 0.5);
@@ -152,7 +150,7 @@ function makeScreen(side) {
   }
   return { mesh, draw };
 }
-export function createMobileScene(shadow) {
+export function createMobileScene(shadow, scale = 1) {
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-5, 5, 4, -4, 0.1, 50);
   camera.position.set(0, 0, 15);
@@ -168,12 +166,12 @@ export function createMobileScene(shadow) {
   const devices = [0, 1].map((side) => {
     const body = new T.Group();
     rig.add(body);
-    const steel = new T.MeshStandardMaterial({
+    const steel = new T.MeshPhongMaterial({
       color: side ? 0x7b9e99 : 0xe59760,
-      metalness: 0.46,
-      roughness: 0.24,
+      specular: 0x706867,
+      shininess: 55,
     });
-    const glass = new T.MeshStandardMaterial({ color: 0x141316, roughness: 0.19 });
+    const glass = new T.MeshBasicMaterial({ color: 0x141316 });
     function layer(w, h, r, depth, z, material) {
       const shape = outline(w, h, r);
       const mesh = new T.Mesh(
@@ -191,8 +189,9 @@ export function createMobileScene(shadow) {
     }
     layer(2.73, 5.45, 0.4, 0.24, -0.14, steel);
     layer(2.65, 5.38, 0.35, 0.03, 0.12, glass);
-    const screen = makeScreen(side);
+    const screen = makeScreen(side, scale);
     screen.mesh.position.z = 0.19;
+    screen.mesh.renderOrder = -1;
     body.add(screen.mesh);
     for (const [x, y, h] of [
       [-1.405, 0.85, 0.55],
@@ -212,9 +211,9 @@ export function createMobileScene(shadow) {
     draw(step) {
       devices.forEach((d) => d.screen.draw(step));
     },
-    render(renderer, time, angle, enter) {
-      const ratio = renderer.domElement.clientWidth / renderer.domElement.clientHeight;
-      const half = Math.max(renderer.domElement.clientWidth < 500 ? 4.19 : 3.89, 3.95 / ratio);
+    render(renderer, time, angle, enter, width, height) {
+      const ratio = width / height;
+      const half = Math.max(width < 500 ? 4.19 : 3.89, 3.95 / ratio);
       camera.left = -half * ratio;
       camera.right = half * ratio;
       camera.top = half;

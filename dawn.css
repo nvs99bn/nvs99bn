@@ -2010,16 +2010,28 @@ p {
 #visual:not(:has(canvas[hidden]))::after {
   content: none;
 }
-#frame #visual[data-demo='5'].poster-loaded:not(.ready)::after {
-  content: '';
+.studio-poster {
+  display: none;
+}
+#visual[data-demo='5']:not(.ready, .poster-failed) .studio-poster {
+  display: block;
+  grid-area: 1/1;
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-  grid-column: 1;
-  background: url('assets/dawn/desk.webp') no-repeat center/contain;
-  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+  pointer-events: none;
 }
-
+@media (max-aspect-ratio: 10/11) {
+  #frame #visual canvas {
+    position: relative;
+    grid-area: 1/1;
+    min-width: 0;
+    min-height: 0;
+    height: min(100%, 90vw);
+  }
+}
 .studio-loading {
   grid-area: 1 / 1;
   display: grid;

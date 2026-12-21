@@ -2,13 +2,16 @@
 (() => {
   const host = document.querySelector('#visual');
   const canvas = host.querySelector('canvas');
-  const poster = new Image();
+  const poster = host.querySelector('.studio-poster');
   poster.onload = () => {
     host.classList.remove('poster-failed');
     host.classList.add('poster-loaded');
   };
   poster.onerror = () => host.classList.add('poster-failed');
-  poster.src = 'assets/dawn/desk.webp';
+  if (poster.complete) {
+    if (poster.naturalWidth) poster.onload();
+    else poster.onerror();
+  }
   setTimeout(() => {
     if (!poster.complete) host.classList.add('poster-failed');
   }, 15000);
@@ -31,8 +34,15 @@
     start();
     return;
   }
-  // The home page starts with a frame rendered from the same scene. Load the
-  // interactive renderer on first engagement, or immediately on any project.
+  // Prepare the first interactive frame while the visitor reads the introduction.
+  if (matchMedia('(pointer: coarse)').matches && !window.still && !navigator.connection?.saveData) {
+    const warm = () => {
+      if (document.hidden || pending) return;
+      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
+      else start();
+    };
+    setTimeout(warm, 1800);
+  }
   window.addEventListener('stage', start, { once: true });
   canvas.addEventListener('pointermove', start, { once: true });
   canvas.addEventListener('pointerdown', start, { once: true });

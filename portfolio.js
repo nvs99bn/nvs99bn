@@ -9,7 +9,12 @@
   if (brand) {
     const apply = () => {
       const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      const src = 'assets/dawn/' + theme + (reduced.matches ? '-wordmark.svg' : '-signature.gif');
+      const src =
+        'assets/dawn/' +
+        theme +
+        (reduced.matches || matchMedia('(pointer: coarse), (max-width: 820px)').matches
+          ? '-wordmark.svg'
+          : '-signature.gif');
       if (brand.getAttribute('src') !== src) brand.src = src;
     };
     apply();

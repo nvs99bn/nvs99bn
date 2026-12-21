@@ -5,14 +5,14 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 const canvas = document.querySelector('#visual canvas'),
   host = canvas.parentElement;
 const compact = matchMedia('(pointer: coarse), (max-width: 820px)').matches;
-const gl = canvas.getContext('webgl2', { antialias: !compact, alpha: true });
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
 if (gl) requestAnimationFrame(studio);
 else {
   canvas.hidden = true;
   document.querySelector('#pause').hidden = true;
 }
 async function studio() {
-  const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: !compact });
+  const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
   const software =
     ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
@@ -60,11 +60,13 @@ async function studio() {
     if (!mats.has(color))
       mats.set(
         color,
-        new T.MeshStandardMaterial({
-          color,
-          roughness: color === accent ? 0.23 : 0.44,
-          metalness: color === metal ? 0.52 : 0.05,
-        }),
+        compact
+          ? new T.MeshPhongMaterial({ color, shininess: 38, specular: 0x282323 })
+          : new T.MeshStandardMaterial({
+              color,
+              roughness: color === accent ? 0.23 : 0.44,
+              metalness: color === metal ? 0.52 : 0.05,
+            }),
       );
     const m = new T.Mesh(geo, mats.get(color));
     m.position.set(x, y, z);
@@ -133,7 +135,7 @@ async function studio() {
   box(lid, ink, 0, 1.95, 0.05, 6.1, 3.83, 0.095);
   function display(parent, w, h, y, z) {
     const sheet = document.createElement('canvas');
-    sheet.width = w < 2 ? 384 : compact ? 768 : 1024;
+    sheet.width = w < 2 ? 384 : 1024;
     sheet.height = Math.round((sheet.width * h) / w);
     const texture = new T.CanvasTexture(sheet);
     texture.colorSpace = T.SRGBColorSpace;
@@ -310,7 +312,7 @@ async function studio() {
       return;
     }
     if (id === 0) {
-      devices ??= createMobileScene(shadow);
+      devices ??= createMobileScene(shadow, compact && software ? 0.75 : 1);
       devices.draw(3 - step);
       canvas.setAttribute(
         'aria-label',
@@ -468,18 +470,20 @@ async function studio() {
     paint();
     dirty = true;
   });
-  document.fonts.ready.then(() => {
-    paint();
-    dirty = true;
-  });
+  if (document.fonts.status !== 'loaded')
+    document.fonts.ready.then(() => {
+      paint();
+      dirty = true;
+    });
   addEventListener('stage', (e) => {
+    const changed = id !== e.detail.id;
     id = e.detail.id;
     useCatalog = id === 1 && e.detail.useCatalog;
     step = e.detail.step;
     paint();
     dirty = true;
-    elapsed = 0;
-    angle = 0;
+    if (changed || model) elapsed = 0;
+    if (changed) angle = 0;
   });
   if (id === 5 && canvas.dataset.initialTurn) {
     angle = T.MathUtils.clamp(Number(canvas.dataset.initialTurn) * 0.005, -0.46, 0.56);
@@ -497,19 +501,27 @@ async function studio() {
     }
   };
   canvas.onlostpointercapture = () => (drag = null);
-  let resolution = 1,
-    slowFrames = 0,
-    sampleCount = 0,
-    frameCost = 0;
+  let width = 0,
+    height = 0;
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h) return;
+    if (!w || !h || (width === w && height === h)) return;
+
+    // Reserve a stable backing store during Safari toolbar changes and text reflow.
     const ratio = Math.min(
       devicePixelRatio,
-      compact ? (software ? 1.1 : 1.5) : 1.65,
-      (software ? 750 : 1280) / Math.max(w, h),
+      compact ? (software ? 1.5 : 2.25) : 1.65,
+      Math.sqrt((compact ? 1100000 : 1600000) / (w * h)),
     );
-    renderer.setDrawingBufferSize(w, h, ratio * resolution);
+    if (
+      !width ||
+      Math.abs(canvas.width - w * ratio) > 2 ||
+      Math.abs(canvas.height - h * ratio) > 64
+    ) {
+      renderer.setDrawingBufferSize(w, h, ratio);
+    }
+    width = w;
+    height = h;
     const half = Math.max(w < 480 ? 3.85 : 3.16, (4.91 * h) / w);
     camera.top = half;
     camera.bottom = -half;
@@ -518,6 +530,11 @@ async function studio() {
     camera.updateProjectionMatrix();
     dirty = true;
   }
+  canvas.addEventListener('webglcontextrestored', () => {
+    width = 0;
+    resize();
+    dirty = true;
+  });
   new ResizeObserver(resize).observe(canvas);
   resize();
   const modal = document.querySelector('#lab'),
@@ -528,20 +545,9 @@ async function studio() {
     requestAnimationFrame(render);
     if (document.hidden || modal.open || message.open || (!dirty && (window.still || ms < due - 1)))
       return;
-    const gap = ms - last;
-    const interval = 1000 / (software || (!compact && elapsed > 1) || resolution < 1 ? 30 : 60);
+
+    const interval = 1000 / (!compact && (software || elapsed > 1) ? 30 : 60);
     due = dirty || ms - due > interval ? ms + interval : due + interval;
-    if (compact && !software && !dirty && !window.still && gap < 120 && elapsed > 0.7) {
-      frameCost += gap;
-      if (++sampleCount === 36) {
-        slowFrames = frameCost / sampleCount > 24 ? slowFrames + 1 : 0;
-        if (slowFrames >= 2 && resolution === 1) {
-          resolution = 0.8;
-          resize();
-        }
-        frameCost = sampleCount = 0;
-      }
-    }
     const dt = window.still ? 0 : Math.min(0.08, (ms - last) / 1000);
     last = ms;
     time += dt;
@@ -549,12 +555,12 @@ async function studio() {
     dirty = false;
     const enter = window.still ? 0 : Math.pow(Math.max(0, 1 - elapsed * 1.6), 3);
     if (id === 0) {
-      devices.render(renderer, time, angle, enter);
+      devices.render(renderer, time, angle, enter, width, height);
       host.classList.add('ready');
       return;
     }
     if (model) {
-      model.render(renderer, step, time, angle, enter);
+      model.render(renderer, step, time, angle, enter, width, height);
       host.classList.add('ready');
       return;
     }

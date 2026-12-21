@@ -1,9 +1,12 @@
 // Run against a local server or the deployed portfolio. No production telemetry.
 import { chromium } from 'playwright';
-const base = process.argv[2] || 'http://127.0.0.1:8080/';
+const base = process.argv.slice(2).find((arg) => !arg.startsWith('--')) || 'http://127.0.0.1:8080/';
+const hardware = process.argv.includes('--gpu');
 const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: hardware
+    ? ['--enable-gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])]
+    : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 try {
   const page = await browser.newPage({
@@ -28,6 +31,16 @@ try {
     const canvas = page.locator('#visual.ready canvas');
     await canvas.waitFor();
     await page.waitForTimeout(1000);
+    const device = await canvas.evaluate((c) => {
+      const gl = c.getContext('webgl2'),
+        ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return {
+        renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unknown',
+        pixels: [c.width, c.height],
+        antialias: gl.getContextAttributes().antialias,
+      };
+    });
+    console.log(device);
     const area = await canvas.boundingBox();
     const touch = (type, y) =>
       cdp.send('Input.dispatchTouchEvent', {
@@ -60,7 +73,7 @@ try {
           end: location.hash,
         };
       });
-      console.log('SwiftShader', scene, action, result);
+      console.log(scene, action, result);
     }
   }
 } finally {

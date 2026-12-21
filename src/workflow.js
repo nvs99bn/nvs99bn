@@ -197,8 +197,7 @@ export function workflow(id, { box, disc, group, shadow }) {
       map.needsUpdate = true;
       return title;
     },
-    render(renderer, s, t, angle, e) {
-      const { clientWidth: w, clientHeight: h } = renderer.domElement;
+    render(renderer, s, t, angle, e, w, h) {
       const half = Math.max(3.62, (4.85 * h) / w);
       camera.top = half;
       camera.bottom = -half;

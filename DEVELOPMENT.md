@@ -45,4 +45,4 @@ Run `python -B release.py --sync` after changing routes and commit the updated s
 
 ## Mobile rendering checks
 
-With Chromium installed for Playwright and the local server running, use `node tests/mobile-fps.mjs`. Pass a site URL as the first argument to check a deployment. The script reports WebGL frame submissions and the 95th percentile interval during idle animation and three vertical swipes. It uses a 390 × 844 viewport and SwiftShader. Compare runs on the same machine under similar load. Verify display smoothness separately on physical phones.
+With Chromium installed for Playwright and the local server running, use `node tests/mobile-fps.mjs`. Pass a site URL as the first argument to check a deployment. The script reports WebGL frame submissions and the 95th percentile interval during idle animation and three vertical swipes. It uses a 390 × 844 viewport and SwiftShader by default. Append `--gpu` to request hardware acceleration. Check the reported renderer, buffer size and antialiasing before comparing results. Compare runs on the same machine under similar load. Verify display smoothness separately on physical phones.
