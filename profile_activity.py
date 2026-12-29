@@ -8,7 +8,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent
-REPOS = ("nvs99bn", "checkout-ledger", "commerce-field-map")
+REPOS = ("nvs99bn",)
 ZONE = timezone(timedelta(hours=7))
 
 

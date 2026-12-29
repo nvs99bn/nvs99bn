@@ -17,12 +17,6 @@ I build ERP systems and mobile apps at OneXAPIs. My work helps repair teams trac
 
 **[Daily Run ↗](https://run.vsean.dev/)** · A Vietnamese morning briefing with bilingual reading and a two-minute learning routine. I built it with Cloudflare Workers, Workers AI and KV. [How I moved progress between domains](https://vsean.dev/daily-run)
 
-**[Checkout recovery](https://github.com/nvs99bn/checkout-ledger)** · A cashier taps Pay, the server records the receipt and the phone loses the response. Run the offline Python example to see what happens after a retry. [Read the Flutter walkthrough](https://vsean.dev/retry-receipt)
-
-**[Commerce integration](https://github.com/nvs99bn/commerce-field-map)** · What should a sync do when a destination supports the SKU but cannot accept every product field? [Explore the workflow](https://vsean.dev/platform-sync)
-
-The checkout and commerce examples use fictional data and run offline with Python 3.10+.
-
 ## Engineering journal
 
 <!-- journal:start -->
@@ -47,7 +41,7 @@ Based in Bắc Ninh, Vietnam (UTC+7). Open to opportunities in Hanoi and fully r
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dawn/activity-dark.svg">
-  <img src="assets/dawn/activity-light.svg" width="720" alt="Daily commits over the last 14 days across this profile and the two Python examples">
+  <img src="assets/dawn/activity-light.svg" width="720" alt="My commits to the portfolio repository over the last 14 days">
 </picture>
 
-Only my commits to this profile and the two public examples are counted. Company repositories and automated updates are excluded.
+This chart counts my commits to the portfolio repository over the last 14 days. Automated updates are excluded.
