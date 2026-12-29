@@ -54,6 +54,10 @@ a billing cap. API failures fall back to local lookup.
 
 ### Usage totals
 
+With portfolio.js v9 on the card, each visit records one view. Sum `card-qr`
+(QR links) and `card` (other links) for the total. Before this change,
+`card` already included QR visits, so use only `card` for historical totals.
+
 Cloudflare Web Analytics is set to manual installation because the main hostname
 uses DNS-only GitHub Pages hosting. The production script loads after page load
 and skips both analytics services when the visitor signals DNT or GPC.

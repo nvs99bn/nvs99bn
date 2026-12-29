@@ -5,13 +5,15 @@
   <img src="assets/dawn/light-flight.gif" width="226" alt="VSean">
 </picture>
 
-# Văn Sơn · Full-stack Developer
+# Văn Sơn (VSean) · Full-stack Developer
 
-I build ERP software and mobile apps at OneXAPIs. I work directly with customers in manufacturing and HR, then follow features from the first workflow sketch through release and maintenance.
+I build ERP systems and mobile apps at OneXAPIs. My work helps repair teams trace a faulty part back to production and payroll staff spot overtime changes before payday.
 
 [Portfolio](https://vsean.dev/) · [Contact card](https://vsean.dev/card) · [CV](https://vsean.dev/VSean-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-27a12a283/) · [Email](mailto:hello@vsean.dev)
 
-## Try something I built
+## Selected projects
+
+**[Interactive portfolio](https://github.com/nvs99bn/nvs99bn)** · [Explore the 3D interface](https://vsean.dev/) or [filter case studies by skill](https://vsean.dev/overview). The site supports English and Vietnamese and includes offline project notes.
 
 **[Daily Run ↗](https://run.vsean.dev/)** · A Vietnamese morning briefing with bilingual reading and a two-minute learning routine. I built it with Cloudflare Workers, Workers AI and KV. [How I moved progress between domains](https://vsean.dev/daily-run)
 
@@ -19,7 +21,7 @@ I build ERP software and mobile apps at OneXAPIs. I work directly with customers
 
 **[Commerce integration](https://github.com/nvs99bn/commerce-field-map)** · What should a sync do when a destination supports the SKU but cannot accept every product field? [Explore the workflow](https://vsean.dev/platform-sync)
 
-Both examples use fictional data and run offline with Python 3.10+.
+The checkout and commerce examples use fictional data and run offline with Python 3.10+.
 
 ## Engineering journal
 

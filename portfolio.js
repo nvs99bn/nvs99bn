@@ -60,10 +60,10 @@
         : name || 'home';
     };
     let previous = document.querySelector('#frame') ? pageName() : currentPage;
-    window.countVisit('view', previous);
+    const fromQR =
+      currentPage === 'card' && new URLSearchParams(location.search).get('src') === 'qr';
+    window.countVisit('view', fromQR ? 'card-qr' : previous);
     if (currentPage === 'card') {
-      if (new URLSearchParams(location.search).get('src') === 'qr')
-        window.countVisit('view', 'card-qr');
       document.addEventListener('click', (e) => {
         if (e.target.closest('a[download="VSean.vcf"]')) window.countVisit('download', 'vcard');
         if (e.target.closest('a[download="VSean-QR.png"]'))

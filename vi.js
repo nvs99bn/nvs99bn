@@ -23,8 +23,8 @@ window.vietnamese = {
     'Tôi trực tiếp trao đổi với khách hàng để xác định yêu cầu sản xuất.',
   'I gathered HR requirements directly from customers.':
     'Tôi trực tiếp trao đổi với khách hàng để xác định yêu cầu nhân sự.',
-  'I build ERP software and mobile apps at OneXAPIs. I design systems, write code and help other developers solve problems.':
-    'Tôi phát triển phần mềm ERP và ứng dụng di động tại OneXAPIs. Tôi thiết kế hệ thống, viết mã và hỗ trợ đồng nghiệp giải quyết vấn đề kỹ thuật.',
+  'I build ERP systems and mobile apps at OneXAPIs. I work with factory teams to trace parts and with HR teams to review payroll.':
+    'Tại OneXAPIs, tôi phát triển hệ thống ERP và ứng dụng di động giúp nhà máy truy xuất linh kiện và phòng nhân sự kiểm tra bảng lương.',
   'Explore projects': 'Xem dự án',
   'Ask VSean': 'Hỏi VSean',
   'AI workflow': 'Quy trình AI',

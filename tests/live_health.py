@@ -48,7 +48,8 @@ if __name__ == "__main__":
     assert SITE + "/card" in pages and SITE + "/" in pages
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(check, pages))
-    for path, signature in [("/VSean-QR.png", b"\x89PNG"), ("/VSean.vcf", b"BEGIN:VCARD"),
+    for path, signature in [("/favicon.ico", b"\x00\x00\x01\x00"),
+                            ("/VSean-QR.png", b"\x89PNG"), ("/VSean.vcf", b"BEGIN:VCARD"),
                             ("/VSean-CV.pdf", b"%PDF"), ("/assets/dawn/app-192.png", b"\x89PNG"),
                             ("/assets/dawn/contact-card.png", b"\x89PNG")]:
         assert get(SITE + path).startswith(signature), path

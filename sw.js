@@ -1,6 +1,6 @@
 // Cache only same-origin public assets. Forms, API responses and questions stay out.
 const prefix = 'vsean-' + self.registration.scope;
-const version = prefix + '-20';
+const version = prefix + '-21';
 const base = new URL(self.registration.scope);
 const essentials = [
   './',
@@ -32,16 +32,23 @@ const essentials = [
   'assets/dawn/dark-wordmark.svg',
   'assets/dawn/dark-mark.svg',
   'overview',
+  'card',
+  'card.css',
+  'card.js?v=3',
+  'portfolio.js?v=9',
+  'VSean-QR.png',
+  'VSean.vcf',
   'theme.js?v=19',
   'overview.js?v=3',
   'overview.css?v=3',
   'portfolio.js?v=7',
   'work.json',
-  'dawn.js?v=5',
+  'dawn.js?v=6',
   'dawn.css?v=6',
   'type.css?v=2',
   'language.js?v=8',
-  'vi.js?v=7',
+  'language.js?v=9',
+  'vi.js?v=8',
   'icons.css',
   'studio-loader.js',
   'sculpture.js',
@@ -104,7 +111,7 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       } catch {
-        const hit = await cache.match(req, { ignoreSearch: true });
+        const hit = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
         if (hit) return hit;
         if (req.mode === 'navigate') return (await cache.match('./')) || Response.error();
         return Response.error();

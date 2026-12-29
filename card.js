@@ -1,6 +1,9 @@
 const langButton = document.getElementById('language');
 const output = document.querySelector('output');
 const root = document.documentElement;
+const portrait = document.querySelector('.portrait');
+portrait.addEventListener('error', () => (portrait.hidden = true));
+if (portrait.complete && !portrait.naturalWidth) portrait.hidden = true;
 let lang = navigator.language.startsWith('vi') ? 'vi' : 'en';
 try {
   const saved = localStorage.getItem('vsean.language');
